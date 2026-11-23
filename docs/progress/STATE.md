@@ -23,13 +23,9 @@ Basis 7b5cf58; worker infra 26c497d.
 - Kode pasangan dan QR berjalan bersamaan (seperti WhatsApp Web).
 - SHA-1 debug Google OAuth sudah didaftarkan pemilik.
 
-## Belum di-commit
-`android/gradle.properties`, `android/settings.gradle.kts` (perbaikan toolchain AGP
-9.1.1 dari sesi setup, bukan B7f).
-
 ## Langkah berikutnya
 1. GATE B7f: pemilik deploy `wa-disconnect` (docs/progress/b7f.md) lalu uji di HP.
-2. Uji asap penautan butuh HP Android fisik (adb kosong).
+2. Uji alur penautan dan putus koneksi di HP setelah deploy `wa-disconnect`.
 
 ## Blocker
 Tidak ada blocker kode. Deploy cloud dan uji asap di HP adalah tindakan pemilik.
@@ -40,6 +36,9 @@ di `D:\src\flutter` (tag 3.47.9; 3.50.1 = `ae9b586f34a`). Jangan upgrade tanpa
 migrasi ke `material_ui` dan perbaikan tes font tersebut.
 
 ## Bukti terakhir
+- APK debug `lib/main.dart` dengan `.env.local` berhasil dibangun memakai Flutter
+  3.47.9 dan dua worker Gradle, dipasang lewat ADB di SM-N975F, lalu
+  `MainActivity` terkonfirmasi aktif di layar.
 - check_all: SEMUA HIJAU (1409 lulus, 4 skip) di Flutter 3.47.9.
 - npm test --prefix supabase: 21/21 (delete-account 6, wa-connect 6, wa-status 5,
   wa-disconnect 4).
