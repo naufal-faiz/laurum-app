@@ -51,6 +51,38 @@ void main() {
     await tester.pumpAndSettle();
     expect(tester.widget<OrderEditPage>(find.byType(OrderEditPage)).orderId, 'ord-ai-prop-002');
   });
+  testWidgets('an address update invalidates confirmation opened for the old proposal', (
+    tester,
+  ) async {
+    const id = 'prop-002';
+    final host = await pumpAntrean(tester, location: '/antrean/usulan/$id');
+    final proposals = host.container.read(proposalRepositoryProvider);
+    final orders = host.container.read(orderRepositoryProvider);
+    final initial = (await proposals.getProposalById(id))!;
+
+    await tester.tap(find.widgetWithText(AppButton, 'Setujui jadi order'));
+    await tester.pumpAndSettle();
+    expect(find.text('Alamat belum dipastikan'), findsOneWidget);
+    await proposals.saveProposal(
+      initial.withStatus(ProposalStatus.menunggu, address: 'SDN Sriamur 01'),
+    );
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('Setujui jadi order').last);
+    await tester.pumpAndSettle();
+
+    expect(find.textContaining('Usulan baru saja diperbarui'), findsOneWidget);
+    expect((await proposals.getProposalById(id))!.status, ProposalStatus.menunggu);
+    expect((await orders.getOrders()).where((order) => order.proposalId == id), isEmpty);
+
+    await tester.tap(find.widgetWithText(AppButton, 'Setujui jadi order'));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('Setujui jadi order').last);
+    await tester.pumpAndSettle();
+    final approved = (await proposals.getProposalById(id))!;
+    expect(approved.status, ProposalStatus.disetujui);
+    expect(approved.address, 'SDN Sriamur 01');
+    expect((await orders.getOrders()).where((order) => order.proposalId == id), hasLength(1));
+  });
   testWidgets('new customer is not created when proposal is rejected', (tester) async {
     final host = await pumpAntrean(tester, location: '/antrean/usulan/prop-003');
     expect(find.text('Belum terdaftar'), findsOneWidget);

@@ -32,7 +32,7 @@ class ProposalDetailPage extends ConsumerWidget {
     final action = ref.watch(proposalActionsProvider(id));
     final actions = ref.read(proposalDraftProvider(id).notifier);
     final pending = review?.proposal.status == ProposalStatus.menunggu;
-    final enabled = pending && !action.isLoading;
+    final enabled = pending && !snapshot.isLoading && !snapshot.hasError && !action.isLoading;
     return FormScaffold(
       title: 'Periksa Usulan AI',
       subtitle: review == null
@@ -64,9 +64,11 @@ class ProposalDetailPage extends ConsumerWidget {
               children: [
                 if (action.hasError)
                   BannerMessage(
-                    message: action.error is UnlinkedCancellation
-                        ? UnlinkedCancellation.message
-                        : 'Usulan gagal diproses. Coba lagi.',
+                    message: switch (action.error) {
+                      UnlinkedCancellation() => UnlinkedCancellation.message,
+                      ProposalChangedDuringReview() => ProposalChangedDuringReview.message,
+                      _ => 'Usulan gagal diproses. Coba lagi.',
+                    },
                     variant: BannerMessageVariant.error,
                   ),
                 if (!pending) AppText(proposalStatusLabel(review.proposal.status)),

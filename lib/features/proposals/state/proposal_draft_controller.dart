@@ -11,12 +11,14 @@ class ProposalDraftController extends AsyncNotifier<ProposalDraft?> {
   bool _weightEdited = false;
   bool _addressEdited = false;
   bool _nameEdited = false;
+  bool _serviceEdited = false;
   List<ServiceItem> _services = const [];
   @override
   Future<ProposalDraft?> build() async {
     _weightEdited = false;
     _addressEdited = false;
     _nameEdited = false;
+    _serviceEdited = false;
     ref.listen(proposalReviewProvider(id), (_, next) => _receive(next));
     final review = await ref.read(proposalReviewProvider(id).future);
     if (review == null) return null;
@@ -40,9 +42,15 @@ class ProposalDraftController extends AsyncNotifier<ProposalDraft?> {
     if (draft == null) return;
     final name = _nameEdited ? draft.name : review.suggestedName;
     final address = _addressEdited ? draft.address : review.proposal.address;
-    final weight = _weightEdited ? draft.weight : _weightFor(draft.serviceId);
-    if (draft.name != name || draft.address != address || draft.weight != weight) {
-      state = AsyncData(draft.copyWith(name: name, address: address, weight: weight));
+    final serviceId = _serviceEdited ? draft.serviceId : review.proposal.serviceId;
+    final weight = _weightEdited ? draft.weight : _weightFor(serviceId);
+    if (draft.name != name ||
+        draft.address != address ||
+        draft.serviceId != serviceId ||
+        draft.weight != weight) {
+      state = AsyncData(
+        draft.copyWith(name: name, address: address, serviceId: serviceId, weight: weight),
+      );
     }
   }
 
@@ -58,6 +66,7 @@ class ProposalDraftController extends AsyncNotifier<ProposalDraft?> {
   }
 
   void service(String value) {
+    _serviceEdited = true;
     _weightEdited = false;
     state = AsyncData(state.value?.copyWith(serviceId: value, weight: _weightFor(value)));
   }

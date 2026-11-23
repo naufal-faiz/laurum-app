@@ -43,6 +43,7 @@ di `D:\src\flutter` (tag 3.47.9; 3.50.1 = `ae9b586f34a`). Jangan upgrade tanpa
 migrasi ke `material_ui` dan perbaikan tes font tersebut.
 
 ## Bukti terakhir
+- Audit form usulan: konfirmasi usang ditolak sebelum transaksi menulis order; layanan hasil sinkronisasi mengisi form sampai pemilik memilih sendiri. `check_all` hijau dan 27 tes terarah lulus.
 - APK debug `lib/main.dart` dengan `.env.local` berhasil dibangun memakai Flutter
   3.47.9 dan dua worker Gradle, dipasang lewat ADB di SM-N975F, lalu
   `MainActivity` terkonfirmasi aktif di layar.

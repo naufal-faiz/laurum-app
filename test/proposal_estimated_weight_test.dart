@@ -112,4 +112,25 @@ void main() {
     expect(draft!.name, 'Ibu Sari');
     expect(contacts.getContactsCallCount, 0);
   });
+
+  test('an open draft follows the AI service until the owner chooses a service', () async {
+    final c = scope(null, service: '');
+    const id = 'weight-test';
+    final draft = proposalDraftProvider(id);
+    final listener = c.listen(draft, (_, _) {});
+    addTearDown(listener.close);
+    expect((await c.read(draft.future))!.serviceId, '');
+
+    final repo = c.read(proposalRepositoryProvider);
+    await repo.saveProposal(seed(2000));
+    await pumpEventQueue();
+    expect(c.read(draft).value!.serviceId, 'srv-003');
+    expect(c.read(draft).value!.weight, '2');
+
+    c.read(draft.notifier).service('srv-004');
+    await repo.saveProposal(seed(3000));
+    await pumpEventQueue();
+    expect(c.read(draft).value!.serviceId, 'srv-004');
+    expect(c.read(draft).value!.weight, '');
+  });
 }

@@ -48,7 +48,9 @@ Future<void> approveReviewedProposal(
     if (confirmed != true) return;
   }
   if (!context.mounted) return;
-  final orderId = await ref.read(proposalActionsProvider(p.id).notifier).approve(draft);
+  final orderId = await ref
+      .read(proposalActionsProvider(p.id).notifier)
+      .approve(draft, reviewedProposal: p);
   if (orderId != null && context.mounted) context.go('/order/$orderId');
 }
 

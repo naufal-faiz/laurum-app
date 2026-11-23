@@ -1,5 +1,5 @@
-import 'package:flutter_contacts/flutter_contacts.dart';
 import 'package:flutter/services.dart';
+import 'package:flutter_contacts/flutter_contacts.dart';
 import 'package:laurum/core/services/contact_source.dart';
 
 /// Reads the phone address book through the system contacts API.
