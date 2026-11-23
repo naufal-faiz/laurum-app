@@ -6,6 +6,7 @@ class ContactItem {
 
 abstract class ContactSource {
   Future<List<ContactItem>> getContacts();
+  Future<List<ContactItem>> getAuthorizedContacts();
 }
 
 class ContactPermissionDenied implements Exception {
@@ -21,6 +22,10 @@ class FakeContactSource implements ContactSource {
   final List<ContactItem> _contacts;
   final bool permissionDenied;
   int getContactsCallCount = 0;
+
+  @override
+  Future<List<ContactItem>> getAuthorizedContacts() async =>
+      permissionDenied ? const [] : _contacts;
 
   @override
   Future<List<ContactItem>> getContacts() async {

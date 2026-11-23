@@ -9,17 +9,21 @@ class ProposalDraftController extends AsyncNotifier<ProposalDraft?> {
   final String id;
   int? _estimatedWeight;
   bool _weightEdited = false;
+  bool _addressEdited = false;
+  bool _nameEdited = false;
   List<ServiceItem> _services = const [];
   @override
   Future<ProposalDraft?> build() async {
     _weightEdited = false;
+    _addressEdited = false;
+    _nameEdited = false;
     ref.listen(proposalReviewProvider(id), (_, next) => _receive(next));
     final review = await ref.read(proposalReviewProvider(id).future);
     if (review == null) return null;
     _estimatedWeight = review.proposal.estimatedWeightGrams;
     _services = review.services;
     return ProposalDraft(
-      name: review.customer?.name ?? review.proposal.customerName,
+      name: review.suggestedName,
       phone: review.customer?.phone ?? review.proposal.phone,
       address: review.proposal.address,
       serviceId: review.proposal.serviceId,
@@ -33,15 +37,26 @@ class ProposalDraftController extends AsyncNotifier<ProposalDraft?> {
     _estimatedWeight = review.proposal.estimatedWeightGrams;
     _services = review.services;
     final draft = state.value;
-    if (draft != null && !_weightEdited) {
-      final value = _weightFor(draft.serviceId);
-      if (draft.weight != value) state = AsyncData(draft.copyWith(weight: value));
+    if (draft == null) return;
+    final name = _nameEdited ? draft.name : review.suggestedName;
+    final address = _addressEdited ? draft.address : review.proposal.address;
+    final weight = _weightEdited ? draft.weight : _weightFor(draft.serviceId);
+    if (draft.name != name || draft.address != address || draft.weight != weight) {
+      state = AsyncData(draft.copyWith(name: name, address: address, weight: weight));
     }
   }
 
-  void name(String value) => state = AsyncData(state.value?.copyWith(name: value));
+  void name(String value) {
+    _nameEdited = true;
+    state = AsyncData(state.value?.copyWith(name: value));
+  }
+
   void phone(String value) => state = AsyncData(state.value?.copyWith(phone: value));
-  void address(String value) => state = AsyncData(state.value?.copyWith(address: value));
+  void address(String value) {
+    _addressEdited = true;
+    state = AsyncData(state.value?.copyWith(address: value));
+  }
+
   void service(String value) {
     _weightEdited = false;
     state = AsyncData(state.value?.copyWith(serviceId: value, weight: _weightFor(value)));

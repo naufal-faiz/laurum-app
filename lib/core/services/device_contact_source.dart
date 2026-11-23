@@ -1,4 +1,5 @@
 import 'package:flutter_contacts/flutter_contacts.dart';
+import 'package:flutter/services.dart';
 import 'package:laurum/core/services/contact_source.dart';
 
 /// Reads the phone address book through the system contacts API.
@@ -18,6 +19,22 @@ class DeviceContactSource implements ContactSource {
   @override
   Future<List<ContactItem>> getContacts() async {
     if (!await _requestRead()) throw const ContactPermissionDenied();
+    return _readContacts();
+  }
+
+  @override
+  Future<List<ContactItem>> getAuthorizedContacts() async {
+    try {
+      if (await FlutterContacts.permissions.has(PermissionType.read)) return await _readContacts();
+    } on PlatformException {
+      return const [];
+    } on MissingPluginException {
+      return const [];
+    }
+    return const [];
+  }
+
+  Future<List<ContactItem>> _readContacts() async {
     final contacts = await _fetch();
     final seen = <String>{};
     final items = <ContactItem>[];

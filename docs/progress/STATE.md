@@ -24,6 +24,9 @@ Basis 7b5cf58; worker infra 26c497d.
 - SHA-1 debug Google OAuth sudah didaftarkan pemilik.
 
 ## Langkah berikutnya
+- Build debug pembaruan form berjalan di SM-N975F. Uji koreksi alamat lewat WhatsApp dengan detail usulan tetap terbuka. Tes terarah lulus 35/35.
+- Nama form mengutamakan kontak HP jika izin sudah diberikan, lalu pelanggan Laurum, lalu nama dari rekomendasi. Cadangan nama profil WhatsApp di sumber workflow infra menunggu publikasi di n8n.
+
 Perbaikan notifikasi: `wa-connect` membuat instance Evolution dengan `readMessages: false`.
 Pemilik deploy `wa-connect` dan menonaktifkan Read Messages pada instance yang sudah aktif,
 lalu uji notifikasi dan rekomendasi dengan satu pesan masuk dari HP lain.

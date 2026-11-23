@@ -28,6 +28,14 @@ class InMemoryProposalRepository extends Notifier<List<Proposal>>
   }
 
   @override
+  Stream<Proposal?> watchProposalById(String id) => Stream.multi((controller) {
+    void emit(List<Proposal> rows) =>
+        controller.add(rows.where((p) => p.id == id && p.deletedAt == null).firstOrNull);
+    controller.onCancel = listenSelf((_, rows) => emit(rows));
+    emit(state);
+  });
+
+  @override
   Future<void> saveProposal(Proposal proposal) async {
     final idx = state.indexWhere((p) => p.id == proposal.id);
     if (idx >= 0) {

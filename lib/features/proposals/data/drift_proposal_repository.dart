@@ -27,13 +27,18 @@ class DriftProposalRepository implements ProposalRepository {
 
   @override
   Future<Proposal?> getProposalById(String id) async {
-    final row =
-        await (db.select(db.aiProposalRecords)..where(
-              (r) => r.id.equals(id) & r.ownerId.equals(ownerId) & r.deletedAt.isNull(),
-            ))
-            .getSingleOrNull();
+    final row = await _proposalById(id).getSingleOrNull();
     return row == null ? null : proposalFromRow(row);
   }
+
+  @override
+  Stream<Proposal?> watchProposalById(String id) =>
+      _proposalById(id).watchSingleOrNull().map((row) => row == null ? null : proposalFromRow(row));
+
+  SimpleSelectStatement<$AiProposalRecordsTable, AiProposalRow> _proposalById(String id) =>
+      db.select(db.aiProposalRecords)..where(
+        (r) => r.id.equals(id) & r.ownerId.equals(ownerId) & r.deletedAt.isNull(),
+      );
 
   @override
   Future<void> saveProposal(Proposal proposal) async {

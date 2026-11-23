@@ -2,27 +2,30 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:laurum/core/domain/domain_enums.dart';
 import 'package:laurum/core/domain/proposal.dart';
+import 'package:laurum/core/services/contact_source.dart';
 import 'package:laurum/core/services/repository_providers.dart';
 import 'package:laurum/features/proposals/data/in_memory_proposal_repository.dart';
 import 'package:laurum/features/proposals/state/proposal_review.dart';
 import 'package:laurum/main_dummy.dart';
 
 void main() {
-  Proposal seed(int? grams, {String service = 'srv-003'}) => Proposal(
+  Proposal seed(int? grams, {String service = 'srv-003', String address = ''}) => Proposal(
     id: 'weight-test',
     ownerId: 'owner',
     createdAt: DateTime(2026),
     status: ProposalStatus.menunggu,
     sourceText: 'Cuci pakaian',
     customerName: 'Sari',
+    phone: '081234567890',
+    address: address,
     serviceId: service,
     estimatedWeightGrams: grams,
   );
 
-  ProviderContainer scope(int? grams, {String service = 'srv-003'}) {
+  ProviderContainer scope(int? grams, {String service = 'srv-003', ContactSource? contacts}) {
     final container = ProviderContainer(
       overrides: [
-        ...dummyRepositoryOverrides,
+        ...dummyOverrides(contactSource: contacts),
         proposalSeedProvider.overrideWithValue([
           seed(grams, service: service),
         ]),
@@ -80,5 +83,33 @@ void main() {
     c.invalidate(proposalReviewProvider('weight-test'));
     await c.read(proposalReviewProvider('weight-test').future);
     expect(c.read(proposalDraftProvider('weight-test')).value!.weight, '2');
+  });
+
+  test('an open draft follows a new pickup address until manually edited', () async {
+    final c = scope(null);
+    const id = 'weight-test';
+    final draft = proposalDraftProvider(id);
+    final listener = c.listen(draft, (_, _) {});
+    addTearDown(listener.close);
+    await c.read(draft.future);
+    final repo = c.read(proposalRepositoryProvider);
+    await repo.saveProposal(seed(null, address: 'SDN Sriamur 01'));
+    await pumpEventQueue();
+    expect(c.read(draft).value!.address, 'SDN Sriamur 01');
+
+    c.read(draft.notifier).address('Alamat yang dikonfirmasi pemilik');
+    await repo.saveProposal(seed(null, address: 'H27 No. 4'));
+    await pumpEventQueue();
+    expect(c.read(draft).value!.address, 'Alamat yang dikonfirmasi pemilik');
+  });
+
+  test('a matching authorized device contact takes precedence over the proposal name', () async {
+    final contacts = FakeContactSource(
+      contacts: [const ContactItem(name: 'Ibu Sari', phone: '+62 812 3456 7890')],
+    );
+    final c = scope(null, contacts: contacts);
+    final draft = await c.read(proposalDraftProvider('weight-test').future);
+    expect(draft!.name, 'Ibu Sari');
+    expect(contacts.getContactsCallCount, 0);
   });
 }
