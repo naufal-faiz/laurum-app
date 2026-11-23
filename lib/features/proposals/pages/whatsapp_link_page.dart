@@ -10,7 +10,7 @@ class WhatsappLinkPage extends ConsumerWidget {
   const WhatsappLinkPage({super.key});
   @override
   Widget build(BuildContext context, WidgetRef ref) {
-    final status = ref.watch(whatsappLinkProvider);
+    final state = ref.watch(whatsappLinkProvider);
     final actions = ref.read(whatsappLinkProvider.notifier);
     return SubScaffold(
       title: 'Hubungkan WhatsApp',
@@ -19,7 +19,9 @@ class WhatsappLinkPage extends ConsumerWidget {
       body: SingleChildScrollView(
         padding: const EdgeInsets.all(AppSpacing.screenPadding),
         child: WhatsappLinkSection(
-          status: status,
+          state: state,
+          onMode: actions.selectMode,
+          onPhone: actions.updatePhone,
           onCheck: actions.check,
           onRefresh: actions.refresh,
           onDone: () => context.go('/lainnya/ai'),

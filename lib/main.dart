@@ -18,6 +18,7 @@ import 'package:laurum/core/sync/supabase_sync_cycle.dart';
 import 'package:laurum/features/auth/data/supabase_auth_factory.dart';
 import 'package:laurum/features/printer/data/ble_printer_transport.dart';
 import 'package:laurum/features/printer/data/esc_pos_print_service.dart';
+import 'package:laurum/features/proposals/data/supabase_whatsapp_link_gateway.dart';
 import 'package:laurum/features/shell/pages/app_router.dart';
 import 'package:laurum/main_dummy.dart';
 
@@ -53,6 +54,7 @@ Future<void> main() async {
       if (drift) contactSourceProvider.overrideWithValue(DeviceContactSource()),
       if (drift) externalLauncherProvider.overrideWithValue(DeviceExternalLauncher()),
       if (realAuth) syncCycleFactoryProvider.overrideWithValue(supabaseSyncCycleFromSession()),
+      if (realAuth) whatsappLinkGatewayProvider.overrideWithValue(supabaseWhatsappLinkGateway()),
     ],
   );
   runApp(

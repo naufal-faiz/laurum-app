@@ -162,11 +162,12 @@ flutter, cupertino_icons, flutter_riverpod, go_router, equatable, intl, ionicons
 - receipt_pdf_rows.dart (49):
 - receipt_png.dart (77):
 - repository_providers.dart (51): businessRepositoryProvider, receiptSettingsRepositoryProvider, customerRepositoryProvider, serviceRepositoryProvider, orderRepositoryProvider, savingsRepositoryProvider, expenseRepositoryProvider, proposalRepositoryProvider, reportRepositoryProvider, transactionRunnerProvider
-- service_providers.dart (41): printServiceProvider, externalLauncherProvider, contactSourceProvider, photoPickerProvider, exportServiceProvider, authServiceProvider, localDataServiceProvider, syncServiceProvider
+- service_providers.dart (46): whatsappLinkGatewayProvider, printServiceProvider, externalLauncherProvider, contactSourceProvider, photoPickerProvider, exportServiceProvider, authServiceProvider, localDataServiceProvider, syncServiceProvider
 - store_configuration.dart (10):
 - sync_service.dart (34): SyncServiceStatus, SyncService
 - transaction_runner.dart (8): TransactionRunner, TransactionParticipant
 - transactional_memory.dart (10): TransactionalMemory
+- whatsapp_link_gateway.dart (68): WaConnectionStatus, WaConnectResult, WaStatusResult, WhatsappLinkGateway, FakeWhatsappLinkGateway
 
 ### lib/core/sync/
 - background_sync.dart (47):
@@ -545,6 +546,7 @@ flutter, cupertino_icons, flutter_riverpod, go_router, equatable, intl, ionicons
 - proposal_demo_accuracy_fixture.dart (2):
 - proposal_fixtures.dart (47):
 - proposal_storage_mapping.dart (88):
+- supabase_whatsapp_link_gateway.dart (95): SupabaseWhatsappLinkGateway
 
 ### lib/features/proposals/pages/
 - ai_routes.dart (15):
@@ -555,7 +557,7 @@ flutter, cupertino_icons, flutter_riverpod, go_router, equatable, intl, ionicons
 - proposal_service_picker_flow.dart (33):
 - proposal_weight_flow.dart (15):
 - proposal_weight_sheet.dart (55): ProposalWeightSheet
-- whatsapp_link_page.dart (30): WhatsappLinkPage
+- whatsapp_link_page.dart (32): WhatsappLinkPage
 
 ### lib/features/proposals/state/
 - ai_settings.dart (25): AiPreferences, AiSettings, aiSettingsProvider
@@ -568,7 +570,8 @@ flutter, cupertino_icons, flutter_riverpod, go_router, equatable, intl, ionicons
 - proposal_order.dart (70):
 - proposal_review.dart (12): proposalDraftProvider
 - proposal_review_data.dart (48): ProposalReview, proposalReviewProvider
-- whatsapp_link.dart (38): WhatsappLinkStatus, WhatsappLink, whatsappLinkProvider
+- whatsapp_link.dart (94): WhatsappLink, whatsappLinkProvider
+- whatsapp_link_state.dart (45): WhatsappLinkStatus, WhatsappLinkMode, WhatsappLinkState
 
 ### lib/features/proposals/widgets/
 - ai_connection_section.dart (59): AiConnectionSection
@@ -582,7 +585,7 @@ flutter, cupertino_icons, flutter_riverpod, go_router, equatable, intl, ionicons
 - proposal_privacy_section.dart (25): ProposalPrivacySection
 - proposal_service_card_section.dart (98): ProposalServiceCardSection
 - proposal_service_section.dart (73): ProposalServiceSection
-- whatsapp_link_section.dart (75): WhatsappLinkSection
+- whatsapp_link_section.dart (100): WhatsappLinkSection
 
 ### lib/features/reports/data/
 - drift_report_repository.dart (42): DriftReportRepository
@@ -666,7 +669,7 @@ flutter, cupertino_icons, flutter_riverpod, go_router, equatable, intl, ionicons
 - root_shell_page.dart (107): RootShellPage
 
 ### lib/features/shell/state/
-- shell_state.dart (27): FakeWhatsappConnection, businessClockProvider, businessProfileProvider, shellSyncProvider, shellSyncStatusProvider, whatsappConnectionProvider
+- shell_state.dart (54): WhatsappConnection, businessClockProvider, businessProfileProvider, shellSyncProvider, shellSyncStatusProvider, whatsappConnectionProvider
 
 ### lib/features/sync/data/
 - sync_fixtures.dart (3):
@@ -736,7 +739,7 @@ flutter, cupertino_icons, flutter_riverpod, go_router, equatable, intl, ionicons
 - transaction_summary_section.dart (63): TransactionSummarySection
 
 ### lib/
-- main.dart (64):
+- main.dart (66):
 - main_dummy.dart (104):
 
 ### lib/shared/widgets/atoms/
@@ -841,10 +844,10 @@ flutter, cupertino_icons, flutter_riverpod, go_router, equatable, intl, ionicons
 - account_actions_test.dart (61):
 - account_rollback_test.dart (56): FailingClearSync
 - add_customer_test.dart (56):
-- ai_golden_test.dart (52):
-- ai_sections_test.dart (82):
-- ai_settings_pages_test.dart (54):
-- ai_settings_state_test.dart (41):
+- ai_golden_test.dart (55):
+- ai_sections_test.dart (91):
+- ai_settings_pages_test.dart (58):
+- ai_settings_state_test.dart (70):
 - antrean_controller_test.dart (67):
 - antrean_golden_test.dart (56):
 - antrean_page_test.dart (73):
@@ -1374,6 +1377,7 @@ flutter, cupertino_icons, flutter_riverpod, go_router, equatable, intl, ionicons
 - weekly_bar_chart_test.dart (30):
 - weight_edit_test.dart (184):
 - weight_input_display_test.dart (38):
+- whatsapp_link_keyboard_test.dart (26):
 - whatsapp_share_test.dart (72):
 - widget_test.dart (25):
 

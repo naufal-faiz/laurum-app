@@ -59,7 +59,7 @@ class AiSettingsPage extends ConsumerWidget {
                   icon: AppIcons.close,
                 );
                 if (confirmed == true && context.mounted) {
-                  ref.read(whatsappConnectionProvider.notifier).setConnected(connected: false);
+                  await ref.read(whatsappConnectionProvider.notifier).disconnect();
                 }
               },
             ),

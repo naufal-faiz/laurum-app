@@ -61,7 +61,9 @@ LANJUT. Ikuti AGENTS.md dan SKILLS.md. Baca docs/prompts/_COMMON.md, lalu docs/p
 | B7b | B7b-migrasi-lokal-ai.md | AI WhatsApp: migrasi lokal (dua tabel, RLS, 4 RPC, pgTAP) | SELESAI (2026-11-18) | supabase test db 306 tes PASS; terpasang di cloud laurumdb (terverifikasi dump skema); lihat docs/progress/b7b.md |
 | B7c | B7c-aplikasi-ai.md | AI WhatsApp: Drift v6, repository usulan, sinkron push/pull | SELESAI; GATE LULUS (2026-11-20) | Pengguna mengonfirmasi sinkron dan usulan menjadi antrean berhasil; lihat docs/progress/b7c.md |
 | B7d | B7d-percakapan.md (docs/plans) | Konteks percakapan, satu usulan per nomor, penarikan, penerimaan offline, berat eksplisit | MIGRASI CLOUD SELESAI; GATE ADOPSI MENUNGGU (2026-11-20) | Dua migrasi B7d telah diterapkan ke laurumdb. SQL 405, worker 41/41, n8n lokal 19 fixture/16 LLM nyata, check_all 1407/4 hijau. Terbitkan workflow `ai-whatsapp-weight`, lalu uji chat nyata. B7e belum dimulai |
-| B7e-B7h | (belum ditulis) | AI WhatsApp: penautan, Edge Function, penyetelan, uji | MENUNGGU | Mulai hanya setelah GATE B7d lulus; lihat docs/plans/B7-ai-integrasi.md |
+| B7e | (docs/plans/B7-ai-integrasi.md) | AI WhatsApp: Edge Function `wa-connect` dan `wa-status` | SELESAI (2026-11-21) | Fungsi ACTIVE di cloud; 17/17 handler. Lihat docs/progress/b7e.md |
+| B7f | (docs/plans/B7-ai-integrasi.md) | AI WhatsApp: layar Hubungkan WhatsApp (QR \| kode pasangan) + `wa-disconnect` | SELESAI; GATE DEPLOY MENUNGGU (2026-11-23) | 21/21 handler, pgTAP 405/405, check_arch OK; check_all terblokir SDK 3.50.1 (lihat STATE.md). Lihat docs/progress/b7f.md |
+| B7g-B7h | (belum ditulis) | AI WhatsApp: penyetelan, uji | MENUNGGU | Mulai setelah GATE B7f; lihat docs/plans/B7-ai-integrasi.md |
 | B5, B6, B8 | (belum ditulis) | Printer nyata, Play Store, Pro | MENUNGGU | Lihat docs/backend/ROADMAP.md |
 
 Setelah No 21 selesai, kerjakan backend: BP0, lalu B1a-B1f (B0 setelah B1f, karena hasil B1 langsung terlihat di HP), rencana di docs/backend/ROADMAP.md. Baris berstatus MENUNGGU belum punya prompt dan jangan diambil; minta penyusunannya setelah B1f SELESAI.

@@ -1,46 +1,46 @@
 # STATE Laurum
-Diperbarui: 2026-11-21 | Cabang ai-whatsapp. Mode Integrasi AI WhatsApp.
+Diperbarui: 2026-11-23 | Cabang ai-whatsapp. Mode Integrasi AI WhatsApp.
 
 ## Sesi aktif
-B7e backend penautan WhatsApp: Edge Function `wa-connect` (QR + kode pasangan sekaligus)
-dan `wa-status` (status nyata ke wa_connections). UI belum disentuh; itu B7f.
-Basis 0ff9950; worker infra 26c497d.
+B7f UI penautan WhatsApp: layar Hubungkan WhatsApp memakai `wa-connect`/`wa-status`,
+mode Kode QR | Nomor telepon, dan Putuskan koneksi memakai `wa-disconnect`.
+Basis 7b5cf58; worker infra 26c497d.
 
 ## Status irisan
-- wa-connect: JWT pemilik -> /auth/v1/user; instance_id dari baris pemilik atau
-  `laurum-<8 hex owner>`; instance baru dibuat dengan qrcode:false. Tanpa nomor -> QR.
-  Dengan nomor (0 depan -> 62) -> sesi QR lama ditutup, sesi baru diminta, jawaban
-  memuat QR **dan** pairingCode. Jawaban lain: already_connected, invalid_number,
-  not_ready, unavailable.
-- wa-status: open/connecting/close -> terhubung/menunggu/terputus; RPC
-  set_wa_connection_status hanya saat status berubah, jadi connected_at tidak bergeser
-  (filter "pesan sebelum penautan" di worker tetap benar).
-- owner_id tidak pernah dari body; galat upstream tidak diteruskan (kode saja).
-- config.toml mendaftarkan dua fungsi (verify_jwt=false, handler verifikasi sendiri).
-- docs/progress/b7e.md memuat langkah deploy cloud dan cara membatalkan.
+- `WhatsappLinkGateway` (abstract + `FakeWhatsappLinkGateway`) di core/services;
+  `SupabaseWhatsappLinkGateway` di features/proposals/data; provider di
+  service_providers; `main.dart` memakai gateway nyata saat realAuth.
+- `whatsappConnectionProvider`: baca `wa-status` saat start, `disconnect` lewat
+  `wa-disconnect`; `setConnected` tetap untuk tes/dummy.
+- `whatsappLinkProvider`: mode qr|phone, `refresh` -> `wa-connect`, kedaluwarsa 60 dtk,
+  polling `wa-status` 3 dtk, pesan nomor kosong/tidak valid; pindah ke QR memuat QR baru.
+- Section: SegmentedControl, AppTextField nomor, `Image.memory` QR, kode pasangan,
+  BannerMessage error, AppButton per status.
+- `wa-disconnect`: handler + index + 4 tes + config.toml; docs/progress/b7f.md.
+- PARITY.md: empat baris aksi penautan.
 
 ## Keputusan pengguna terbaru
-- Kode pasangan di aplikasi DAN QR berjalan bersamaan seperti WhatsApp Web.
-- Urutan: B7e backend dulu (selesai), UI penautan di B7f.
+- Kode pasangan dan QR berjalan bersamaan (seperti WhatsApp Web).
+- SHA-1 debug Google OAuth sudah didaftarkan pemilik.
 
 ## Belum di-commit
-Tidak ada.
+`android/gradle.properties`, `android/settings.gradle.kts` (perbaikan toolchain AGP
+9.1.1 dari sesi setup, bukan B7f).
 
 ## Langkah berikutnya
-1. GATE B7e: pemilik menjalankan docs/progress/b7e.md (secret hanya nama, nilai di UI).
-2. B7f: layar Hubungkan WhatsApp memakai wa-connect/wa-status (SegmentedControl QR |
-   Nomor telepon, AppTextField, tes keyboard 300 dp), ganti FakeWhatsappConnection.
-3. Smoke infra enam kasus menunggu SUPABASE_SERVICE_ROLE_KEY di terminal pemilik.
-4. Tinjau usulan uji 081300000102 yang masih Menunggu.
+1. GATE B7f: pemilik deploy `wa-disconnect` (docs/progress/b7f.md) lalu uji di HP.
+2. Uji asap penautan butuh HP Android fisik (adb kosong).
 
 ## Blocker
-Tidak ada blocker kode. Uji cloud (fungsi + tunnel) belum dijalankan; itu tindakan pemilik.
-Sebelum reset PC (21 Nov 2026): branch ai-whatsapp, backend-newdesign, ui/*, dan dua backup
-stash sudah didorong ke origin; repo laurum-infra belum punya remote sehingga disimpan
-sebagai bundle + dump n8n/evolution di E:/Latihan Pemrograman/laurum-projects/_backup-20261121.
+Tidak ada blocker kode. Deploy cloud dan uji asap di HP adalah tindakan pemilik.
+
+Catatan lingkungan: Flutter 3.50.1 (rilis 18 Nov 2026) membuat check_all merah
+(611 info `material.dart` deprecated + 21 tes font-relayout). SDK dipin ke **3.47.9**
+di `D:\src\flutter` (tag 3.47.9; 3.50.1 = `ae9b586f34a`). Jangan upgrade tanpa
+migrasi ke `material_ui` dan perbaikan tes font tersebut.
 
 ## Bukti terakhir
-- npm test --prefix supabase: 17/17 lulus (delete-account 6, wa-connect 6, wa-status 5).
-- Bukti langsung ke Evolution v2.3.7 lokal (Supabase stub): QR 13.334 byte; pairing
-  keluar bersama QR 13.282 byte; status menunggu tersimpan; connected_at tidak bergeser;
-  instance uji dihapus. Tidak ada Dart/Flutter yang berubah pada tugas ini.
+- check_all: SEMUA HIJAU (1409 lulus, 4 skip) di Flutter 3.47.9.
+- npm test --prefix supabase: 21/21 (delete-account 6, wa-connect 6, wa-status 5,
+  wa-disconnect 4).
+- supabase test db: 405/405.

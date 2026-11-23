@@ -65,7 +65,16 @@ void main() {
         home: Scaffold(
           body: SingleChildScrollView(
             child: WhatsappLinkSection(
-              status: WhatsappLinkStatus.expired,
+              state: (
+                status: WhatsappLinkStatus.expired,
+                mode: WhatsappLinkMode.qr,
+                phone: '',
+                qr: null,
+                pairingCode: null,
+                error: null,
+              ),
+              onMode: (_) {},
+              onPhone: (_) {},
               onCheck: () {},
               onRefresh: () => reloads++,
               onDone: () {},

@@ -2,6 +2,8 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:intl/date_symbol_data_local.dart';
+import 'package:laurum/core/services/service_providers.dart';
+import 'package:laurum/core/services/whatsapp_link_gateway.dart';
 import 'package:laurum/features/shell/state/shell_state.dart';
 import 'package:laurum/main_dummy.dart';
 
@@ -45,6 +47,7 @@ void main() {
     await pumpAntrean(tester, container: scope, location: '/lainnya/ai/hubungkan', textScale: 2);
     expect(tester.takeException(), isNull);
     await tester.ensureVisible(find.text('Periksa koneksi'));
+    (scope.read(whatsappLinkGatewayProvider) as FakeWhatsappLinkGateway).connected = true;
     await tester.tap(find.text('Periksa koneksi'));
     await tester.pumpAndSettle();
     expect(scope.read(whatsappConnectionProvider), isTrue);

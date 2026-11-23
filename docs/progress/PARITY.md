@@ -157,3 +157,15 @@ dari daftar diff di atas. Tidak ada kasus BE-7 pada daftar ini.
 | Layar | Aksi | Dasar | Sumber logika dan tujuan | Keputusan | Verifikasi |
 | --- | --- | --- | --- | --- | --- |
 | Semua layar data hidup | Tarik-refresh | Proposal033, disetujui pengguna | SyncService.syncNow: push lalu pull, muat query baca-saja; DataRefreshActions dan AppDataRefresh melalui Root/Sub/FormScaffold | Tanpa reset akun/draft/filter; pesan offline/gagal/belum siap; respons akun lama tidak membaca akun baru | data_refresh_actions_test, data_refresh_pages_test, data_refresh_two_devices_test, app_data_refresh_test |
+
+## Penautan WhatsApp nyata (B7f, 23 Nov 2026)
+
+| Layar | Aksi | Lama/baru | Sumber logika | Tujuan dan sumbernya | Keputusan | Bukti |
+| --- | --- | --- | --- | --- | --- | --- |
+| Pengaturan AI & WhatsApp | Status terhubung | ada keduanya | whatsappConnectionProvider -> wa-status | PRD B 12; spec 28 | FakeWhatsappConnection diganti gateway nyata; build dummy tetap palsu | ai_settings_pages_test, ai_settings_state_test |
+| Hubungkan WhatsApp | Pindai QR | ada | whatsappLinkProvider -> wa-connect tanpa nomor | PRD B 12; spec 28 | QR Evolution ditampilkan Image.memory; kedaluwarsa 60 dtk; polling wa-status 3 dtk | ai_sections_test, whatsapp_link_keyboard_test, golden whatsapp_waiting |
+| Hubungkan WhatsApp | Kode pasangan | baru (disetujui pengguna) | whatsappLinkProvider -> wa-connect dengan number | PRD B 12; keputusan pengguna 21 Nov 2026 | SegmentedControl QR \| Nomor telepon memakai komponen registry; 0 depan -> 62 di server | ai_settings_state_test, ai_settings_pages_test |
+| Pengaturan AI & WhatsApp | Putuskan koneksi | ada | whatsappConnectionProvider.disconnect -> wa-disconnect | PRD B 12; spec 28 | logout instance Evolution lalu stempel terputus; gagal = status tidak berubah | wa-disconnect handler.test, ai_settings_pages_test |
+
+Akurasi AI contoh tetap tidak dirender sebagai data nyata pada build Drift (AI-7);
+proposalSeedProvider hanya diisi fixture pada build dummy.

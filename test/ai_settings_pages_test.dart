@@ -1,6 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:intl/date_symbol_data_local.dart';
+import 'package:laurum/core/services/service_providers.dart';
+import 'package:laurum/core/services/whatsapp_link_gateway.dart';
 import 'package:laurum/features/proposals/state/ai_settings.dart';
 import 'package:laurum/features/proposals/state/whatsapp_link.dart';
 import 'package:laurum/features/shell/state/shell_state.dart';
@@ -36,9 +38,11 @@ void main() {
     await tester.tap(find.text('Hubungkan WhatsApp'));
     await tester.pumpAndSettle();
     expect(find.text('Menunggu pindai'), findsOneWidget);
+    expect(host.container.read(whatsappLinkProvider).status, WhatsappLinkStatus.waiting);
+    (host.container.read(whatsappLinkGatewayProvider) as FakeWhatsappLinkGateway).connected = true;
     await tester.tap(find.text('Periksa koneksi'));
     await tester.pumpAndSettle();
-    expect(host.container.read(whatsappLinkProvider), WhatsappLinkStatus.connected);
+    expect(host.container.read(whatsappLinkProvider).status, WhatsappLinkStatus.connected);
     await tester.tap(find.text('Kembali ke pengaturan'));
     await tester.pumpAndSettle();
     expect(host.container.read(whatsappConnectionProvider), isTrue);

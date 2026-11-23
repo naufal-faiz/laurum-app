@@ -8,6 +8,11 @@ import 'package:laurum/core/services/local_data_service.dart';
 import 'package:laurum/core/services/photo_picker.dart';
 import 'package:laurum/core/services/print_service.dart';
 import 'package:laurum/core/services/sync_service.dart';
+import 'package:laurum/core/services/whatsapp_link_gateway.dart';
+
+final whatsappLinkGatewayProvider = Provider<WhatsappLinkGateway>(
+  (ref) => FakeWhatsappLinkGateway(),
+);
 
 final printServiceProvider = Provider<PrintService>((ref) {
   return FakePrintService();

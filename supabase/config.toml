@@ -442,3 +442,9 @@ enabled = true
 verify_jwt = false
 entrypoint = "./functions/wa-status/index.ts"
 
+# Owner unlink: logout the Evolution instance and stamp wa_connections.
+[functions.wa-disconnect]
+enabled = true
+verify_jwt = false
+entrypoint = "./functions/wa-disconnect/index.ts"
+
