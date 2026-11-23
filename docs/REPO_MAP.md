@@ -52,7 +52,7 @@ flutter, cupertino_icons, flutter_riverpod, go_router, equatable, intl, ionicons
 - expense_repository.dart (13): ExpenseRepository
 - local_settings_repository.dart (6): LocalSettingsRepository
 - order_repository.dart (41): OrderRepository
-- proposal_repository.dart (13): ProposalRepository
+- proposal_repository.dart (14): ProposalRepository
 - receipt_settings_repository.dart (6): ReceiptSettingsRepository
 - report_repository.dart (10): ReportRepository
 - savings_repository.dart (9): SavingsRepository
@@ -137,9 +137,9 @@ flutter, cupertino_icons, flutter_riverpod, go_router, equatable, intl, ionicons
 - auth_config.dart (49): AuthConfig
 - auth_failure.dart (8): AuthFailureKind, AuthFailure
 - auth_service.dart (32): AuthService
-- contact_source.dart (31): ContactItem, ContactSource, ContactPermissionDenied, FakeContactSource
+- contact_source.dart (36): ContactItem, ContactSource, ContactPermissionDenied, FakeContactSource
 - data_refresh_failure.dart (8): DataRefreshFailure
-- device_contact_source.dart (55): DeviceContactSource
+- device_contact_source.dart (72): DeviceContactSource
 - device_external_launcher.dart (83): DeviceExternalLauncher
 - dummy_history.dart (13): DummyHistory, dummyHistoryEnabledProvider, dummyHistoryProvider
 - export_service.dart (19): ExportService, FakeExportService
@@ -541,8 +541,8 @@ flutter, cupertino_icons, flutter_riverpod, go_router, equatable, intl, ionicons
 
 ### lib/features/proposals/data/
 - account_proposal_fixtures.dart (23):
-- drift_proposal_repository.dart (72): DriftProposalRepository
-- in_memory_proposal_repository.dart (60): InMemoryProposalRepository, proposalSeedProvider, inMemoryProposalRepositoryProvider
+- drift_proposal_repository.dart (77): DriftProposalRepository
+- in_memory_proposal_repository.dart (68): InMemoryProposalRepository, proposalSeedProvider, inMemoryProposalRepositoryProvider
 - proposal_demo_accuracy_fixture.dart (2):
 - proposal_fixtures.dart (47):
 - proposal_storage_mapping.dart (88):
@@ -551,9 +551,9 @@ flutter, cupertino_icons, flutter_riverpod, go_router, equatable, intl, ionicons
 ### lib/features/proposals/pages/
 - ai_routes.dart (15):
 - ai_settings_page.dart (86): AiSettingsPage
-- proposal_detail_page.dart (95): ProposalDetailPage
+- proposal_detail_page.dart (97): ProposalDetailPage
 - proposal_history_page.dart (48): ProposalHistoryPage
-- proposal_review_flow.dart (72):
+- proposal_review_flow.dart (74):
 - proposal_service_picker_flow.dart (33):
 - proposal_weight_flow.dart (15):
 - proposal_weight_sheet.dart (55): ProposalWeightSheet
@@ -562,14 +562,14 @@ flutter, cupertino_icons, flutter_riverpod, go_router, equatable, intl, ionicons
 ### lib/features/proposals/state/
 - ai_settings.dart (25): AiPreferences, AiSettings, aiSettingsProvider
 - proposal_accept.dart (71): UnlinkedCancellation
-- proposal_actions.dart (77): ProposalActions, proposalActionsProvider
+- proposal_actions.dart (88): ProposalActions, ProposalChangedDuringReview, proposalActionsProvider
 - proposal_demo_accuracy.dart (4): proposalDemoAccuracyProvider
 - proposal_draft.dart (45): ProposalDraft
-- proposal_draft_controller.dart (62): ProposalDraftController
+- proposal_draft_controller.dart (86): ProposalDraftController
 - proposal_history.dart (46): ProposalHistory, ProposalHistoryFilter, proposalHistoryProvider, proposalHistoryFilterProvider
 - proposal_order.dart (70):
 - proposal_review.dart (12): proposalDraftProvider
-- proposal_review_data.dart (48): ProposalReview, proposalReviewProvider
+- proposal_review_data.dart (80): ProposalReview, proposalReviewProvider
 - whatsapp_link.dart (94): WhatsappLink, whatsappLinkProvider
 - whatsapp_link_state.dart (45): WhatsappLinkStatus, WhatsappLinkMode, WhatsappLinkState
 
@@ -1165,13 +1165,13 @@ flutter, cupertino_icons, flutter_riverpod, go_router, equatable, intl, ionicons
 - proposal_card_test.dart (41):
 - proposal_detail_sections_test.dart (146):
 - proposal_estimate_approval_test.dart (56):
-- proposal_estimated_weight_test.dart (84):
+- proposal_estimated_weight_test.dart (136):
 - proposal_footer_section_test.dart (83):
 - proposal_golden_test.dart (35):
 - proposal_history_page_test.dart (61):
 - proposal_keyboard_test.dart (48):
 - proposal_order_rollback_test.dart (54): FailingProposalOrder
-- proposal_pages_test.dart (89):
+- proposal_pages_test.dart (121):
 - proposal_retry_test.dart (60): FailOnceProposalRepository
 - proposal_sections_test.dart (94):
 - proposal_unlinked_cancellation_test.dart (83):
