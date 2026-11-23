@@ -75,6 +75,7 @@ test("Creates the owner instance and returns a QR without a phone number", async
   const created = calls.find((c) => c.url.endsWith("/instance/create"));
   assert.equal(created?.body.integration, "WHATSAPP-BAILEYS");
   assert.equal(created?.body.qrcode, false);
+  assert.equal(created?.body.readMessages, false);
   const inserted = calls.find((c) => c.url.endsWith("/rest/v1/wa_connections") && c.method === "POST");
   assert.equal(inserted?.body.owner_id, owner);
   assert.equal(inserted?.body.instance_id, instance);

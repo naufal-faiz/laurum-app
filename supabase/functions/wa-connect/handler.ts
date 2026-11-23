@@ -95,7 +95,7 @@ export function createHandler(
           qrcode: false,
           integration: "WHATSAPP-BAILEYS",
           groupsIgnore: true,
-          readMessages: true,
+          readMessages: false,
           alwaysOnline: false,
           syncFullHistory: false,
         });

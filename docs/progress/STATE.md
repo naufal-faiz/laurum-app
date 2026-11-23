@@ -24,6 +24,10 @@ Basis 7b5cf58; worker infra 26c497d.
 - SHA-1 debug Google OAuth sudah didaftarkan pemilik.
 
 ## Langkah berikutnya
+Perbaikan notifikasi: `wa-connect` membuat instance Evolution dengan `readMessages: false`.
+Pemilik deploy `wa-connect` dan menonaktifkan Read Messages pada instance yang sudah aktif,
+lalu uji notifikasi dan rekomendasi dengan satu pesan masuk dari HP lain.
+
 1. GATE B7f: pemilik deploy `wa-disconnect` (docs/progress/b7f.md) lalu uji di HP.
 2. Uji alur penautan dan putus koneksi di HP setelah deploy `wa-disconnect`.
 
