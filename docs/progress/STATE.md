@@ -31,11 +31,11 @@ Perbaikan notifikasi: `wa-connect` membuat instance Evolution dengan `readMessag
 Pemilik deploy `wa-connect` dan menonaktifkan Read Messages pada instance yang sudah aktif,
 lalu uji notifikasi dan rekomendasi dengan satu pesan masuk dari HP lain.
 
-1. GATE B7f: pemilik deploy `wa-disconnect` (docs/progress/b7f.md) lalu uji di HP.
-2. Uji alur penautan dan putus koneksi di HP setelah deploy `wa-disconnect`.
+1. GATE B7f: `wa-disconnect` sudah ACTIVE v1 di Supabase produksi pada 24 Nov 2026.
+2. Pulihkan Quick Tunnel dan `EVOLUTION_URL`, lalu uji putus koneksi di HP dan periksa status Evolution.
 
 ## Blocker
-Tidak ada blocker kode. Deploy cloud dan uji asap di HP adalah tindakan pemilik.
+Uji asap B7f menunggu Quick Tunnel aktif dan URL baru di Supabase.
 
 Catatan lingkungan: Flutter 3.50.1 (rilis 18 Nov 2026) membuat check_all merah
 (611 info `material.dart` deprecated + 21 tes font-relayout). SDK dipin ke **3.47.9**
