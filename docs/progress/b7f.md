@@ -18,8 +18,9 @@ mode Kode QR | Nomor telepon (kode pasangan), dan tombol Putuskan koneksi memaka
 ## Langkah pemilik ke cloud (urutan)
 
 Status 24 Nov 2026: `wa-disconnect` sudah di-deploy dan terverifikasi ACTIVE v1.
-`wa-connect` dan `wa-status` juga ACTIVE. Uji putus koneksi di HP masih menunggu
-jalur Evolution melalui Quick Tunnel aktif.
+`wa-connect` dan `wa-status` juga ACTIVE. Pada 26 Nov 2026, pemilik melaporkan
+putus koneksi berhasil dari aplikasi, dan status instance Evolution terverifikasi `close`.
+Pemilik juga mengonfirmasi taut ulang dan penerimaan rekomendasi setelahnya. GATE B7f lulus.
 
 1. Deploy fungsi baru dari mesin pemilik (rahasia sudah ada dari B7e, jangan diubah):
    `npx supabase functions deploy wa-disconnect --project-ref <ref>`

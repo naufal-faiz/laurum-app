@@ -32,10 +32,11 @@ Pemilik deploy `wa-connect` dan menonaktifkan Read Messages pada instance yang s
 lalu uji notifikasi dan rekomendasi dengan satu pesan masuk dari HP lain.
 
 1. GATE B7f: `wa-disconnect` sudah ACTIVE v1 di Supabase produksi pada 24 Nov 2026.
-2. Pulihkan Quick Tunnel dan `EVOLUTION_URL`, lalu uji putus koneksi di HP dan periksa status Evolution.
+2. GATE B7f lulus pada 26 Nov 2026: pemilik menguji putus koneksi, taut ulang, dan masuknya rekomendasi. Status Evolution saat putus terverifikasi `close`.
+3. B7g siap dimulai setelah pemilik menyediakan 15–20 percakapan WhatsApp asli yang sudah disamarkan beserta hasil yang diharapkan.
 
 ## Blocker
-Uji asap B7f menunggu Quick Tunnel aktif dan URL baru di Supabase.
+Tidak ada blocker pada uji putus koneksi B7f.
 
 Catatan lingkungan: Flutter 3.50.1 (rilis 18 Nov 2026) membuat check_all merah
 (611 info `material.dart` deprecated + 21 tes font-relayout). SDK dipin ke **3.47.9**
