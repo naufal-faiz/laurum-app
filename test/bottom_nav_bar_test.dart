@@ -85,6 +85,13 @@ void main() {
       ),
     );
     expect(tester.takeException(), isNull);
+    final customers = tester.widget<Text>(find.text('Pelanggan'));
+    expect(customers.maxLines, 1);
+    expect(customers.overflow, TextOverflow.ellipsis);
+    expect(
+      tester.getRect(find.text('Pelanggan')).right,
+      lessThan(tester.getRect(find.text('Lainnya')).left),
+    );
     expect(
       tester.getSemantics(find.bySemanticsLabel('Transaksi baru')),
       matchesSemantics(

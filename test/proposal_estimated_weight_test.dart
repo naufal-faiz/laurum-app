@@ -1,9 +1,12 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:laurum/core/domain/customer.dart';
 import 'package:laurum/core/domain/domain_enums.dart';
 import 'package:laurum/core/domain/proposal.dart';
 import 'package:laurum/core/services/contact_source.dart';
 import 'package:laurum/core/services/repository_providers.dart';
+import 'package:laurum/features/orders/state/antrean_data.dart';
+import 'package:laurum/features/orders/state/antrean_search.dart';
 import 'package:laurum/features/proposals/data/in_memory_proposal_repository.dart';
 import 'package:laurum/features/proposals/state/proposal_review.dart';
 import 'package:laurum/main_dummy.dart';
@@ -110,7 +113,37 @@ void main() {
     final c = scope(null, contacts: contacts);
     final draft = await c.read(proposalDraftProvider('weight-test').future);
     expect(draft!.name, 'Ibu Sari');
+    final queue = await c.read(antreanDataProvider.future);
+    expect(queue.proposalCustomer(queue.proposals.single), 'Ibu Sari');
+    expect(searchQueueProposals(queue, 'Ibu Sari'), hasLength(1));
     expect(contacts.getContactsCallCount, 0);
+  });
+
+  test('Antrean and the form use the Laurum customer for a matching phone', () async {
+    final c = scope(
+      null,
+      contacts: FakeContactSource(
+        contacts: [
+          const ContactItem(name: 'Nama kontak HP', phone: '+62 812 3456 7890'),
+        ],
+      ),
+    );
+    final customers = c.read(customerRepositoryProvider);
+    final ownerId = (await customers.getCustomers()).first.ownerId;
+    await customers.saveCustomer(
+      Customer(
+        id: 'ratna-test',
+        ownerId: ownerId,
+        createdAt: DateTime(2026),
+        name: 'Ratna',
+        phone: '81234567890',
+      ),
+    );
+    final queue = await c.read(antreanDataProvider.future);
+    expect(queue.proposalCustomer(queue.proposals.single), 'Ratna');
+    expect(searchQueueProposals(queue, 'Ratna'), hasLength(1));
+    final draft = await c.read(proposalDraftProvider('weight-test').future);
+    expect(draft!.name, 'Ratna');
   });
 
   test('an open draft follows the AI service until the owner chooses a service', () async {

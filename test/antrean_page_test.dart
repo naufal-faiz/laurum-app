@@ -51,7 +51,7 @@ void main() {
     expect(find.text('Buat Transaksi'), findsWidgets);
     expect(tester.takeException(), isNull);
   });
-  testWidgets('WhatsApp banner follows fake connection and does not block order data', (
+  testWidgets('disconnected WhatsApp does not show a banner or connect action in Antrean', (
     tester,
   ) async {
     final host = await pumpAntrean(tester);
@@ -59,15 +59,8 @@ void main() {
     expect(find.text(banner), findsNothing);
     host.container.read(whatsappConnectionProvider.notifier).setConnected(connected: false);
     await tester.pumpAndSettle();
-    expect(find.text(banner), findsOneWidget);
+    expect(find.text(banner), findsNothing);
+    expect(find.text('Hubungkan'), findsNothing);
     expect(find.text('Semua 12'), findsOneWidget);
-    await tester.tap(find.text('Hubungkan'));
-    await tester.pumpAndSettle();
-    expect(find.text('Hubungkan WhatsApp'), findsWidgets);
-    expect(host.router.canPop(), isTrue);
-    expect(find.text('Menunggu pindai'), findsOneWidget);
-    host.router.pop();
-    await tester.pumpAndSettle();
-    expect(find.text(banner), findsOneWidget);
   });
 }

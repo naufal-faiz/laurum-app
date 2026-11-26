@@ -47,15 +47,21 @@ class AiPreferencesSection extends StatelessWidget {
           ],
         ),
       ),
-      const SectionHeader(title: 'Penyimpanan pesan'),
+      const Padding(
+        padding: EdgeInsets.only(top: AppSpacing.xxsmall),
+        child: SectionHeader(title: 'Penyimpanan pesan'),
+      ),
       const AppCard(
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           spacing: AppSpacing.cardGap,
           children: [
-            AppText('Privasi pelanggan', variant: AppTextVariant.label),
-            AppText('Hapus pesan setelah 30 hari (bawaan)'),
-            AppText('Hanya pesan terkait pesanan yang disimpan. Pesan lain langsung dibuang.'),
+            AppText('Privasi pelanggan', variant: AppTextVariant.bodyStrong),
+            AppText('Hapus pesan setelah 30 hari (bawaan)', variant: AppTextVariant.label),
+            AppText(
+              'Hanya pesan terkait pesanan yang disimpan. Pesan lain langsung dibuang.',
+              variant: AppTextVariant.caption,
+            ),
           ],
         ),
       ),

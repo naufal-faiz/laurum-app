@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:laurum/core/icons/app_icons.dart';
 import 'package:laurum/core/theme/app_colors.dart';
+import 'package:laurum/core/theme/app_spacing.dart';
 import 'package:laurum/shared/widgets/atoms/app_icon.dart';
 import 'package:laurum/shared/widgets/atoms/app_text.dart';
 
@@ -42,11 +43,16 @@ class NavItem extends StatelessWidget {
               size: 23,
               color: selected ? AppColors.primary : AppColors.ink3,
             ),
-            AppText(
-              label,
-              variant: selected ? AppTextVariant.label : AppTextVariant.caption,
-              color: selected ? AppColors.primary : AppColors.ink3,
-              textAlign: TextAlign.center,
+            Padding(
+              padding: const EdgeInsets.symmetric(horizontal: AppSpacing.xxsmall / 2),
+              child: AppText(
+                label,
+                variant: selected ? AppTextVariant.label : AppTextVariant.caption,
+                color: selected ? AppColors.primary : AppColors.ink3,
+                textAlign: TextAlign.center,
+                maxLines: 1,
+                overflow: TextOverflow.ellipsis,
+              ),
             ),
           ],
         ),

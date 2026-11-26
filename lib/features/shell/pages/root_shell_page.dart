@@ -12,7 +12,6 @@ import 'package:laurum/features/orders/widgets/antrean_header_section.dart';
 import 'package:laurum/features/settings/widgets/settings_header_section.dart';
 import 'package:laurum/features/shell/state/shell_state.dart';
 import 'package:laurum/features/sync/state/data_refresh_actions.dart';
-import 'package:laurum/shared/widgets/atoms/app_button.dart';
 import 'package:laurum/shared/widgets/molecules/banner_message.dart';
 import 'package:laurum/shared/widgets/molecules/sync_indicator.dart';
 import 'package:laurum/shared/widgets/templates/root_scaffold.dart';
@@ -87,18 +86,6 @@ class RootShellPage extends ConsumerWidget {
                 message: 'Sinkronisasi gagal. Data di HP tetap tersimpan.',
                 variant: BannerMessageVariant.error,
               ),
-            if (navigationShell.currentIndex == 1 &&
-                !ref.watch(whatsappConnectionProvider).connected) ...[
-              const BannerMessage(
-                message: 'WhatsApp terputus. AI berhenti membaca pesan.',
-                variant: BannerMessageVariant.warning,
-              ),
-              AppButton(
-                'Hubungkan',
-                variant: AppButtonVariant.actionOutline,
-                onPressed: () => context.push('/lainnya/ai/hubungkan'),
-              ),
-            ],
             Expanded(child: navigationShell),
           ],
         ),

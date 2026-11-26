@@ -29,7 +29,7 @@ class ProposalMessageSection extends StatelessWidget {
     spacing: AppSpacing.cardGap,
     children: [
       CustomerContactCard(
-        name: review.customer?.name ?? review.proposal.customerName,
+        name: review.suggestedName,
         phone: review.customer?.phone ?? review.proposal.phone,
         onContact: onWhatsApp,
         badge: review.customer == null && review.proposal.status == ProposalStatus.menunggu

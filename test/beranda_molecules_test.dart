@@ -43,7 +43,7 @@ void main() {
 
   testWidgets('MiniBarChart ignores future days', (tester) async {
     await tester.pumpWidget(
-      _host(const MiniBarChart(amounts: [1, null, 3, 4])),
+      _host(const SizedBox(width: 130, child: MiniBarChart(amounts: [1, null, 3, 4, 5, 6, 7]))),
     );
     expect(tester.takeException(), isNull);
   });

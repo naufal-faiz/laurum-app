@@ -34,9 +34,7 @@ List<Proposal> searchQueueProposals(AntreanData data, String query) {
   if (term.isEmpty) return data.proposals;
   final numbers = {for (final order in data.orders) order.id: order.orderNo};
   return data.proposals.where((proposal) {
-    final customer = proposal.customerId == null
-        ? proposal.customerName
-        : data.customer(proposal.customerId);
+    final customer = data.proposalCustomer(proposal);
     return '$customer ${proposal.sourceText} ${numbers[proposal.orderId] ?? ''}'
         .toLowerCase()
         .contains(term);

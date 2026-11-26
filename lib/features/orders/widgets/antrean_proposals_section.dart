@@ -42,9 +42,7 @@ class AntreanProposalsSection extends StatelessWidget {
         Padding(
           padding: const EdgeInsets.only(bottom: AppSpacing.cardGap),
           child: ProposalCard(
-            customerName: proposal.customerId == null
-                ? proposal.customerName
-                : data.customer(proposal.customerId),
+            customerName: data.proposalCustomer(proposal),
             summary: proposal.sourceText,
             timeLabel: Formatters.jam(proposal.createdAt),
             needsReview: true,

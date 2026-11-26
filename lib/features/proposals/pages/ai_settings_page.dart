@@ -14,7 +14,6 @@ import 'package:laurum/shared/widgets/molecules/banner_message.dart';
 import 'package:laurum/shared/widgets/molecules/menu_row.dart';
 import 'package:laurum/shared/widgets/molecules/notice_ai.dart';
 import 'package:laurum/shared/widgets/molecules/section_header.dart';
-import 'package:laurum/shared/widgets/molecules/sync_indicator.dart';
 import 'package:laurum/shared/widgets/organisms/confirm_modal.dart';
 import 'package:laurum/shared/widgets/templates/sub_scaffold.dart';
 
@@ -33,14 +32,13 @@ class AiSettingsPage extends ConsumerWidget {
       backLabel: 'Kembali',
       appBarVariant: AppBarSubVariant.detail,
       onBack: () => context.canPop() ? context.pop() : context.go('/lainnya'),
-      trailing: SyncIndicator(
-        state: SyncState.values.byName(ref.watch(shellSyncStatusProvider).name),
-      ),
       body: ListView(
         padding: const EdgeInsets.all(AppSpacing.screenPadding),
         children: [
           const SectionHeader(title: 'Pengaturan AI'),
+          const SizedBox(height: AppSpacing.cardGap),
           const NoticeAi(),
+          const SizedBox(height: AppSpacing.large),
           AiConnectionSection(
             connected: connection.connected,
             phone: connection.phone ?? '',
@@ -61,18 +59,23 @@ class AiSettingsPage extends ConsumerWidget {
               }
             },
           ),
-          if (check.hasError || check.value == false)
+          if (check.hasError || check.value == false) ...[
+            const SizedBox(height: AppSpacing.cardGap),
             const BannerMessage(
               message: 'Koneksi WhatsApp belum bisa diperiksa. Coba lagi.',
               variant: BannerMessageVariant.warning,
             ),
+          ],
+          const SizedBox(height: AppSpacing.large),
           AiPreferencesSection(
             value: preferences,
             onRead: (value) => actions.readMessages(enabled: value),
             onGroups: (value) => actions.ignoreGroups(enabled: value),
             onCancellation: (value) => actions.detectCancellation(enabled: value),
           ),
+          const SizedBox(height: AppSpacing.large),
           const SectionHeader(title: 'Riwayat'),
+          const SizedBox(height: AppSpacing.xlarge),
           MenuRow(
             label: 'Riwayat usulan AI',
             subtitle: history == null
