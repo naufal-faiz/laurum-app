@@ -24,15 +24,15 @@ void main() {
     final scope = recoveryScope();
     final host = await pumpAntrean(tester, container: scope, location: '/beranda');
     expect(host.router.routeInformationProvider.value.uri.path, '/password-baru');
-    expect(find.text('Buat password baru'), findsWidgets);
+    expect(find.text('Password Baru'), findsWidgets);
 
-    await fillAuthField(tester, 'Password baru', 'pendek');
+    await fillAuthField(tester, 'Password', 'pendek');
     await fillAuthField(tester, 'Konfirmasi password', 'pendek');
     await tapAuthButton(tester, 'Simpan password');
     expect(find.text('Password minimal 8 karakter.'), findsOneWidget);
     expect(host.router.routeInformationProvider.value.uri.path, '/password-baru');
 
-    await fillAuthField(tester, 'Password baru', 'NewPass123!');
+    await fillAuthField(tester, 'Password', 'NewPass123!');
     await fillAuthField(tester, 'Konfirmasi password', 'NewPass123!');
     await tapAuthButton(tester, 'Simpan password');
     expect(find.text('Password berhasil diperbarui'), findsOneWidget);
@@ -47,7 +47,7 @@ void main() {
     final scope = recoveryScope();
     await pumpAntrean(tester, container: scope, location: '/password-baru');
     final save = find.widgetWithText(AppButton, 'Simpan password');
-    await expectKeyboardVisible(tester, field: authField('Password baru'), save: save);
+    await expectKeyboardVisible(tester, field: authField('Password'), save: save);
     await expectKeyboardVisible(tester, field: authField('Konfirmasi password'), save: save);
   });
 }

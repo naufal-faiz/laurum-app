@@ -29,6 +29,16 @@ Future<ProviderContainer> r10PasswordScope() async {
   return scope;
 }
 
+ProviderContainer r10RecoveryScope() => r10Scope(
+  auth: FakeAuthService(
+    isSignedIn: false,
+    recovering: true,
+    userId: dummyOwnerId,
+    email: dummyGoogleEmail,
+    accounts: dummyAuthAccounts(),
+  ),
+);
+
 Finder authField(String label) => find.descendant(
   of: find.byWidgetPredicate((w) => w is AppTextField && w.label == label),
   matching: find.byType(TextField),
@@ -40,7 +50,11 @@ Future<void> pumpAuthSection(WidgetTester tester, Widget child) => tester.pumpWi
     home: Scaffold(body: SingleChildScrollView(child: child)),
   ),
 );
-Future<void> fillAuthField(WidgetTester tester, String label, String value) async {
+Future<void> fillAuthField(
+  WidgetTester tester,
+  String label,
+  String value,
+) async {
   final field = authField(label);
   await tester.ensureVisible(field);
   await tester.pumpAndSettle();

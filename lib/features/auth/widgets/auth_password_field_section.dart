@@ -20,12 +20,14 @@ class AuthPasswordFieldSection extends StatelessWidget {
     this.label = 'Password',
     this.hint,
     this.error,
+    this.textInputAction = TextInputAction.done,
     super.key,
   });
 
   final bool visible, busy;
   final String label;
   final String? hint, error;
+  final TextInputAction textInputAction;
   final ValueChanged<String> onPassword;
   final VoidCallback onToggle;
   final VoidCallback? onForgot;
@@ -49,7 +51,10 @@ class AuthPasswordFieldSection extends StatelessWidget {
             ),
             if (onForgot != null)
               Flexible(
-                child: InlineLink('Lupa password?', onTap: busy ? null : onForgot),
+                child: InlineLink(
+                  'Lupa password?',
+                  onTap: busy ? null : onForgot,
+                ),
               ),
           ],
         ),
@@ -63,7 +68,7 @@ class AuthPasswordFieldSection extends StatelessWidget {
           errorText: error,
           hint: hint,
           keyboardType: TextInputType.visiblePassword,
-          textInputAction: TextInputAction.done,
+          textInputAction: textInputAction,
           onChanged: onPassword,
           trailing: Padding(
             padding: const EdgeInsets.only(right: AppSpacing.smallMedium),

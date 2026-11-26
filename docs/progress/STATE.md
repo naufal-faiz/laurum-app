@@ -1,6 +1,16 @@
 # STATE Laurum
 Diperbarui: 2026-11-26 | Cabang ui/ai-whatsapp-settings. Versi aplikasi 1.1.0+8.
 
+## Redesign Password Baru (cabang ui/redesign-auth-reset)
+Frame `4294969106` selesai 26 Nov 2026 di worktree `laurum-auth-redesign`,
+berbasis commit 74e3ca2. Halaman memakai AuthScaffold + AuthHero 240 + AuthCard:
+judul "Password Baru", dua field sandi, kartu aturan statis, trust, dan tautan
+"Sudah selesai? Masuk". Provider, state, callback, dan kunci tes tidak berubah.
+Meter kekuatan tidak dibuat karena tidak ada state kekuatan (sandi tidak masuk
+state UI). Lupa Password dan Verifikasi OTP menunggu commit alur OTP dari
+cabang ui/ai-whatsapp-settings. Bukti: `check_all` 1.421 lulus / 4 dilewati;
+golden `r10_new_password` baru; tes keyboard `/password-baru` ditambahkan.
+
 ## Sesi aktif
 Reset password mengikuti frame Lupa Password, Verifikasi OTP, dan Password Baru.
 OTP khusus reset; konfirmasi pendaftaran tetap lewat tautan.
