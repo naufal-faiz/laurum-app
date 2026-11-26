@@ -8,12 +8,12 @@ import 'antrean_test_host.dart';
 
 void main() {
   setUpAll(() => initializeDateFormatting('id_ID'));
-  testWidgets('sync indicator also follows service in standalone root pages', (tester) async {
+  testWidgets('sync indicator follows service on root tabs', (tester) async {
     final sync = FakeSyncService(initialStatus: SyncServiceStatus.offline);
     addTearDown(sync.dispose);
     final scope = ProviderContainer(overrides: dummyOverrides(syncService: sync));
-    final host = await pumpAntrean(tester, container: scope, location: '/lainnya/ai');
-    for (final path in ['/lainnya/ai', '/lainnya/ai/riwayat', '/lainnya/pengeluaran']) {
+    final host = await pumpAntrean(tester, container: scope, location: '/antrean');
+    for (final path in ['/antrean', '/lainnya']) {
       host.router.go(path);
       await tester.pumpAndSettle();
       expect(find.text('Offline'), findsOneWidget);

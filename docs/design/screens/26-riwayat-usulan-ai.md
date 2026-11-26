@@ -1,8 +1,8 @@
 # 26 - Riwayat Usulan AI
 Rute: /lainnya/ai/riwayat | Prompt: 80
-Frame: Lainnya - Riwayat Usulan AI. Template: RootScaffold, Lainnya aktif.
+Frame: Lainnya - Riwayat Usulan AI. Template: SubScaffold dengan AppBarSub detail. Kembali ke Pengaturan AI dan WhatsApp. Tanpa navbar bawah.
 Komposisi: ProposalHistorySection (ChipBar, BannerMessage ringkasan historis,
-MenuRow usulan terbaru, EmptyState filter kosong). Padding akhir bebas tombol tengah.
+MenuRow usulan terbaru, EmptyState filter kosong).
 Provider: proposalHistoryProvider, proposalHistoryFilterProvider.
 
 Data: tiga usulan aktual, tanggal menurun; status dari ProposalRepository.
@@ -13,8 +13,7 @@ Daftar berisi hanya usulan aktual; banner menjelaskan ringkasan historis.
 Ketuk MenuRow -> detail, termasuk detail yang sudah diproses (readonly).
 Gagal memuat -> Coba lagi; filter tanpa rincian -> EmptyState.
 
-Selisih .pen: urutan terbaru dahulu; banner menjelaskan batas ringkasan historis;
-nav empat tab dan tombol Transaksi mengikuti revisi terakhir pengguna.
+Selisih .pen: urutan terbaru dahulu; banner menjelaskan batas ringkasan historis.
 Verifikasi: hitungan fixture, perubahan status, filter, buka detail, retry,
 golden, 320 px/teks 2x. Perangkat Android/iOS belum diuji untuk layar ini.
 

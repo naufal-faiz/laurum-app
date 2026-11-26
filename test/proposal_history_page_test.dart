@@ -4,6 +4,8 @@ import 'package:intl/date_symbol_data_local.dart';
 import 'package:laurum/features/proposals/state/proposal_history.dart';
 import 'package:laurum/features/proposals/state/proposal_review.dart';
 import 'package:laurum/main_dummy.dart';
+import 'package:laurum/shared/widgets/molecules/app_bar_sub.dart';
+import 'package:laurum/shared/widgets/organisms/bottom_nav_bar.dart';
 
 import 'antrean_test_host.dart';
 
@@ -11,6 +13,8 @@ void main() {
   setUpAll(() => initializeDateFormatting('id_ID'));
   testWidgets('history filters baseline and opens actual proposal', (tester) async {
     final host = await pumpAntrean(tester, location: '/lainnya/ai/riwayat');
+    expect(find.widgetWithText(AppBarSub, 'Riwayat usulan AI'), findsOneWidget);
+    expect(find.byType(BottomNavBar), findsNothing);
     expect(find.text('Menunggu 3'), findsOneWidget);
     await tester.tap(find.text('Bu Rina'));
     await tester.pumpAndSettle();
@@ -21,6 +25,9 @@ void main() {
     await tester.pumpAndSettle();
     expect(find.text('Belum ada rincian usulan'), findsOneWidget);
     expect(find.textContaining('Riwayat lama:'), findsOneWidget);
+    await tester.tap(find.byTooltip('Kembali'));
+    await tester.pumpAndSettle();
+    expect(find.text('Pengaturan AI & WhatsApp'), findsOneWidget);
   });
   testWidgets('history load failure can retry', (tester) async {
     var calls = 0;
