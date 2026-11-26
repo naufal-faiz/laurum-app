@@ -20,7 +20,7 @@ Template: RootScaffold dari RootShellPage; isi memakai SettingsMenuSection.
 | Key tes | antrean-golden dari host; Section tidak punya Key eksplisit | Selesai |
 
 ## Ringkasan frame redesign (dibaca sekali)
-- Kanvas390×844; header nama usaha + Pengaturan toko · Laurum v1.0.4,
+- Kanvas390×844; header nama usaha + Pengaturan toko · Laurum v1.0.5,
   status simpan dan akun; konten bg,padding horizontal24/vertikal10.
 - Kelompok Operasional,Pengaturan,Akun: gap8; judul kecil ink3,gap kartu6.
 - Kartu putih radius frame18 dipetakan token16; tanpa padding luar ganda.
@@ -33,7 +33,7 @@ Template: RootScaffold dari RootShellPage; isi memakai SettingsMenuSection.
 
 ## Selisih desain aktif
 - Koreksi pengguna12 Nov2026/proposal025: SettingsHeaderSection kini pembungkus tipis
-  AppPageHeader, judul Lainnya/subjudul Pengaturan toko · Laurum v1.0.4.
+  AppPageHeader, judul Lainnya/subjudul Pengaturan toko · Laurum v1.0.5.
   Inisial usaha dan aksi akun/sync tetap; tinggi intrinsik dari satu komponen bersama.
   Tidak lagi memakai perhitungan88/112dp atau mengubah AppBarRoot semua halaman.
 - Proposal024 disetujui 12 Nov 2026; varian komponen dan susunan Lainnya diterapkan.
@@ -70,7 +70,7 @@ Komposisi:
   Order baru langsung 'Sedang dikerjakan'." Tidak ada tombol Simpan terpisah.
 - SectionHeader 'AKUN'; AppCard berisi email sesi dan MenuRow Kelola akun.
   Di bawah kartu: AppButton destructiveOutline 'Keluar' dengan ikon logout.
-  AppText 'Laurum v1.0.4'. Tidak ada MenuRow Keluar di dalam kartu (R7).
+  AppText 'Laurum v1.0.5'. Tidak ada MenuRow Keluar di dalam kartu (R7).
 
 Data dan provider:
 - businessProfileProvider untuk subtitle alamat dan useOrderStatus.

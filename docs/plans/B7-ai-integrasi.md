@@ -77,6 +77,9 @@ Edge Function (JWT pemilik): wa-connect, wa-disconnect. Pengaturan AI dari aplik
   Diuji `npm test` dan panggilan langsung ke Evolution lokal; tanpa perubahan UI.
 - B7f: layar Hubungkan WhatsApp memakai fungsi itu (QR | nomor telepon) dan deploy cloud
   oleh pemilik. Langkah deploy ada di docs/progress/b7e.md.
+- Lanjutan 26 Nov 2026: `wa-status` mengembalikan `phone` (aditif, opsional) dari
+  Evolution `fetchInstances.ownerJid`; aplikasi menampilkan nomor WhatsApp terhubung,
+  bukan nomor usaha. Klien lama tetap aman karena field ini opsional.
 
 ## Fase
 | Fase | Hasil | Selesai bila | GATE (tindakanmu) |

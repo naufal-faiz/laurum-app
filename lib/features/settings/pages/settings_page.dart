@@ -18,7 +18,7 @@ class SettingsPage extends ConsumerWidget {
     final session = ref.watch(authSessionProvider);
     return SettingsMenuSection(
       address: profile?.address ?? '',
-      connected: ref.watch(whatsappConnectionProvider),
+      connected: ref.watch(whatsappConnectionProvider).connected,
       useOrderStatus: profile?.useOrderStatus ?? true,
       error: setting.error ?? session.error,
       email: ref.watch(authServiceProvider).email,

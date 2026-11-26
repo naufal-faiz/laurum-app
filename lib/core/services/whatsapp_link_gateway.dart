@@ -18,10 +18,11 @@ class WaConnectResult {
 }
 
 class WaStatusResult {
-  const WaStatusResult({required this.code, required this.status});
+  const WaStatusResult({required this.code, required this.status, this.phone});
 
   final String code;
   final WaConnectionStatus status;
+  final String? phone;
 
   bool get ok => code == 'ok' || code == 'no_connection';
   bool get connected => status == WaConnectionStatus.terhubung;
@@ -36,11 +37,17 @@ abstract class WhatsappLinkGateway {
 
 /// Dummy build only: no network, no real QR or pairing code.
 class FakeWhatsappLinkGateway implements WhatsappLinkGateway {
-  FakeWhatsappLinkGateway({this.connected = true, this.qr, this.pairingCode});
+  FakeWhatsappLinkGateway({
+    this.connected = true,
+    this.qr,
+    this.pairingCode,
+    this.phone = '0813-7788-1122',
+  });
 
   bool connected;
   String? qr;
   String? pairingCode;
+  String? phone;
 
   @override
   bool get initiallyConnected => connected;
@@ -58,6 +65,7 @@ class FakeWhatsappLinkGateway implements WhatsappLinkGateway {
   Future<WaStatusResult> status() async => WaStatusResult(
     code: connected ? 'ok' : 'no_connection',
     status: connected ? WaConnectionStatus.terhubung : WaConnectionStatus.belum,
+    phone: connected ? phone : null,
   );
 
   @override

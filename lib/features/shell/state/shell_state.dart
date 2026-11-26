@@ -18,49 +18,61 @@ final shellSyncStatusProvider = Provider<SyncServiceStatus>((ref) {
   final async = ref.watch(shellSyncProvider);
   return async.hasError ? SyncServiceStatus.gagal : async.value ?? SyncServiceStatus.menyimpan;
 });
-final whatsappConnectionProvider = NotifierProvider.autoDispose<WhatsappConnection, bool>(
-  WhatsappConnection.new,
-);
+typedef WhatsappConnectionState = ({bool connected, String? phone});
 
-class WhatsappConnection extends Notifier<bool> {
+final whatsappConnectionProvider =
+    NotifierProvider.autoDispose<WhatsappConnection, WhatsappConnectionState>(
+      WhatsappConnection.new,
+    );
+
+class WhatsappConnection extends Notifier<WhatsappConnectionState> {
   @override
-  bool build() {
+  WhatsappConnectionState build() {
     final gateway = ref.watch(whatsappLinkGatewayProvider);
     if (gateway is FakeWhatsappLinkGateway) {
       ref.keepAlive();
+      final connected = gateway.initiallyConnected;
+      return (connected: connected, phone: connected ? gateway.phone : null);
     } else if (ref.watch(accountIdentityProvider) == null) {
-      return false;
+      return (connected: false, phone: null);
     }
-    if (gateway.initiallyConnected) return true;
+    if (gateway.initiallyConnected) return (connected: true, phone: null);
     final request = ref;
     Future.microtask(() async {
       if (request.mounted) await refresh();
     });
-    return false;
+    return (connected: false, phone: null);
   }
 
   Future<bool> refresh() async {
     final request = ref;
     final result = await request.read(whatsappLinkGatewayProvider).status();
     if (!request.mounted) return false;
-    if (result.ok) apply(result.status);
+    if (result.ok) apply(result.status, phone: result.phone);
     return result.ok;
   }
 
-  void apply(WaConnectionStatus status) => state = status == WaConnectionStatus.terhubung;
+  void apply(WaConnectionStatus status, {String? phone}) {
+    final connected = status == WaConnectionStatus.terhubung;
+    state = (
+      connected: connected,
+      phone: connected ? (phone ?? state.phone) : null,
+    );
+  }
 
   Future<bool> disconnect() async {
     final request = ref;
     final done = await request.read(whatsappLinkGatewayProvider).disconnect();
     if (!request.mounted) return done;
-    if (done) state = false;
+    if (done) state = (connected: false, phone: null);
     return done;
   }
 
   /// Test helper: mirrors the value into the dummy gateway.
   void setConnected({required bool connected}) {
-    state = connected;
     final gateway = ref.read(whatsappLinkGatewayProvider);
     if (gateway is FakeWhatsappLinkGateway) gateway.connected = connected;
+    final phone = gateway is FakeWhatsappLinkGateway ? gateway.phone : state.phone;
+    state = (connected: connected, phone: connected ? phone : null);
   }
 }

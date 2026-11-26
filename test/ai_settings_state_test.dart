@@ -23,15 +23,20 @@ void main() {
     addTearDown(status.close);
     await pumpEventQueue();
     gateway.requests.single.complete(
-      const WaStatusResult(code: 'ok', status: WaConnectionStatus.terhubung),
+      const WaStatusResult(
+        code: 'ok',
+        status: WaConnectionStatus.terhubung,
+        phone: '0813-7788-1122',
+      ),
     );
     await pumpEventQueue();
-    expect(status.read(), isTrue);
+    expect(status.read().connected, isTrue);
+    expect(status.read().phone, '0813-7788-1122');
 
     final previousRefresh = scope.read(whatsappConnectionProvider.notifier).refresh();
     (scope.read(accountIdentityProvider.notifier) as _TestAccountIdentity).switchTo('owner-b');
     await pumpEventQueue();
-    expect(status.read(), isFalse);
+    expect(status.read().connected, isFalse);
     gateway.requests.last.complete(
       const WaStatusResult(code: 'no_connection', status: WaConnectionStatus.belum),
     );
@@ -39,7 +44,7 @@ void main() {
       const WaStatusResult(code: 'ok', status: WaConnectionStatus.terhubung),
     );
     await previousRefresh;
-    expect(status.read(), isFalse);
+    expect(status.read().connected, isFalse);
   });
   test('AI preferences toggle independently and persist in provider scope', () {
     final scope = ProviderContainer();
@@ -75,7 +80,7 @@ void main() {
     expect(scope.read(whatsappLinkProvider).activity, WhatsappLinkActivity.checking);
     await check;
     await tester.pump();
-    expect(scope.read(whatsappConnectionProvider), isTrue);
+    expect(scope.read(whatsappConnectionProvider).connected, isTrue);
     expect(scope.read(whatsappLinkProvider).status, WhatsappLinkStatus.connected);
     await tester.pump(const Duration(minutes: 1));
     expect(scope.read(whatsappLinkProvider).status, WhatsappLinkStatus.connected);

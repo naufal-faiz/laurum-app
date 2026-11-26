@@ -14,6 +14,8 @@ mode Kode QR | Nomor telepon (kode pasangan), dan tombol Putuskan koneksi memaka
   `set_wa_connection_status` -> `terputus`), terdaftar di `supabase/config.toml`.
 - Tes: handler `wa-disconnect` (4), state penautan, Section, keyboard 300 dp, golden
   `whatsapp_waiting`/`whatsapp_connected`.
+- 26 Nov 2026: `wa-status` mengembalikan `phone` (opsional) dari Evolution; kartu
+  Pengaturan AI menampilkan nomor WhatsApp terhubung, bukan nomor usaha.
 
 ## Langkah pemilik ke cloud (urutan)
 
@@ -29,6 +31,9 @@ Pemilik juga mengonfirmasi taut ulang dan penerimaan rekomendasi setelahnya. GAT
 3. Periksa: `wa-status` tetap ACTIVE; `wa-disconnect` muncul ACTIVE versi 1.
 4. Uji di HP: buka Pengaturan AI & WhatsApp -> Putuskan koneksi; status berubah ke
    belum/terputus dan instance Evolution berstatus close.
+5. (26 Nov 2026) Deploy ulang `wa-status` agar mengembalikan `phone`:
+   `npx supabase functions deploy wa-status --project-ref <ref>`. Tanpa deploy ini
+   status tetap benar, tetapi nomor terhubung belum tampil.
 
 ## Membatalkan
 

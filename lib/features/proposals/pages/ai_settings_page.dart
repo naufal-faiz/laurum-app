@@ -24,8 +24,7 @@ class AiSettingsPage extends ConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) {
     final preferences = ref.watch(aiSettingsProvider);
     final actions = ref.read(aiSettingsProvider.notifier);
-    final profile = ref.watch(businessProfileProvider).value;
-    final connected = ref.watch(whatsappConnectionProvider);
+    final connection = ref.watch(whatsappConnectionProvider);
     final check = ref.watch(aiConnectionCheckProvider);
     final history = ref.watch(proposalHistoryProvider).value;
     return SubScaffold(
@@ -43,8 +42,8 @@ class AiSettingsPage extends ConsumerWidget {
           const SectionHeader(title: 'Pengaturan AI'),
           const NoticeAi(),
           AiConnectionSection(
-            connected: connected,
-            phone: profile?.phone ?? '',
+            connected: connection.connected,
+            phone: connection.phone ?? '',
             checking: check.isLoading,
             onConnect: () => context.push('/lainnya/ai/hubungkan'),
             onCheck: ref.read(aiConnectionCheckProvider.notifier).run,

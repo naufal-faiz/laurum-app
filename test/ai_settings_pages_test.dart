@@ -35,12 +35,12 @@ void main() {
     expect(find.text('Putuskan koneksi WhatsApp?'), findsOneWidget);
     await tester.tap(find.text('Kembali'));
     await tester.pumpAndSettle();
-    expect(host.container.read(whatsappConnectionProvider), isTrue);
+    expect(host.container.read(whatsappConnectionProvider).connected, isTrue);
     await tester.tap(find.text('Putuskan koneksi'));
     await tester.pumpAndSettle();
     await tester.tap(find.text('Putuskan koneksi').last);
     await tester.pumpAndSettle();
-    expect(host.container.read(whatsappConnectionProvider), isFalse);
+    expect(host.container.read(whatsappConnectionProvider).connected, isFalse);
     await tester.tap(find.text('Hubungkan WhatsApp'));
     await tester.pumpAndSettle();
     expect(find.text('Memuat QR…'), findsOneWidget);
@@ -52,7 +52,7 @@ void main() {
     expect(host.container.read(whatsappLinkProvider).status, WhatsappLinkStatus.connected);
     await tester.tap(find.text('Kembali ke pengaturan'));
     await tester.pumpAndSettle();
-    expect(host.container.read(whatsappConnectionProvider), isTrue);
+    expect(host.container.read(whatsappConnectionProvider).connected, isTrue);
   });
   testWidgets('settings 320px 2x text has no overflow', (tester) async {
     tester.view.physicalSize = const Size(320, 844);

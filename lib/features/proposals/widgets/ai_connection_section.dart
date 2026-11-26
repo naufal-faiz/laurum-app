@@ -49,8 +49,14 @@ class AiConnectionSection extends StatelessWidget {
                 variant: connected ? AppBadgeVariant.siap : AppBadgeVariant.dibatalkan,
               ),
             ),
-            const AppText('Nomor usaha', variant: AppTextVariant.caption, color: AppColors.ink3),
-            AppText(Formatters.telepon(phone), variant: AppTextVariant.bodyStrong),
+            if (connected && phone.isNotEmpty) ...[
+              const AppText(
+                'Nomor WhatsApp terhubung',
+                variant: AppTextVariant.caption,
+                color: AppColors.ink3,
+              ),
+              AppText(Formatters.telepon(phone), variant: AppTextVariant.bodyStrong),
+            ],
             if (connected)
               Row(
                 spacing: AppSpacing.small,

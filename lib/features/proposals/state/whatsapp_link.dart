@@ -19,7 +19,7 @@ class WhatsappLink extends Notifier<WhatsappLinkState> {
   WhatsappLinkState build() {
     ref.watch(accountIdentityProvider);
     ref.onDispose(_cancel);
-    final connected = ref.read(whatsappConnectionProvider);
+    final connected = ref.read(whatsappConnectionProvider).connected;
     if (!connected) {
       final request = ref;
       Future.microtask(() async {
@@ -57,7 +57,7 @@ class WhatsappLink extends Notifier<WhatsappLinkState> {
     state = copyWhatsappLink(state, activity: WhatsappLinkActivity.loadingCode);
     final result = await request.read(whatsappLinkGatewayProvider).connect(number: number);
     if (!request.mounted) return;
-    if (result.connected) return _connected();
+    if (result.connected) return _connected(phone: number);
     state = whatsappLinkCodeResult(state, result);
     if (!result.waiting) return;
     _expiry = Timer(Duration(seconds: result.expiresInSeconds), _expire);
@@ -77,7 +77,7 @@ class WhatsappLink extends Notifier<WhatsappLinkState> {
     if (silent) _polling = false;
     if (!request.mounted || generation != _codeGeneration) return;
     if (silent && state.activity != WhatsappLinkActivity.idle) return;
-    if (result.connected) return _connected();
+    if (result.connected) return _connected(phone: result.phone);
     if (!silent) {
       state = copyWhatsappLink(
         state,
@@ -87,9 +87,9 @@ class WhatsappLink extends Notifier<WhatsappLinkState> {
     }
   }
 
-  void _connected() {
+  void _connected({String? phone}) {
     _cancel();
-    ref.read(whatsappConnectionProvider.notifier).apply(WaConnectionStatus.terhubung);
+    ref.read(whatsappConnectionProvider.notifier).apply(WaConnectionStatus.terhubung, phone: phone);
     state = idleWhatsappLink(WhatsappLinkStatus.connected);
   }
 

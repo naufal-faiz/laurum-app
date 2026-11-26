@@ -4,12 +4,13 @@ Frame FigCraft: Pengaturan AI & WhatsApp (4294970243), Terputus (4294970418).
 Template: SubScaffold dengan tombol kembali, judul bersama, dan indikator sinkron.
 Komposisi: SectionHeader, NoticeAi, AiConnectionSection, AiPreferencesSection,
 MenuRow Riwayat usulan AI. Tidak ada navbar bawah atau avatar profil.
-AiConnectionSection: AppCard status/nomor usaha, Uji koneksi, Putuskan koneksi
+AiConnectionSection: AppCard status/nomor WhatsApp terhubung, Uji koneksi, Putuskan koneksi
 (destructiveOutline) atau Hubungkan WhatsApp bila terputus.
 AiPreferencesSection: ToggleRow Baca pesan WhatsApp, Abaikan pesan grup,
 Deteksi permintaan batal (bawaan aktif); AppCard privasi dan retensi 30 hari.
-Provider: aiSettingsProvider, whatsappConnectionProvider, businessProfileProvider.
-Nomor usaha memakai Formatters.telepon, bukan hardcode salinan fixture.
+Provider: aiSettingsProvider, whatsappConnectionProvider.
+Nomor WhatsApp terhubung berasal dari `wa-status` (Evolution) dan memakai
+Formatters.telepon; nomor usaha tidak ditampilkan di kartu ini.
 Putus koneksi melalui ConfirmModal; batal menjaga koneksi, konfirmasi memperbarui status akun.
 Uji koneksi memeriksa status di halaman ini. Saat menunggu, AppLoader Laurum menggantikan ikon.
 
@@ -17,7 +18,7 @@ Uji koneksi memeriksa status di halaman ini. Saat menunggu, AppLoader Laurum men
 
 | Butir | Tampilan atau aksi |
 | --- | --- |
-| Status WhatsApp, nomor usaha, status sinkron | AppBadge, nomor terformat, SyncIndicator |
+| Status WhatsApp, nomor terhubung, status sinkron | AppBadge, nomor terformat, SyncIndicator |
 | Terhubung, terputus | Aksi berdampingan saat terhubung; Hubungkan WhatsApp saat terputus |
 | Pemeriksaan status | Ikon Uji koneksi, loader selama pemeriksaan, pesan saat gagal |
 | Putus koneksi | Konfirmasi dan callback lama |

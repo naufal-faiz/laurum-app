@@ -91,5 +91,10 @@ WaStatusResult _statusFrom(Object? data) {
     'terputus' => WaConnectionStatus.terputus,
     _ => WaConnectionStatus.belum,
   };
-  return WaStatusResult(code: code, status: status);
+  final phone = map['phone'];
+  return WaStatusResult(
+    code: code,
+    status: status,
+    phone: phone is String && phone.isNotEmpty ? phone : null,
+  );
 }

@@ -87,7 +87,8 @@ class RootShellPage extends ConsumerWidget {
                 message: 'Sinkronisasi gagal. Data di HP tetap tersimpan.',
                 variant: BannerMessageVariant.error,
               ),
-            if (navigationShell.currentIndex == 1 && !ref.watch(whatsappConnectionProvider)) ...[
+            if (navigationShell.currentIndex == 1 &&
+                !ref.watch(whatsappConnectionProvider).connected) ...[
               const BannerMessage(
                 message: 'WhatsApp terputus. AI berhenti membaca pesan.',
                 variant: BannerMessageVariant.warning,

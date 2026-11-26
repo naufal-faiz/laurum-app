@@ -1,61 +1,46 @@
 # STATE Laurum
-Diperbarui: 2026-11-26 | Cabang ui/ai-whatsapp-settings. Versi aplikasi 1.0.4+5.
+Diperbarui: 2026-11-26 | Cabang ui/ai-whatsapp-settings. Versi aplikasi 1.0.5+6.
 
 ## Sesi aktif
-Pengaturan AI & WhatsApp, frame 4294970243 dan 4294970418, dasar `389c189`.
-Header bersama dengan tombol kembali, tanpa navbar dan avatar. Ikon Uji koneksi dan Putuskan koneksi sebaris; ikon berubah menjadi loader Laurum selama pemeriksaan status.
-Tes terarah 10/10 dan golden 5/5 lulus. `check_all` berhenti pada dua golden COD 320 px karena perubahan navbar yang sudah ada. Visual belum diverifikasi manual di perangkat.
-Hubungkan WhatsApp, frame 4294970592. QR adaptif hingga 256 dp, loader untuk muat kode dan pemeriksaan, input telepon serta salin kode. Analisis, `check_arch`, dan 16 tes terarah lulus. Hot restart Samsung berhasil; alur penautan WhatsApp asli belum diuji ulang.
-
-## Sesi B7 selesai
-B7f UI penautan WhatsApp: layar Hubungkan WhatsApp memakai `wa-connect`/`wa-status`,
-mode Kode QR | Nomor telepon, dan Putuskan koneksi memakai `wa-disconnect`.
-Basis 7b5cf58; worker infra 26c497d.
+Perbaikan Pengaturan AI & WhatsApp: kartu koneksi menampilkan nomor WhatsApp
+terhubung dari `wa-status` (Evolution `fetchInstances.ownerJid`), bukan nomor usaha.
+`wa-status` mengembalikan `phone` opsional; aplikasi menyimpannya di
+`whatsappConnectionProvider` (`connected`, `phone`). Nomor hanya tampil saat terhubung.
+Deploy ulang `wa-status` di cloud agar nomor muncul (langkah di docs/progress/b7f.md).
 
 ## Status irisan
-- `WhatsappLinkGateway` (abstract + `FakeWhatsappLinkGateway`) di core/services;
-  `SupabaseWhatsappLinkGateway` di features/proposals/data; provider di
-  service_providers; `main.dart` memakai gateway nyata saat realAuth.
-- `whatsappConnectionProvider`: baca `wa-status` saat start, `disconnect` lewat
-  `wa-disconnect`; `setConnected` tetap untuk tes/dummy.
-- `whatsappLinkProvider`: mode qr|phone, `refresh` -> `wa-connect`, kedaluwarsa 60 dtk,
-  polling `wa-status` 3 dtk, pesan nomor kosong/tidak valid; pindah ke QR memuat QR baru.
-- Section: SegmentedControl, AppTextField nomor, `Image.memory` QR, kode pasangan,
-  BannerMessage error, AppButton per status.
-- `wa-disconnect`: handler + index + 4 tes + config.toml; docs/progress/b7f.md.
-- PARITY.md: empat baris aksi penautan.
+- `WaStatusResult.phone`; `FakeWhatsappLinkGateway.phone` untuk dummy/tes.
+- `whatsappConnectionProvider` bertipe `({bool connected, String? phone})`;
+  `apply(status, phone:)`, `refresh` meneruskan `result.phone`, putus mengosongkan.
+- `AiConnectionSection`: label "Nomor WhatsApp terhubung" hanya saat terhubung;
+  nomor usaha tidak lagi ditampilkan di kartu ini.
+- `wa-status`: `phone` dari `ownerJid`, kegagalan lookup tidak menggagalkan status.
+- Dokumen: spec 27, plan B7 addendum, b7f langkah deploy, STATE.
+- Versi 1.0.5+6 di pubspec, header Lainnya, dua tes settings, spec 19.
 
 ## Keputusan pengguna terbaru
+- Nomor WhatsApp terhubung boleh berbeda dari nomor usaha; tampilkan yang terhubung.
 - Kode pasangan dan QR berjalan bersamaan (seperti WhatsApp Web).
 - SHA-1 debug Google OAuth sudah didaftarkan pemilik.
 
 ## Langkah berikutnya
-- Build debug pembaruan form berjalan di SM-N975F. Uji koreksi alamat lewat WhatsApp dengan detail usulan tetap terbuka. Tes terarah lulus 35/35.
-- Nama form mengutamakan kontak HP jika izin sudah diberikan, lalu pelanggan Laurum, lalu nama dari rekomendasi. Cadangan nama profil WhatsApp di sumber workflow infra menunggu publikasi di n8n.
-
-Perbaikan notifikasi: `wa-connect` membuat instance Evolution dengan `readMessages: false`.
-Pemilik deploy `wa-connect` dan menonaktifkan Read Messages pada instance yang sudah aktif,
-lalu uji notifikasi dan rekomendasi dengan satu pesan masuk dari HP lain.
-
-1. GATE B7f: `wa-disconnect` sudah ACTIVE v1 di Supabase produksi pada 24 Nov 2026.
-2. GATE B7f lulus pada 26 Nov 2026: pemilik menguji putus koneksi, taut ulang, dan masuknya rekomendasi. Status Evolution saat putus terverifikasi `close`.
-3. B7g: pemilik menerima hasil manual buat, perbarui (termasuk koreksi alamat), dan tarik rekomendasi, lalu melanjutkan ke B7h. Belum ada benchmark akurasi berlabel.
-4. B7h lulus pada 26 Nov 2026. Pemilik mengonfirmasi isolasi rekomendasi dua akun dan dua nomor WhatsApp pada RMX3710 dan SM-N975F, termasuk setelah bertukar akun. Bukti otomatis: 19 skenario n8n–Supabase lokal, 405 tes SQL, dan 13 tes terarah penautan lulus. Riwayat eksekusi n8n sudah dinonaktifkan kembali.
+1. Deploy ulang `wa-status` ke Supabase cloud (lihat b7f langkah 5).
+2. Buka Pengaturan AI & WhatsApp di HP, pastikan nomor yang tampil = nomor WA terhubung.
+3. Lanjutkan B7g/B7h sesuai plan; belum ada benchmark akurasi berlabel.
 
 ## Blocker
-Tidak ada blocker untuk menutup sesi B7.
+Tidak ada.
 
-Catatan lingkungan: Flutter 3.50.1 (rilis 18 Nov 2026) membuat check_all merah
-(611 info `material.dart` deprecated + 21 tes font-relayout). SDK dipin ke **3.47.9**
-di `D:\src\flutter` (tag 3.47.9; 3.50.1 = `ae9b586f34a`). Jangan upgrade tanpa
-migrasi ke `material_ui` dan perbaikan tes font tersebut.
+Catatan lingkungan: Flutter 3.47.9 dipin di `D:\src\flutter`; 3.50.1 membuat
+check_all merah (611 info `material.dart` + 21 tes font). Jangan upgrade tanpa
+migrasi ke `material_ui` dan perbaikan tes font.
 
 ## Bukti terakhir
-- Audit form usulan: konfirmasi usang ditolak sebelum transaksi menulis order; layanan hasil sinkronisasi mengisi form sampai pemilik memilih sendiri. `check_all` hijau dan 27 tes terarah lulus.
-- APK debug `lib/main.dart` dengan `.env.local` berhasil dibangun memakai Flutter
-  3.47.9 dan dua worker Gradle, dipasang lewat ADB di SM-N975F, lalu
-  `MainActivity` terkonfirmasi aktif di layar.
-- check_all: SEMUA HIJAU (1409 lulus, 4 skip) di Flutter 3.47.9.
-- npm test --prefix supabase: 21/21 (delete-account 6, wa-connect 6, wa-status 5,
-  wa-disconnect 4).
-- supabase test db: 405/405.
+- `flutter analyze` (path yang berubah): bersih.
+- `flutter test` terarah: 12/12 (ai_sections, ai_settings_state, ai_settings_pages);
+  golden ai_settings/ai_settings_disconnected + lainnya lulus.
+- `npm test --prefix supabase`: 22/22 (wa-status 6).
+- `supabase test db`: 405/405 (terakhir, tidak berubah).
+- `check_all`: 1412 lulus, 4 skip, 6 gagal di luar perubahan ini (golden ikon,
+  settings R4, COD 320 px, dan tes keyboard WhatsApp yang memakai gateway dummy
+  terhubung); wip redesign belum di-commit.

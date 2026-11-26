@@ -69,7 +69,14 @@ export function createHandler(config: Config, request: typeof fetch = fetch) {
       if (!listed.ok) return reply(503, { code: "unavailable" });
       const rows = await listed.json();
       const row: Row | null = Array.isArray(rows) && rows.length > 0 ? rows[0] : null;
-      if (!row) return reply(200, { code: "no_connection", status: "belum", connectedAt: null });
+      if (!row) {
+        return reply(200, {
+          code: "no_connection",
+          status: "belum",
+          connectedAt: null,
+          phone: null,
+        });
+      }
       if (!INSTANCE.test(row.instance_id)) return reply(503, { code: "unavailable" });
 
       let live = "terputus";
@@ -106,13 +113,45 @@ export function createHandler(config: Config, request: typeof fetch = fetch) {
       if (!current.ok) return reply(503, { code: "unavailable" });
       const final = await current.json();
       const saved = Array.isArray(final) && final.length > 0 ? final[0] : {};
+      const status = saved.status ?? live;
+      const phone = status === "terhubung"
+        ? await linkedPhone(config, request, row.instance_id)
+        : null;
       return reply(200, {
         code: "ok",
-        status: saved.status ?? live,
+        status,
         connectedAt: saved.connected_at ?? null,
+        phone,
       });
     } catch {
       return reply(503, { code: "unavailable" });
     }
   };
+}
+
+// The linked number comes from Evolution, never from the business profile.
+// A failed lookup only hides the number; it must not fail the status check.
+async function linkedPhone(
+  config: Config,
+  request: typeof fetch,
+  instanceId: string,
+): Promise<string | null> {
+  try {
+    const response = await request(
+      `${config.evolutionUrl}/instance/fetchInstances?instanceName=${instanceId}`,
+      {
+        headers: { apikey: config.evolutionKey },
+        signal: AbortSignal.timeout(20000),
+      },
+    );
+    if (!response.ok) return null;
+    const payload = await response.json();
+    const info = Array.isArray(payload) ? payload[0] : payload;
+    const jid = info?.ownerJid;
+    if (typeof jid !== "string") return null;
+    const digits = jid.split("@")[0].replace(/\D/g, "");
+    return /^\d{8,15}$/.test(digits) ? digits : null;
+  } catch {
+    return null;
+  }
 }

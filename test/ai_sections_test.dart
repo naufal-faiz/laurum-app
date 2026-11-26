@@ -53,9 +53,31 @@ void main() {
       ),
     );
     expect(find.text('Putuskan koneksi'), findsNothing);
+    expect(find.text('Nomor WhatsApp terhubung'), findsNothing);
     expect(find.text('WhatsApp terputus. Pembacaan pesan dijeda.'), findsOneWidget);
     await tester.tap(find.text('Hubungkan WhatsApp'));
     expect(connects, 1);
+  });
+  testWidgets('AiConnectionSection shows the linked number, not the business one', (
+    tester,
+  ) async {
+    await tester.pumpWidget(
+      MaterialApp(
+        theme: AppTheme.light,
+        home: Scaffold(
+          body: AiConnectionSection(
+            connected: true,
+            phone: '0813-7788-1122',
+            onConnect: () {},
+            onDisconnect: () {},
+            onCheck: () {},
+          ),
+        ),
+      ),
+    );
+    expect(find.text('Nomor WhatsApp terhubung'), findsOneWidget);
+    expect(find.text('0813-7788-1122'), findsOneWidget);
+    expect(find.text('Nomor usaha'), findsNothing);
   });
   testWidgets('WhatsappLinkSection expired code offers reload callback', (tester) async {
     var reloads = 0;

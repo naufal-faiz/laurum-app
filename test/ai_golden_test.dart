@@ -50,6 +50,6 @@ void main() {
     (scope.read(whatsappLinkGatewayProvider) as FakeWhatsappLinkGateway).connected = true;
     await tester.tap(find.text('Periksa koneksi'));
     await tester.pumpAndSettle();
-    expect(scope.read(whatsappConnectionProvider), isTrue);
+    expect(scope.read(whatsappConnectionProvider).connected, isTrue);
   });
 }

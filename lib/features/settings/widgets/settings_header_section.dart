@@ -25,7 +25,7 @@ class SettingsHeaderSection extends StatelessWidget {
         .join();
     return AppPageHeader(
       title: 'Lainnya',
-      subtitle: 'Pengaturan toko · Laurum v1.0.4',
+      subtitle: 'Pengaturan toko · Laurum v1.0.5',
       action: AppIconButton(
         icon: AppIcons.avatar,
         label: 'Usaha dan akun',
