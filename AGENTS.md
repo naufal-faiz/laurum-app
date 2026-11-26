@@ -132,6 +132,14 @@ AI-10. Edge Function mengikuti pola supabase/functions/delete-account: handler.t
 AI-11. Verifikasi per fase dengan bukti perintah dan angka: check_all (Dart), supabase test db, npm test --prefix supabase. Bagian worker dan WhatsApp dibuktikan lewat tes asap pengguna di GATE (kirim chat dari HP kedua), bukan klaim agen. Sampel chat uji berasal dari pengguna dan sudah disamarkan; dilarang mengarang sampel lalu melaporkan angka akurasi.
 AI-12. Berhenti dan tanya (tambahan BE-7): kunci, akun, atau layanan berbayar baru; dependensi pubspec/npm baru; skema di luar yang disetujui B7a; jalur WhatsApp selain Evolution API; menyimpan pesan mentah; atau apa pun yang membuat agen mengirim pesan.
 
+## Versi aplikasi (wajib)
+`version:` di pubspec.yaml naik pada setiap perubahan penting (fitur, perbaikan
+perilaku, atau perubahan UI yang terlihat): patch untuk perbaikan, minor untuk fitur.
+Format `x.y.z+n`, n selalu +1. Setelah menaikkan, perbarui SEMUA tempat versi
+ditampilkan atau ditulis sebagai versi saat ini (mis. STATE.md, README, layar Tentang
+bila ada). Catatan historis di docs/progress (mis. "APK 1.0.3+4") TIDAK diubah.
+Sebutkan versi baru di laporan akhir dan commit.
+
 ## Skill dan memori (ringkas; detail di SKILLS.md)
 - Pilih skill lewat tabel niat di SKILLS.md, sekali di awal tugas. Tugas kecil (sekitar 20 baris atau kurang), status, dan pertanyaan singkat tidak perlu skill.
 - Subagen, eksekusi paralel, dan git worktree MATI kecuali pengguna memintanya.

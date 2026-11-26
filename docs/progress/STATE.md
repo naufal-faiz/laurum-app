@@ -1,5 +1,5 @@
 # STATE Laurum
-Diperbarui: 2026-11-26 | Cabang ui/ai-whatsapp-settings.
+Diperbarui: 2026-11-26 | Cabang ui/ai-whatsapp-settings. Versi aplikasi 1.0.4+5.
 
 ## Sesi aktif
 Pengaturan AI & WhatsApp, frame 4294970243 dan 4294970418, dasar `389c189`.
