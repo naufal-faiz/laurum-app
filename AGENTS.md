@@ -136,9 +136,11 @@ AI-12. Berhenti dan tanya (tambahan BE-7): kunci, akun, atau layanan berbayar ba
 `version:` di pubspec.yaml naik pada setiap perubahan penting (fitur, perbaikan
 perilaku, atau perubahan UI yang terlihat): patch untuk perbaikan, minor untuk fitur.
 Format `x.y.z+n`, n selalu +1. Setelah menaikkan, perbarui SEMUA tempat versi
-ditampilkan atau ditulis sebagai versi saat ini (mis. STATE.md, README, layar Tentang
-bila ada). Catatan historis di docs/progress (mis. "APK 1.0.3+4") TIDAK diubah.
-Sebutkan versi baru di laporan akhir dan commit.
+ditampilkan atau ditulis sebagai versi saat ini: subtitle `Laurum vX.Y.Z` di
+lib/features/settings/widgets/settings_header_section.dart, tes settings_page_test.dart
+dan settings_redesign_test.dart, docs/design/screens/19-pengaturan-akun.md, dan
+STATE.md. Catatan historis (proposal, prompt, dan log docs/progress seperti
+"APK 1.0.3+4") TIDAK diubah. Sebutkan versi baru di laporan akhir dan commit.
 
 ## Skill dan memori (ringkas; detail di SKILLS.md)
 - Pilih skill lewat tabel niat di SKILLS.md, sekali di awal tugas. Tugas kecil (sekitar 20 baris atau kurang), status, dan pertanyaan singkat tidak perlu skill.
