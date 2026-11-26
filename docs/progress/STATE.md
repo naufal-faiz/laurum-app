@@ -1,5 +1,5 @@
 # STATE Laurum
-Diperbarui: 2026-11-26 | Cabang ui/ai-whatsapp-settings. Versi aplikasi 1.1.0+8.
+Diperbarui: 2026-11-26 | Cabang ui/ai-whatsapp-settings. Versi aplikasi 1.1.1+9.
 
 ## Sesi aktif
 Reset password mengikuti frame Lupa Password, Verifikasi OTP, dan Password Baru.
@@ -25,7 +25,7 @@ APK debug 1.0.6+7 terpasang dan berhasil dibuka di SM-N975F.
   nomor usaha tidak lagi ditampilkan di kartu ini.
 - `wa-status`: `phone` dari `ownerJid`, kegagalan lookup tidak menggagalkan status.
 - Dokumen: spec 27, plan B7 addendum, b7f langkah deploy, STATE.
-- Versi 1.1.0+8 di pubspec, header Lainnya, dua tes settings, spec 19.
+- Versi 1.1.1+9 di pubspec, header Lainnya, dua tes settings, spec 19.
 
 ## Keputusan pengguna terbaru
 - Nomor WhatsApp terhubung boleh berbeda dari nomor usaha; tampilkan yang terhubung.

@@ -40,7 +40,12 @@ class AppDataRefresh extends StatelessWidget {
           final message = error is DataRefreshFailure
               ? error.message
               : DataRefreshFailure.failed.message;
-          ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: AppText(message)));
+          ScaffoldMessenger.of(context).showSnackBar(
+            SnackBar(
+              backgroundColor: AppColors.ink,
+              content: AppText(message, color: AppColors.onPrimary),
+            ),
+          );
         }
       },
       child: ScrollConfiguration(

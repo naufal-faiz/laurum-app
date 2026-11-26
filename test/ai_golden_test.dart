@@ -4,6 +4,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:intl/date_symbol_data_local.dart';
 import 'package:laurum/core/services/service_providers.dart';
 import 'package:laurum/core/services/whatsapp_link_gateway.dart';
+import 'package:laurum/features/proposals/widgets/whatsapp_connected_mark_section.dart';
 import 'package:laurum/features/shell/state/shell_state.dart';
 import 'package:laurum/main_dummy.dart';
 
@@ -11,6 +12,25 @@ import 'antrean_test_host.dart';
 
 void main() {
   setUpAll(() => initializeDateFormatting('id_ID'));
+  for (final reduceMotion in [false, true]) {
+    testWidgets('connected mark honors reduced motion=$reduceMotion', (tester) async {
+      await tester.pumpWidget(
+        MediaQuery(
+          data: MediaQueryData(disableAnimations: reduceMotion),
+          child: const MaterialApp(home: Scaffold(body: WhatsappConnectedMarkSection())),
+        ),
+      );
+      final circle = find.byType(CircleAvatar);
+      final mark = find.descendant(
+        of: find.byType(WhatsappConnectedMarkSection),
+        matching: find.byType(Transform),
+      );
+      expect(tester.getSize(circle), const Size.square(64));
+      expect(tester.widget<Transform>(mark).transform.entry(0, 0), reduceMotion ? 1 : 0.72);
+      await tester.pumpAndSettle();
+      expect(tester.widget<Transform>(mark).transform.entry(0, 0), 1);
+    });
+  }
   for (final (name, route, connected) in [
     ('ai_settings', '/lainnya/ai', true),
     ('ai_settings_disconnected', '/lainnya/ai', false),

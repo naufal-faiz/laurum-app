@@ -1,11 +1,13 @@
 import 'dart:async';
 
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:intl/date_symbol_data_local.dart';
 import 'package:laurum/core/services/service_providers.dart';
 import 'package:laurum/core/services/whatsapp_link_gateway.dart';
+import 'package:laurum/core/theme/app_colors.dart';
 import 'package:laurum/features/proposals/state/ai_settings.dart';
 import 'package:laurum/features/proposals/state/whatsapp_link.dart';
 import 'package:laurum/features/shell/state/shell_state.dart';
@@ -54,6 +56,41 @@ void main() {
     await tester.pumpAndSettle();
     expect(host.container.read(whatsappConnectionProvider).connected, isTrue);
   });
+  testWidgets('copying a pairing code shows readable feedback', (tester) async {
+    String? copied;
+    final messenger = tester.binding.defaultBinaryMessenger;
+    messenger.setMockMethodCallHandler(SystemChannels.platform, (call) async {
+      if (call.method == 'Clipboard.setData') copied = (call.arguments as Map)['text'] as String?;
+      return null;
+    });
+    addTearDown(() => messenger.setMockMethodCallHandler(SystemChannels.platform, null));
+    final scope = ProviderContainer(
+      overrides: [
+        ...dummyRepositoryOverrides,
+        whatsappLinkGatewayProvider.overrideWithValue(
+          FakeWhatsappLinkGateway(connected: false, pairingCode: 'ABCD1234'),
+        ),
+      ],
+    );
+    await pumpAntrean(tester, location: '/lainnya/ai/hubungkan', container: scope);
+    await tester.tap(find.text('Nomor telepon'));
+    await tester.pumpAndSettle();
+    await tester.enterText(find.byType(TextField), '081234567890');
+    await tester.ensureVisible(find.text('Minta kode'));
+    await tester.tap(find.text('Minta kode'));
+    await tester.pumpAndSettle();
+    final copy = find.text('Salin kode');
+    await tester.ensureVisible(copy);
+    await tester.tap(copy);
+    await tester.pumpAndSettle();
+    expect(copied, 'ABCD1234');
+    final message = find.text('Kode pasangan disalin.');
+    expect(tester.widget<Text>(message).style?.color, AppColors.onPrimary);
+    expect(tester.widget<SnackBar>(find.byType(SnackBar)).backgroundColor, AppColors.ink);
+    await tester.pump(const Duration(seconds: 61));
+    await tester.pumpAndSettle();
+  });
+
   testWidgets('settings 320px 2x text has no overflow', (tester) async {
     tester.view.physicalSize = const Size(320, 844);
     tester.view.devicePixelRatio = 1;

@@ -10,7 +10,7 @@ Provider: whatsappLinkProvider, whatsappConnectionProvider.
 | Kode pasangan | Tampil `XXXX - XXXX`; Salin kode menyalin kode tanpa pemisah |
 | Periksa koneksi | Loader dan status Menghubungkan selama permintaan manual; polling tetap senyap |
 | Kedaluwarsa dan error | Pesan keadaan dan aksi muat ulang atau coba lagi |
-| Terhubung | Centang dan Kembali ke pengaturan |
+| Terhubung | Centang di dalam lingkaran hijau, animasi skala satu kali dan Kembali ke pengaturan |
 | Kembali | Tombol header, dengan fallback ke Pengaturan AI |
 
 Selisih FigCraft: pilihan nomor telepon, pemformatan dan aksi salin kode, serta loader sesuai permintaan pengguna. Timer mengikuti durasi dari gateway dan berhenti setelah tersambung atau halaman dibuang.
@@ -18,7 +18,7 @@ Risiko rancangan (PRD B bagian 12): perangkat tertaut lewat QR adalah jalur tida
 resmi yang berisiko ketentuan/pemblokiran nomor; rilis publik perlu keputusan
 WhatsApp Business Platform/Cloud API.
 Verifikasi: menunggu/terhubung/kedaluwarsa/ulang, golden, 320 px/teks 2x.
-Integrasi WhatsApp nyata dan perangkat Android/iOS belum diuji.
+Pengguna mengonfirmasi rekomendasi baru, pembaruan, dan pembatalan lewat WhatsApp setelah migrasi autentikasi per instance. Animasi baru belum diuji di perangkat.
 
 
 ## Audit penyelesaian UI - prompt 100

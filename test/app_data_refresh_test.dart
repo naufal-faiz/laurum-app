@@ -3,6 +3,7 @@ import 'dart:async';
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:laurum/core/services/data_refresh_failure.dart';
+import 'package:laurum/core/theme/app_colors.dart';
 import 'package:laurum/shared/widgets/organisms/app_data_refresh.dart';
 
 void main() {
@@ -58,7 +59,10 @@ void main() {
     await tester.drag(find.byType(Scrollable).first, const Offset(0, 400));
     await tester.pumpAndSettle();
     expect(find.text('Data lokal'), findsOneWidget);
-    expect(find.text(DataRefreshFailure.offline.message), findsOneWidget);
+    final message = find.text(DataRefreshFailure.offline.message);
+    expect(message, findsOneWidget);
+    expect(tester.widget<Text>(message).style?.color, AppColors.onPrimary);
+    expect(tester.widget<SnackBar>(find.byType(SnackBar)).backgroundColor, AppColors.ink);
     expect(tester.takeException(), isNull);
   });
 

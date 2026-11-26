@@ -2,13 +2,11 @@ import 'dart:convert';
 
 import 'package:flutter/material.dart';
 import 'package:laurum/core/icons/app_icons.dart';
-import 'package:laurum/core/theme/app_colors.dart';
-import 'package:laurum/core/theme/app_dimensions.dart';
 import 'package:laurum/core/theme/app_spacing.dart';
 import 'package:laurum/features/proposals/state/whatsapp_link_state.dart';
+import 'package:laurum/features/proposals/widgets/whatsapp_connected_mark_section.dart';
 import 'package:laurum/shared/widgets/atoms/app_button.dart';
 import 'package:laurum/shared/widgets/atoms/app_card.dart';
-import 'package:laurum/shared/widgets/atoms/app_icon.dart';
 import 'package:laurum/shared/widgets/atoms/app_loader.dart';
 import 'package:laurum/shared/widgets/atoms/app_text.dart';
 
@@ -34,7 +32,7 @@ class WhatsappLinkPreviewSection extends StatelessWidget {
         spacing: AppSpacing.cardGap,
         children: [
           if (connected)
-            const AppIcon(AppIcons.check, size: AppDimensions.iconLarge, color: AppColors.success)
+            const WhatsappConnectedMarkSection()
           else if (loading || checking)
             TickerMode(
               enabled: loadingCode || checking,
