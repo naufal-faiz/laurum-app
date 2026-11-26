@@ -1,7 +1,7 @@
 # B5 — Printer thermal nyata
 
 Status: irisan 1 dan 2 SELESAI 12 Nov 2026 (encoder, kontrak transport, adapter BLE).
-Verifikasi "cetak 58 mm identik preview" menunggu printer fisik. Acuan: PRD B §13,
+Pemilik mengonfirmasi cetak fisik 58 mm berulang kali berhasil. Dukungan dan uji 80 mm ditunda karena perangkat belum tersedia. Acuan: PRD B §13,
 §17; ROADMAP baris B5.
 
 ## Ruang lingkup

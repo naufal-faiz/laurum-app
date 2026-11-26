@@ -76,7 +76,10 @@ test("Maps Evolution state to the owner row and stamps connected_at once", async
       return Response.json({ code: "updated" });
     }
     if (call.url.includes("/instance/fetchInstances?instanceName=")) {
-      return Response.json([{ ownerJid: "6281234567890@s.whatsapp.net" }]);
+      return Response.json([
+        { name: "another-instance", ownerJid: "6289999999999@s.whatsapp.net" },
+        { name: instance, ownerJid: "6281234567890:17@s.whatsapp.net" },
+      ]);
     }
     return undefined;
   });
@@ -103,7 +106,7 @@ test("Repeated polls with the same state never write connected_at again", async 
       return Response.json({ instance: { instanceName: instance, state: "open" } });
     }
     if (call.url.includes("/instance/fetchInstances?instanceName=")) {
-      return Response.json([{ ownerJid: "6281234567890@s.whatsapp.net" }]);
+      return Response.json([{ name: instance, ownerJid: "6281234567890@s.whatsapp.net" }]);
     }
     return undefined;
   });
@@ -113,28 +116,34 @@ test("Repeated polls with the same state never write connected_at again", async 
   assert.ok(!calls.some((c) => c.url.includes("/rpc/")));
 });
 
-test("A failed number lookup keeps the status but hides the number", async () => {
-  const { fetcher } = fake((call) => {
-    if (call.url.endsWith("/auth/v1/user")) return Response.json({ id: owner });
-    if (call.url.includes("select=instance_id,status")) {
-      return Response.json([{ instance_id: instance, status: "terhubung" }]);
-    }
-    if (call.url.includes("/instance/connectionState/")) {
-      return Response.json({ instance: { instanceName: instance, state: "open" } });
-    }
-    if (call.url.includes("select=status,connected_at")) {
-      return Response.json([{ status: "terhubung", connected_at: "2026-11-20T15:00:00Z" }]);
-    }
-    if (call.url.includes("/instance/fetchInstances?instanceName=")) {
-      return new Response("upstream-private-details", { status: 500 });
-    }
-    return undefined;
-  });
-  const response = await createHandler(config, fetcher)(input());
-  assert.equal(response.status, 200);
-  const body = await response.json();
-  assert.equal(body.status, "terhubung");
-  assert.equal(body.phone, null);
+test("A failed or mismatched number lookup keeps the status but hides the number", async () => {
+  for (const upstream of [
+    new Response("upstream-private-details", { status: 500 }),
+    Response.json([{ name: "another-instance", ownerJid: "6289999999999@s.whatsapp.net" }]),
+    Response.json([{ name: instance, ownerJid: "6281234567890@lid" }]),
+  ]) {
+    const { fetcher } = fake((call) => {
+      if (call.url.endsWith("/auth/v1/user")) return Response.json({ id: owner });
+      if (call.url.includes("select=instance_id,status")) {
+        return Response.json([{ instance_id: instance, status: "terhubung" }]);
+      }
+      if (call.url.includes("/instance/connectionState/")) {
+        return Response.json({ instance: { instanceName: instance, state: "open" } });
+      }
+      if (call.url.includes("select=status,connected_at")) {
+        return Response.json([{ status: "terhubung", connected_at: "2026-11-20T15:00:00Z" }]);
+      }
+      if (call.url.includes("/instance/fetchInstances?instanceName=")) {
+        return upstream;
+      }
+      return undefined;
+    });
+    const response = await createHandler(config, fetcher)(input());
+    assert.equal(response.status, 200);
+    const body = await response.json();
+    assert.equal(body.status, "terhubung");
+    assert.equal(body.phone, null);
+  }
 });
 
 test("Lost instances become disconnected and upstream failures stay opaque", async () => {

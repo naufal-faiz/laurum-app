@@ -12,7 +12,7 @@ void main() {
     final sync = FakeSyncService(initialStatus: SyncServiceStatus.offline);
     addTearDown(sync.dispose);
     final scope = ProviderContainer(overrides: dummyOverrides(syncService: sync));
-    final host = await pumpAntrean(tester, container: scope, location: '/antrean');
+    final host = await pumpAntrean(tester, container: scope);
     for (final path in ['/antrean', '/lainnya']) {
       host.router.go(path);
       await tester.pumpAndSettle();

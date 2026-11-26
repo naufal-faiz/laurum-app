@@ -34,6 +34,8 @@ Pemilik juga mengonfirmasi taut ulang dan penerimaan rekomendasi setelahnya. GAT
 5. (26 Nov 2026) Deploy ulang `wa-status` agar mengembalikan `phone`:
    `npx supabase functions deploy wa-status --project-ref <ref>`. Tanpa deploy ini
    status tetap benar, tetapi nomor terhubung belum tampil.
+   v10 kemudian terverifikasi aktif dan nomor cocok pada APK 1.0.6+7 di SM.
+   Penguatan lokal berikutnya memvalidasi nama instance dan JID nomor.
 
 ## Membatalkan
 

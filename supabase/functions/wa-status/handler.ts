@@ -146,11 +146,11 @@ async function linkedPhone(
     );
     if (!response.ok) return null;
     const payload = await response.json();
-    const info = Array.isArray(payload) ? payload[0] : payload;
+    const instances = Array.isArray(payload) ? payload : [payload];
+    const info = instances.find((candidate) => candidate?.name === instanceId);
     const jid = info?.ownerJid;
     if (typeof jid !== "string") return null;
-    const digits = jid.split("@")[0].replace(/\D/g, "");
-    return /^\d{8,15}$/.test(digits) ? digits : null;
+    return /^(\d{8,15})(?::\d+)?@s\.whatsapp\.net$/.exec(jid)?.[1] ?? null;
   } catch {
     return null;
   }

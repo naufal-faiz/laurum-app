@@ -9,7 +9,8 @@ Perbaikan Pengaturan AI & WhatsApp: kartu koneksi menampilkan nomor WhatsApp
 terhubung dari `wa-status` (Evolution `fetchInstances.ownerJid`), bukan nomor usaha.
 `wa-status` mengembalikan `phone` opsional; aplikasi menyimpannya di
 `whatsappConnectionProvider` (`connected`, `phone`). Nomor hanya tampil saat terhubung.
-Deploy ulang `wa-status` di cloud agar nomor muncul (langkah di docs/progress/b7f.md).
+`wa-status` v10 aktif di Supabase cloud dan sumber handler cocok dengan repo.
+APK debug 1.0.6+7 terpasang dan berhasil dibuka di SM-N975F.
 
 ## Status irisan
 - `WaStatusResult.phone`; `FakeWhatsappLinkGateway.phone` untuk dummy/tes.
@@ -27,25 +28,28 @@ Deploy ulang `wa-status` di cloud agar nomor muncul (langkah di docs/progress/b7
 - SHA-1 debug Google OAuth sudah didaftarkan pemilik.
 
 ## Langkah berikutnya
-1. Deploy ulang `wa-status` ke Supabase cloud (lihat b7f langkah 5).
-2. Buka Pengaturan AI & WhatsApp di HP, pastikan nomor yang tampil = nomor WA terhubung.
-3. B7h lulus pada checkpoint 389c189. Benchmark akurasi B7g masih terbuka.
+1. Pemilik mengonfirmasi nomor di SM-N975F pada 1.0.6+7 sesuai tautan dari RMX.
+   Status lintas perangkat terbaca dan kedua usulan WhatsApp masuk.
+2. B7h lulus pada checkpoint 389c189. Benchmark akurasi B7g masih terbuka.
+3. B5 cetak fisik 58 mm sudah berulang kali berhasil menurut pemilik. 80 mm
+   ditunda karena alat belum tersedia. Play Store dan Pro di luar tahap ini.
+4. Alur email pada aplikasi belum lulus uji perangkat. Backend lokal lulus uji
+   email konfirmasi dan reset via Mailpit. FigCraft memakai OTP 6 digit untuk
+   reset; cakupan OTP untuk pendaftaran masih perlu keputusan pemilik.
 
 ## Blocker
-Tidak ada.
+Alur email produksi di aplikasi belum lulus uji perangkat.
+Patch lokal wa-status mencocokkan nama instance sebelum membaca ownerJid;
+cloud masih v10. Edge Function 22/22 setelah patch.
 
 Catatan lingkungan: Flutter 3.47.9 dipin di `D:\src\flutter`; 3.50.1 membuat
 check_all merah (611 info `material.dart` + 21 tes font). Jangan upgrade tanpa
 migrasi ke `material_ui` dan perbaikan tes font.
 
 ## Bukti terakhir
-- Riwayat dan Pengaturan: 19/19 tes terarah lulus, termasuk golden Riwayat
-  dan lebar 320 px dengan teks 2x. Flutter analyze, lint Riverpod, dan check_arch bersih.
-- `flutter analyze` (path yang berubah): bersih.
-- `flutter test` terarah: 12/12 (ai_sections, ai_settings_state, ai_settings_pages);
-  golden ai_settings/ai_settings_disconnected + lainnya lulus.
-- `npm test --prefix supabase`: 22/22 (wa-status 6).
-- `supabase test db`: 405/405 (terakhir, tidak berubah).
-- `check_all`: 1413 lulus, 4 skip, 5 gagal pada putaran lengkap. Tes indikator
-  sinkronisasi disesuaikan ke tab utama dan lulus 3/3. Empat kegagalan lain
-  tercatat pada golden ikon, dua golden COD 320 px, dan keyboard WhatsApp.
+- `check_all` hijau: 1.422/1.422, tanpa skip, dengan Supabase lokal.
+- `supabase test db`: 405/405. Edge Function: 22/22.
+- Worker: 44 tes workflow, 9 tes logika smoke dan 19 skenario n8n–Supabase lokal.
+- Auth lokal: pendaftaran, konfirmasi lewat Mailpit, reset dan login sandi baru.
+- Keamanan dasar: kredensial yang diperiksa tidak ditemukan di file terlacak
+  atau APK debug; npm audit untuk tool Supabase mencatat 0 advisory.

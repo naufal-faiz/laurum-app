@@ -70,7 +70,7 @@ flutter, cupertino_icons, flutter_riverpod, go_router, equatable, intl, ionicons
 - formatters.dart (55): Formatters
 
 ### lib/core/icons/
-- app_icons.dart (66): AppIcons
+- app_icons.dart (67): AppIcons
 - app_svgs.dart (9): AppSvgs
 
 ### lib/core/persistence/
@@ -167,7 +167,7 @@ flutter, cupertino_icons, flutter_riverpod, go_router, equatable, intl, ionicons
 - sync_service.dart (34): SyncServiceStatus, SyncService
 - transaction_runner.dart (8): TransactionRunner, TransactionParticipant
 - transactional_memory.dart (10): TransactionalMemory
-- whatsapp_link_gateway.dart (68): WaConnectionStatus, WaConnectResult, WaStatusResult, WhatsappLinkGateway, FakeWhatsappLinkGateway
+- whatsapp_link_gateway.dart (76): WaConnectionStatus, WaConnectResult, WaStatusResult, WhatsappLinkGateway, FakeWhatsappLinkGateway
 
 ### lib/core/sync/
 - background_sync.dart (47):
@@ -468,9 +468,9 @@ flutter, cupertino_icons, flutter_riverpod, go_router, equatable, intl, ionicons
 
 ### lib/features/orders/state/
 - antrean_controller.dart (91): AntreanFilter, AntreanActionState, AntreanActions, antreanFilterProvider, antreanActionsProvider
-- antrean_data.dart (65): AntreanData, antreanDataProvider
+- antrean_data.dart (94): AntreanData, antreanDataProvider
 - antrean_filter_view.dart (9): AntreanFilterView
-- antrean_search.dart (44): AntreanSearchState, AntreanSearch, antreanSearchProvider
+- antrean_search.dart (42): AntreanSearchState, AntreanSearch, antreanSearchProvider
 - order_completion_controller.dart (47): OrderCompletionState, OrderCompletion, orderCompletionProvider
 - order_completion_save.dart (54):
 - order_detail_controller.dart (97): OrderActionState, OrderActions, orderActionsProvider
@@ -486,7 +486,7 @@ flutter, cupertino_icons, flutter_riverpod, go_router, equatable, intl, ionicons
 ### lib/features/orders/widgets/
 - antrean_header_section.dart (31): AntreanHeaderSection
 - antrean_orders_section.dart (54): AntreanOrdersSection
-- antrean_proposals_section.dart (61): AntreanProposalsSection
+- antrean_proposals_section.dart (59): AntreanProposalsSection
 - antrean_status_section.dart (79): AntreanStatusSection
 - antrean_toolbar_section.dart (33): AntreanToolbarSection
 - order_customer_section.dart (18): OrderCustomerSection
@@ -546,21 +546,21 @@ flutter, cupertino_icons, flutter_riverpod, go_router, equatable, intl, ionicons
 - proposal_demo_accuracy_fixture.dart (2):
 - proposal_fixtures.dart (47):
 - proposal_storage_mapping.dart (88):
-- supabase_whatsapp_link_gateway.dart (95): SupabaseWhatsappLinkGateway
+- supabase_whatsapp_link_gateway.dart (100): SupabaseWhatsappLinkGateway
 
 ### lib/features/proposals/pages/
 - ai_routes.dart (15):
-- ai_settings_page.dart (86): AiSettingsPage
+- ai_settings_page.dart (91): AiSettingsPage
 - proposal_detail_page.dart (97): ProposalDetailPage
-- proposal_history_page.dart (48): ProposalHistoryPage
+- proposal_history_page.dart (40): ProposalHistoryPage
 - proposal_review_flow.dart (74):
 - proposal_service_picker_flow.dart (33):
 - proposal_weight_flow.dart (15):
 - proposal_weight_sheet.dart (55): ProposalWeightSheet
-- whatsapp_link_page.dart (32): WhatsappLinkPage
+- whatsapp_link_page.dart (44): WhatsappLinkPage
 
 ### lib/features/proposals/state/
-- ai_settings.dart (25): AiPreferences, AiSettings, aiSettingsProvider
+- ai_settings.dart (49): AiPreferences, AiSettings, AiConnectionCheck, aiSettingsProvider, aiConnectionCheckProvider
 - proposal_accept.dart (71): UnlinkedCancellation
 - proposal_actions.dart (88): ProposalActions, ProposalChangedDuringReview, proposalActionsProvider
 - proposal_demo_accuracy.dart (4): proposalDemoAccuracyProvider
@@ -569,13 +569,13 @@ flutter, cupertino_icons, flutter_riverpod, go_router, equatable, intl, ionicons
 - proposal_history.dart (46): ProposalHistory, ProposalHistoryFilter, proposalHistoryProvider, proposalHistoryFilterProvider
 - proposal_order.dart (70):
 - proposal_review.dart (12): proposalDraftProvider
-- proposal_review_data.dart (80): ProposalReview, proposalReviewProvider
-- whatsapp_link.dart (94): WhatsappLink, whatsappLinkProvider
-- whatsapp_link_state.dart (45): WhatsappLinkStatus, WhatsappLinkMode, WhatsappLinkState
+- proposal_review_data.dart (78): ProposalReview, proposalReviewProvider
+- whatsapp_link.dart (109): WhatsappLink, whatsappLinkProvider
+- whatsapp_link_state.dart (84): WhatsappLinkStatus, WhatsappLinkMode, WhatsappLinkActivity, WhatsappLinkState
 
 ### lib/features/proposals/widgets/
-- ai_connection_section.dart (59): AiConnectionSection
-- ai_preferences_section.dart (64): AiPreferencesSection
+- ai_connection_section.dart (91): AiConnectionSection
+- ai_preferences_section.dart (70): AiPreferencesSection
 - proposal_address_section.dart (55): ProposalAddressSection
 - proposal_customer_fields_section.dart (53): ProposalCustomerFieldsSection
 - proposal_fields_section.dart (55): ProposalFieldsSection
@@ -585,7 +585,8 @@ flutter, cupertino_icons, flutter_riverpod, go_router, equatable, intl, ionicons
 - proposal_privacy_section.dart (25): ProposalPrivacySection
 - proposal_service_card_section.dart (98): ProposalServiceCardSection
 - proposal_service_section.dart (73): ProposalServiceSection
-- whatsapp_link_section.dart (100): WhatsappLinkSection
+- whatsapp_link_preview_section.dart (100): WhatsappLinkPreviewSection
+- whatsapp_link_section.dart (93): WhatsappLinkSection
 
 ### lib/features/reports/data/
 - drift_report_repository.dart (42): DriftReportRepository
@@ -666,10 +667,10 @@ flutter, cupertino_icons, flutter_riverpod, go_router, equatable, intl, ionicons
 - lainnya_routes.dart (20):
 - placeholder_page.dart (31): PlaceholderPage
 - placeholder_routes.dart (7):
-- root_shell_page.dart (107): RootShellPage
+- root_shell_page.dart (95): RootShellPage
 
 ### lib/features/shell/state/
-- shell_state.dart (54): WhatsappConnection, businessClockProvider, businessProfileProvider, shellSyncProvider, shellSyncStatusProvider, whatsappConnectionProvider
+- shell_state.dart (78): WhatsappConnectionState, WhatsappConnection, businessClockProvider, businessProfileProvider, shellSyncProvider, shellSyncStatusProvider, whatsappConnectionProvider
 
 ### lib/features/sync/data/
 - sync_fixtures.dart (3):
@@ -786,8 +787,8 @@ flutter, cupertino_icons, flutter_riverpod, go_router, equatable, intl, ionicons
 - locked_row.dart (47): LockedRow
 - menu_row.dart (69): MenuRow
 - metric_tile.dart (47): MetricTile
-- mini_bar_chart.dart (40): MiniBarChart
-- nav_item.dart (56): NavItem
+- mini_bar_chart.dart (48): MiniBarChart
+- nav_item.dart (62): NavItem
 - nominal_chips.dart (31): NominalChips
 - notice_ai.dart (23): NoticeAi
 - payment_badge.dart (27): PaymentBadge
@@ -845,12 +846,12 @@ flutter, cupertino_icons, flutter_riverpod, go_router, equatable, intl, ionicons
 - account_rollback_test.dart (56): FailingClearSync
 - add_customer_test.dart (56):
 - ai_golden_test.dart (55):
-- ai_sections_test.dart (91):
-- ai_settings_pages_test.dart (58):
-- ai_settings_state_test.dart (70):
+- ai_sections_test.dart (144):
+- ai_settings_pages_test.dart (101): _PendingCheckGateway
+- ai_settings_state_test.dart (138): _TestAccountIdentity, _DeferredStatusGateway
 - antrean_controller_test.dart (67):
 - antrean_golden_test.dart (56):
-- antrean_page_test.dart (73):
+- antrean_page_test.dart (66):
 - antrean_redesign_sections_test.dart (112):
 - antrean_search_page_test.dart (101):
 - antrean_search_test.dart (47):
@@ -913,7 +914,7 @@ flutter, cupertino_icons, flutter_riverpod, go_router, equatable, intl, ionicons
 - beranda_report_navigation_test.dart (93):
 - beranda_sections_test.dart (183):
 - beranda_view_test.dart (136):
-- bottom_nav_bar_test.dart (104):
+- bottom_nav_bar_test.dart (111):
 - bp0_id_flow_test.dart (61):
 - brand_lockup_test.dart (25):
 - business_info_golden_test.dart (22):
@@ -1165,10 +1166,10 @@ flutter, cupertino_icons, flutter_riverpod, go_router, equatable, intl, ionicons
 - proposal_card_test.dart (41):
 - proposal_detail_sections_test.dart (146):
 - proposal_estimate_approval_test.dart (56):
-- proposal_estimated_weight_test.dart (136):
+- proposal_estimated_weight_test.dart (169):
 - proposal_footer_section_test.dart (83):
 - proposal_golden_test.dart (35):
-- proposal_history_page_test.dart (61):
+- proposal_history_page_test.dart (68):
 - proposal_keyboard_test.dart (48):
 - proposal_order_rollback_test.dart (54): FailingProposalOrder
 - proposal_pages_test.dart (121):
@@ -1377,7 +1378,7 @@ flutter, cupertino_icons, flutter_riverpod, go_router, equatable, intl, ionicons
 - weekly_bar_chart_test.dart (30):
 - weight_edit_test.dart (184):
 - weight_input_display_test.dart (38):
-- whatsapp_link_keyboard_test.dart (26):
+- whatsapp_link_keyboard_test.dart (36):
 - whatsapp_share_test.dart (72):
 - widget_test.dart (25):
 
