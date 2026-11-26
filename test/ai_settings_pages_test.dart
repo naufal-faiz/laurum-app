@@ -43,7 +43,8 @@ void main() {
     expect(host.container.read(whatsappConnectionProvider), isFalse);
     await tester.tap(find.text('Hubungkan WhatsApp'));
     await tester.pumpAndSettle();
-    expect(find.text('Menunggu pindai'), findsOneWidget);
+    expect(find.text('Memuat QR…'), findsOneWidget);
+    expect(find.byType(AppLoader), findsOneWidget);
     expect(host.container.read(whatsappLinkProvider).status, WhatsappLinkStatus.waiting);
     (host.container.read(whatsappLinkGatewayProvider) as FakeWhatsappLinkGateway).connected = true;
     await tester.tap(find.text('Periksa koneksi'));

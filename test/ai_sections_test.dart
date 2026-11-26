@@ -71,6 +71,7 @@ void main() {
                 phone: '',
                 qr: null,
                 pairingCode: null,
+                activity: WhatsappLinkActivity.idle,
                 error: null,
               ),
               onMode: (_) {},
@@ -87,5 +88,35 @@ void main() {
     await tester.ensureVisible(find.text('Muat ulang kode'));
     await tester.tap(find.text('Muat ulang kode'));
     expect(reloads, 1);
+  });
+
+  testWidgets('pairing code uses a separator and copies the raw code', (tester) async {
+    String? copied;
+    await tester.pumpWidget(
+      MaterialApp(
+        home: Scaffold(
+          body: SingleChildScrollView(
+            child: WhatsappLinkSection(
+              state: copyWhatsappLink(
+                idleWhatsappLink(WhatsappLinkStatus.waiting),
+                mode: WhatsappLinkMode.phone,
+                phone: '081234567890',
+                pairingCode: 'ABCD-EFGH',
+              ),
+              onMode: (_) {},
+              onPhone: (_) {},
+              onCheck: () {},
+              onRefresh: () {},
+              onDone: () {},
+              onCopy: (code) => copied = code,
+            ),
+          ),
+        ),
+      ),
+    );
+    expect(find.text('ABCD - EFGH'), findsOneWidget);
+    await tester.ensureVisible(find.text('Salin kode'));
+    await tester.tap(find.text('Salin kode'));
+    expect(copied, 'ABCDEFGH');
   });
 }

@@ -49,6 +49,7 @@ enum AppIcons {
   visibleOff(Ionicons.eyeOffOutline),
   mail(Ionicons.mailOutline),
   qrCode(Ionicons.qrCodeOutline),
+  copy(Ionicons.copyOutline),
   radioSelected(Ionicons.radioButtonOnOutline),
   radioUnselected(Ionicons.radioButtonOffOutline),
   download(Ionicons.downloadOutline),

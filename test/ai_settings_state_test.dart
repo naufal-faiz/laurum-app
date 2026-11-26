@@ -71,7 +71,9 @@ void main() {
     await tester.pump();
     expect(scope.read(whatsappLinkProvider).status, WhatsappLinkStatus.waiting);
     gateway.connected = true;
-    await scope.read(whatsappLinkProvider.notifier).check();
+    final check = scope.read(whatsappLinkProvider.notifier).check();
+    expect(scope.read(whatsappLinkProvider).activity, WhatsappLinkActivity.checking);
+    await check;
     await tester.pump();
     expect(scope.read(whatsappConnectionProvider), isTrue);
     expect(scope.read(whatsappLinkProvider).status, WhatsappLinkStatus.connected);

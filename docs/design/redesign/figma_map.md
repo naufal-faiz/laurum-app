@@ -38,7 +38,7 @@ Sesuai aturan UI-4 di `AGENTS.md`: frame diisi oleh pengguna per sesi (dilarang 
 | `25-detail-usulan-ai.md` (25 - Detail Usulan AI) | `LAURUM · Detail Usulan AI` (ID: 512) | Selesai 018-020 | Android + keyboard diperiksa; 1060 tes lulus; tanpa fitur berat/jadwal baru |
 | `26-riwayat-usulan-ai.md` (26 - Riwayat Usulan AI) | | Menunggu | |
 | `27-pengaturan-ai.md` (27 - Pengaturan AI & WhatsApp) | 4294970243, 4294970418 | Dibaca | Header kembali; ikon Uji koneksi memakai loader Laurum. |
-| `28-hubungkan-whatsapp.md` (28 - Hubungkan WhatsApp) | | Menunggu | |
+| `28-hubungkan-whatsapp.md` (28 - Hubungkan WhatsApp) | 4294970592 | Dibaca | Loader QR dan pemeriksaan, mode telepon dan salin kode. |
 | `29-masuk-google.md` (29 - Masuk email/password dan Google) | `LAURUM · Masuk` (ID: 4294968692) | Selesai (kode) | Hero + kartu + fitur bar statis; back button dihapus; T&C ditunda |
 | `30-sinkronisasi.md` (30 - Sinkronisasi) | | Menunggu | |
 | `31-daftar.md` (31 - Daftar dan Cek email) | `LAURUM · Daftar` (ID: 4294968748) | Selesai (kode) | Hero 230 + kartu; Google ditambahkan; T&C ditunda |

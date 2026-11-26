@@ -5,6 +5,7 @@ Diperbarui: 2026-11-26 | Cabang ui/ai-whatsapp-settings.
 Pengaturan AI & WhatsApp, frame 4294970243 dan 4294970418, dasar `389c189`.
 Header bersama dengan tombol kembali, tanpa navbar dan avatar. Ikon Uji koneksi dan Putuskan koneksi sebaris; ikon berubah menjadi loader Laurum selama pemeriksaan status.
 Tes terarah 10/10 dan golden 5/5 lulus. `check_all` berhenti pada dua golden COD 320 px karena perubahan navbar yang sudah ada. Visual belum diverifikasi manual di perangkat.
+Hubungkan WhatsApp, frame 4294970592. QR adaptif hingga 256 dp, loader untuk muat kode dan pemeriksaan, input telepon serta salin kode. Analisis, `check_arch`, dan 16 tes terarah lulus. Hot restart Samsung berhasil; alur penautan WhatsApp asli belum diuji ulang.
 
 ## Sesi B7 selesai
 B7f UI penautan WhatsApp: layar Hubungkan WhatsApp memakai `wa-connect`/`wa-status`,

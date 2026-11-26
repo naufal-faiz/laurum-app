@@ -12,6 +12,8 @@ export 'package:laurum/features/proposals/state/whatsapp_link_state.dart';
 class WhatsappLink extends Notifier<WhatsappLinkState> {
   Timer? _expiry;
   Timer? _poll;
+  bool _polling = false;
+  int _codeGeneration = 0;
 
   @override
   WhatsappLinkState build() {
@@ -28,22 +30,23 @@ class WhatsappLink extends Notifier<WhatsappLinkState> {
   }
 
   void selectMode(WhatsappLinkMode mode) {
-    if (state.mode == mode) return;
+    if (state.mode == mode || state.activity != WhatsappLinkActivity.idle) return;
+    _codeGeneration++;
     _cancel();
-    state = copyWhatsappLink(
-      state,
-      mode: mode,
-      status: WhatsappLinkStatus.waiting,
-      qr: null,
-      pairingCode: null,
-    );
-    if (mode == WhatsappLinkMode.qr) Future.microtask(refresh);
+    state = resetWhatsappLinkCode(state, mode: mode);
+    if (mode == WhatsappLinkMode.qr) unawaited(refresh());
   }
 
-  void updatePhone(String value) => state = copyWhatsappLink(state, phone: value);
+  void updatePhone(String value) {
+    if (state.phone == value || state.activity != WhatsappLinkActivity.idle) return;
+    _codeGeneration++;
+    _cancel();
+    state = resetWhatsappLinkCode(state, phone: value);
+  }
 
   Future<void> refresh() async {
-    if (!ref.mounted) return;
+    if (!ref.mounted || state.activity != WhatsappLinkActivity.idle) return;
+    _codeGeneration++;
     _cancel();
     final number = state.mode == WhatsappLinkMode.phone ? state.phone : null;
     if (number != null && whatsappLinkDigits(number).isEmpty) {
@@ -51,34 +54,37 @@ class WhatsappLink extends Notifier<WhatsappLinkState> {
       return;
     }
     final request = ref;
+    state = copyWhatsappLink(state, activity: WhatsappLinkActivity.loadingCode);
     final result = await request.read(whatsappLinkGatewayProvider).connect(number: number);
     if (!request.mounted) return;
     if (result.connected) return _connected();
-    if (!result.waiting) {
-      state = whatsappLinkError(
-        state,
-        result.code == 'invalid_number'
-            ? 'Nomor tidak valid. Gunakan format 08...'
-            : 'Koneksi belum tersedia. Coba lagi.',
-      );
-      return;
-    }
-    state = copyWhatsappLink(
-      state,
-      status: WhatsappLinkStatus.waiting,
-      qr: result.qr,
-      pairingCode: result.pairingCode,
-    );
+    state = whatsappLinkCodeResult(state, result);
+    if (!result.waiting) return;
     _expiry = Timer(Duration(seconds: result.expiresInSeconds), _expire);
-    _poll = Timer.periodic(const Duration(seconds: 3), (_) => check());
+    _poll = Timer.periodic(const Duration(seconds: 3), (_) => check(silent: true));
   }
 
-  Future<void> check() async {
-    if (!ref.mounted) return;
+  Future<void> check({bool silent = false}) async {
+    if (!ref.mounted || state.activity != WhatsappLinkActivity.idle || (silent && _polling)) return;
     final request = ref;
+    final generation = _codeGeneration;
+    if (silent) {
+      _polling = true;
+    } else {
+      state = copyWhatsappLink(state, activity: WhatsappLinkActivity.checking);
+    }
     final result = await request.read(whatsappLinkGatewayProvider).status();
-    if (!request.mounted) return;
-    if (result.connected) _connected();
+    if (silent) _polling = false;
+    if (!request.mounted || generation != _codeGeneration) return;
+    if (silent && state.activity != WhatsappLinkActivity.idle) return;
+    if (result.connected) return _connected();
+    if (!silent) {
+      state = copyWhatsappLink(
+        state,
+        activity: WhatsappLinkActivity.idle,
+        error: result.ok ? null : 'Koneksi belum bisa diperiksa. Coba lagi.',
+      );
+    }
   }
 
   void _connected() {

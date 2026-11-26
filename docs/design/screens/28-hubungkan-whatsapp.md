@@ -1,19 +1,22 @@
 # 28 - Hubungkan WhatsApp
 Rute: /lainnya/ai/hubungkan | Prompt: 80 (kelompok pengaturan/koneksi)
-Frame: Lainnya - Hubungkan WhatsApp. Template: SubScaffold tanpa avatar.
-Komposisi: WhatsappLinkSection menyusun BannerMessage nomor usaha, petunjuk,
-AppCard/AppIcon QR pratinjau, status dan AppButton, NoticeAi.
+Frame FigCraft: Hubungkan WhatsApp (4294970592). Template: SubScaffold dengan header bersama dan tombol kembali.
+Komposisi: peringatan nomor usaha, pemilih mode, panel kode dan status, aksi koneksi, notis AI dengan varian label.
 Provider: whatsappLinkProvider, whatsappConnectionProvider.
-State lokal: menunggu pindai -> kedaluwarsa setelah 1 menit -> Muat ulang kode;
-Periksa koneksi mengubah status dummy menjadi Terhubung, memperbarui shell.
-Terhubung menampilkan centang dan Kembali ke pengaturan. QR hanya ikon placeholder;
-tidak ada kode tautan nyata, permintaan jaringan, pemindaian atau pengiriman pesan.
-Timer dibatalkan setelah tersambung atau provider dibuang.
-Selisih .pen: ikon QR placeholder sesuai prompt; tombol Periksa koneksi menggerakkan
-status lokal dummy, bukan pengecekan perangkat. Durasi 1 menit untuk preview.
+| Paritas | Tampilan atau aksi |
+| --- | --- |
+| QR | Loader dan teks saat memuat; gambar QR yang diterima berukuran hingga 256 dp |
+| Nomor telepon | Ikon telepon, keyboard nomor, contoh format lokal, permintaan kode |
+| Kode pasangan | Tampil `XXXX - XXXX`; Salin kode menyalin kode tanpa pemisah |
+| Periksa koneksi | Loader dan status Menghubungkan selama permintaan manual; polling tetap senyap |
+| Kedaluwarsa dan error | Pesan keadaan dan aksi muat ulang atau coba lagi |
+| Terhubung | Centang dan Kembali ke pengaturan |
+| Kembali | Tombol header, dengan fallback ke Pengaturan AI |
+
+Selisih FigCraft: pilihan nomor telepon, pemformatan dan aksi salin kode, serta loader sesuai permintaan pengguna. Timer mengikuti durasi dari gateway dan berhenti setelah tersambung atau halaman dibuang.
 Risiko rancangan (PRD B bagian 12): perangkat tertaut lewat QR adalah jalur tidak
 resmi yang berisiko ketentuan/pemblokiran nomor; rilis publik perlu keputusan
-WhatsApp Business Platform/Cloud API. Prototype ini tidak melakukan penautan.
+WhatsApp Business Platform/Cloud API.
 Verifikasi: menunggu/terhubung/kedaluwarsa/ulang, golden, 320 px/teks 2x.
 Integrasi WhatsApp nyata dan perangkat Android/iOS belum diuji.
 
