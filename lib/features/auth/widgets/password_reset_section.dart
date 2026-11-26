@@ -15,7 +15,7 @@ class PasswordResetSection extends StatelessWidget {
     crossAxisAlignment: CrossAxisAlignment.stretch,
     spacing: AppSpacing.cardGap,
     children: [
-      const AppText('Masukkan email untuk menerima tautan reset password.'),
+      const AppText('Masukkan email untuk menerima kode verifikasi.'),
       LabeledField(
         label: 'Email',
         errorText: data.emailError,
@@ -28,7 +28,6 @@ class PasswordResetSection extends StatelessWidget {
           onChanged: onEmail,
         ),
       ),
-      if (data.sent) const BannerMessage(message: 'Jika email terdaftar, tautan dikirim'),
       if (data.error != null)
         BannerMessage(message: data.error!, variant: BannerMessageVariant.error),
     ],

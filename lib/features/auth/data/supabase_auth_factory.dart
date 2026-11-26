@@ -1,3 +1,4 @@
+import 'package:laurum/core/persistence/token_store.dart';
 import 'package:laurum/core/services/auth_config.dart';
 import 'package:laurum/core/services/auth_service.dart';
 import 'package:laurum/features/auth/data/google_token_source.dart';
@@ -10,6 +11,7 @@ AuthService supabaseAuthService(AuthConfig config, {bool recovery = false}) {
   final service = SupabaseAuthService(
     SupabaseAuthGateway(Supabase.instance.client),
     GoogleSignInTokenSource(config.googleWebClientId),
+    recoveryStore: const FlutterSecureTokenStore(),
   );
   service.watchRecovery(active: recovery);
   return service;

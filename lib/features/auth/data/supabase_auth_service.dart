@@ -1,3 +1,4 @@
+import 'package:laurum/core/persistence/token_store.dart';
 import 'package:laurum/core/services/auth_failure.dart';
 import 'package:laurum/core/services/auth_service.dart';
 import 'package:laurum/core/services/transaction_runner.dart';
@@ -13,7 +14,9 @@ import 'package:supabase_flutter/supabase_flutter.dart';
 class SupabaseAuthService
     with SupabaseAccountActions, SupabaseRecovery
     implements AuthService, TransactionParticipant {
-  SupabaseAuthService(this._gateway, this._google);
+  SupabaseAuthService(this._gateway, this._google, {this.recoveryStore});
+  @override
+  final TokenStore? recoveryStore;
   final AuthGateway _gateway;
   final GoogleTokenSource _google;
   bool _needsSetup = true, _awaitingEmail = false;
@@ -75,7 +78,7 @@ class SupabaseAuthService
     } finally {
       _awaitingEmail = false;
       _needsSetup = true;
-      clearRecovery();
+      if (_gateway.currentUser == null) await clearRecovery();
     }
   }
 

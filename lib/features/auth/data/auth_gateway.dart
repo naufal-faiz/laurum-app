@@ -21,6 +21,7 @@ abstract interface class AuthGateway {
   Future<AuthIdentity> updateProfile({required String name, required String phone});
   Future<AuthIdentity> changePassword(String password);
   Future<void> sendPasswordReset(String email);
+  Future<void> verifyRecoveryCode(String email, String code);
   Future<void> signOut();
   Future<void> deleteAccount();
 }

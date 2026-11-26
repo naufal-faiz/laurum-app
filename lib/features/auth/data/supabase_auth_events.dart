@@ -7,6 +7,13 @@ mixin SupabaseAuthEvents implements AuthGateway {
   GoTrueClient get auth;
 
   @override
+  Future<void> verifyRecoveryCode(String email, String code) => auth.verifyOTP(
+    email: email.trim().toLowerCase(),
+    token: code,
+    type: OtpType.recovery,
+  );
+
+  @override
   Stream<void> get sessionChanges => auth.onAuthStateChange.map((_) {});
 
   @override

@@ -1,4 +1,5 @@
 import 'package:laurum/core/persistence/secure_session_storage.dart';
+import 'package:laurum/core/persistence/token_store.dart';
 import 'package:laurum/core/services/auth_config.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
 
@@ -27,6 +28,11 @@ Future<bool> initializeSupabase(AuthConfig config) async {
       },
     ),
   );
+  if (Supabase.instance.client.auth.currentSession != null) {
+    recoveryLinkAtStartup |= await const FlutterSecureTokenStore().read(recoveryPendingKey) != null;
+  } else if (!recoveryLinkAtStartup) {
+    await const FlutterSecureTokenStore().delete(recoveryPendingKey);
+  }
   _initialized = true;
   return true;
 }

@@ -1,7 +1,12 @@
 # STATE Laurum
-Diperbarui: 2026-11-26 | Cabang ui/ai-whatsapp-settings. Versi aplikasi 1.0.6+7.
+Diperbarui: 2026-11-26 | Cabang ui/ai-whatsapp-settings. Versi aplikasi 1.1.0+8.
 
 ## Sesi aktif
+Reset password mengikuti frame Lupa Password, Verifikasi OTP, dan Password Baru.
+OTP khusus reset; konfirmasi pendaftaran tetap lewat tautan.
+APK 1.1.0+8 terpasang di SM-N975F. Pemilik mengonfirmasi kedua alur berhasil.
+Pemilik juga mengonfirmasi email OTP baru berisi enam digit di SM.
+
 Riwayat usulan AI memakai header detail bersama tanpa navbar bawah.
 Pembaruan sebelumnya tersimpan di commit 3d82374.
 
@@ -20,7 +25,7 @@ APK debug 1.0.6+7 terpasang dan berhasil dibuka di SM-N975F.
   nomor usaha tidak lagi ditampilkan di kartu ini.
 - `wa-status`: `phone` dari `ownerJid`, kegagalan lookup tidak menggagalkan status.
 - Dokumen: spec 27, plan B7 addendum, b7f langkah deploy, STATE.
-- Versi 1.0.6+7 di pubspec, header Lainnya, dua tes settings, spec 19.
+- Versi 1.1.0+8 di pubspec, header Lainnya, dua tes settings, spec 19.
 
 ## Keputusan pengguna terbaru
 - Nomor WhatsApp terhubung boleh berbeda dari nomor usaha; tampilkan yang terhubung.
@@ -33,12 +38,9 @@ APK debug 1.0.6+7 terpasang dan berhasil dibuka di SM-N975F.
 2. B7h lulus pada checkpoint 389c189. Benchmark akurasi B7g masih terbuka.
 3. B5 cetak fisik 58 mm sudah berulang kali berhasil menurut pemilik. 80 mm
    ditunda karena alat belum tersedia. Play Store dan Pro di luar tahap ini.
-4. Alur email pada aplikasi belum lulus uji perangkat. Backend lokal lulus uji
-   email konfirmasi dan reset via Mailpit. FigCraft memakai OTP 6 digit untuk
-   reset; cakupan OTP untuk pendaftaran masih perlu keputusan pemilik.
+4. Penguatan `wa-status` masih lokal. Produksi tetap memakai v10.
 
 ## Blocker
-Alur email produksi di aplikasi belum lulus uji perangkat.
 Patch lokal wa-status mencocokkan nama instance sebelum membaca ownerJid;
 cloud masih v10. Edge Function 22/22 setelah patch.
 
@@ -47,9 +49,11 @@ check_all merah (611 info `material.dart` + 21 tes font). Jangan upgrade tanpa
 migrasi ke `material_ui` dan perbaikan tes font.
 
 ## Bukti terakhir
-- `check_all` hijau: 1.422/1.422, tanpa skip, dengan Supabase lokal.
+- `check_all` hijau 1.427/1.427 tanpa skip dengan Supabase lokal dan dua worker.
 - `supabase test db`: 405/405. Edge Function: 22/22.
 - Worker: 44 tes workflow, 9 tes logika smoke dan 19 skenario n8n–Supabase lokal.
-- Auth lokal: pendaftaran, konfirmasi lewat Mailpit, reset dan login sandi baru.
+- Auth lokal: tautan pendaftaran, email OTP lewat Mailpit, login sandi baru,
+  dan penolakan OTP saat dipakai ulang. Tes terarah 72/72.
+- Auth cloud: SMTP dan callback aktif. Panjang OTP 8 -> 6 diverifikasi baca ulang.
 - Keamanan dasar: kredensial yang diperiksa tidak ditemukan di file terlacak
   atau APK debug; npm audit untuk tool Supabase mencatat 0 advisory.

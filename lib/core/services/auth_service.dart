@@ -22,6 +22,7 @@ abstract class AuthService {
   Future<void> signUp(String email, String password, String name);
   Future<bool> confirmEmail();
   Future<void> sendPasswordReset(String email);
+  Future<bool> verifyRecoveryCode(String email, String code);
   Future<void> updateProfile(String name, String phone);
   Future<void> changePassword(String current, String next);
 

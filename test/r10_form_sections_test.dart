@@ -77,7 +77,7 @@ void main() {
         onEmail: (value) => entered = value,
       ),
     );
-    expect(find.text('Jika email terdaftar, tautan dikirim'), findsOneWidget);
+    expect(find.text('Masukkan email untuk menerima kode verifikasi.'), findsOneWidget);
     await tester.enterText(authField('Email'), 'unknown@example.com');
     expect(entered, 'unknown@example.com');
     expect(tester.widget<AppTextField>(find.byType(AppTextField)).selectAllOnFocus, isTrue);

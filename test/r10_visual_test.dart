@@ -13,6 +13,7 @@ void main() {
       'signin',
       'signup',
       'reset',
+      'recovery_code',
       'verify',
       'account',
       'name',
@@ -34,12 +35,16 @@ void main() {
         }
         final path = switch (target) {
           'signup' => '/daftar',
-          'reset' => '/lupa-password',
+          'reset' || 'recovery_code' => '/lupa-password',
           'verify' => '/cek-email',
           'account' || 'name' || 'phone' || 'password' => '/lainnya/akun',
           _ => '/masuk',
         };
         await pumpAntrean(tester, container: scope, location: path, textScale: small ? 2 : 1);
+        if (target == 'recovery_code') {
+          await fillAuthField(tester, 'Email', 'ratna@example.com');
+          await tapAuthButton(tester, 'Kirim kode');
+        }
         if (['name', 'phone', 'password'].contains(target)) {
           await tapAuthText(tester, switch (target) {
             'name' => 'Nama',
@@ -70,6 +75,7 @@ void main() {
             matchesGoldenFile('goldens/r10_$target${small ? '_320_2x' : ''}.png'),
           );
         }
+        if (target == 'recovery_code') await tester.pump(const Duration(seconds: 61));
       });
     }
   }

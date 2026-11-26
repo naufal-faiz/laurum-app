@@ -10,6 +10,18 @@ import 'r10_test_host.dart';
 
 void main() {
   setUpAll(() => initializeDateFormatting('id_ID'));
+  testWidgets('reset code and verify remain above the keyboard', (tester) async {
+    configureKeyboardTest(tester, size: const Size(320, 844));
+    await pumpAntrean(tester, container: r10Scope(), location: '/lupa-password');
+    await fillAuthField(tester, 'Email', 'ratna@example.com');
+    await tapAuthButton(tester, 'Kirim kode');
+    await expectKeyboardVisible(
+      tester,
+      field: authField('Kode verifikasi'),
+      save: find.widgetWithText(AppButton, 'Verifikasi'),
+    );
+    await tester.pump(const Duration(seconds: 61));
+  });
   for (final entry in {
     '/masuk': ['Email', 'Password'],
     '/daftar': ['Nama', 'Email', 'Password', 'Konfirmasi password'],
@@ -22,7 +34,7 @@ void main() {
         final save = switch (entry.key) {
           '/masuk' => 'Masuk',
           '/daftar' => 'Daftar',
-          _ => 'Kirim tautan reset',
+          _ => 'Kirim kode',
         };
         await expectKeyboardVisible(
           tester,

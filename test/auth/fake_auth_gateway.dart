@@ -114,6 +114,12 @@ class FakeAuthGateway implements AuthGateway {
   }
 
   @override
+  Future<void> verifyRecoveryCode(String email, String code) async {
+    if (code != '123456') throw const AuthException('invalid code', code: 'otp_expired');
+    user = identity(email: email);
+  }
+
+  @override
   Future<void> signOut() async {
     calls.add('signOut');
     user = null;

@@ -124,19 +124,19 @@ flutter, cupertino_icons, flutter_riverpod, go_router, equatable, intl, ionicons
 - sql_timestamp.dart (6):
 - storage_providers.dart (74): storageGateEnabledProvider, syncCycleFactoryProvider, accountStorageProvider, activeOwnerProvider, accountStoreProvider, accountChangesProvider
 - storage_recovery.dart (23): StorageRecovery, storageRecoveryProvider
-- supabase_bootstrap.dart (32):
+- supabase_bootstrap.dart (38):
 - sync_bindings.dart (41): syncConnectionMonitorProvider, syncBindingsProvider
 - sync_cursor_records.dart (12): SyncCursorRecords
 - sync_groups_migration.dart (18):
 - sync_last_at_store.dart (19): SyncLastAtStore
 - sync_outbox_counter.dart (19): SyncOutboxCounter
-- token_store.dart (22): TokenStore, FlutterSecureTokenStore
+- token_store.dart (24): TokenStore, FlutterSecureTokenStore
 - wa_connection_records.dart (19): WaConnectionRecords
 
 ### lib/core/services/
 - auth_config.dart (49): AuthConfig
 - auth_failure.dart (8): AuthFailureKind, AuthFailure
-- auth_service.dart (32): AuthService
+- auth_service.dart (33): AuthService
 - contact_source.dart (36): ContactItem, ContactSource, ContactPermissionDenied, FakeContactSource
 - data_refresh_failure.dart (8): DataRefreshFailure
 - device_contact_source.dart (72): DeviceContactSource
@@ -146,7 +146,7 @@ flutter, cupertino_icons, flutter_riverpod, go_router, equatable, intl, ionicons
 - external_launcher.dart (34): ExternalLauncher, FakeExternalLauncher
 - fake_auth_account.dart (31): FakeAuthAccount
 - fake_auth_accounts.dart (109): FakeAuthAccounts
-- fake_auth_service.dart (96): FakeAuthService
+- fake_auth_service.dart (108): FakeAuthService
 - fake_password_auth.dart (91): FakePasswordAuth
 - fake_sync_service.dart (103): FakeSyncService
 - id_generator_provider.dart (4): idGeneratorProvider
@@ -229,7 +229,7 @@ flutter, cupertino_icons, flutter_riverpod, go_router, equatable, intl, ionicons
 ### lib/features/auth/data/
 - auth_error_mapping.dart (25):
 - auth_fixtures.dart (1):
-- auth_gateway.dart (32): AuthGateway, GoogleTokenSource
+- auth_gateway.dart (33): AuthGateway, GoogleTokenSource
 - auth_identity.dart (14): AuthIdentity
 - dummy_account_data.dart (52):
 - dummy_session_overrides.dart (50):
@@ -238,11 +238,11 @@ flutter, cupertino_icons, flutter_riverpod, go_router, equatable, intl, ionicons
 - local_auth_service.dart (18):
 - reset_account_drafts.dart (26):
 - supabase_account_actions.dart (69): SupabaseAccountActions
-- supabase_auth_events.dart (16): SupabaseAuthEvents
-- supabase_auth_factory.dart (16):
+- supabase_auth_events.dart (23): SupabaseAuthEvents
+- supabase_auth_factory.dart (18):
 - supabase_auth_gateway.dart (109): SupabaseAuthGateway
-- supabase_auth_service.dart (107): SupabaseAuthService
-- supabase_recovery.dart (34): SupabaseRecovery
+- supabase_auth_service.dart (110): SupabaseAuthService
+- supabase_recovery.dart (58): SupabaseRecovery
 
 ### lib/features/auth/pages/
 - account_edit_sheet.dart (33): AccountEditSheet
@@ -251,8 +251,8 @@ flutter, cupertino_icons, flutter_riverpod, go_router, equatable, intl, ionicons
 - change_password_sheet.dart (52): ChangePasswordSheet
 - check_email_page.dart (43): CheckEmailPage
 - manage_account_page.dart (71): ManageAccountPage
-- new_password_page.dart (36): NewPasswordPage
-- password_reset_page.dart (26): PasswordResetPage
+- new_password_page.dart (44): NewPasswordPage
+- password_reset_page.dart (52): PasswordResetPage
 - sign_in_page.dart (67): SignInPage
 - sign_up_page.dart (65): SignUpPage
 
@@ -264,10 +264,10 @@ flutter, cupertino_icons, flutter_riverpod, go_router, equatable, intl, ionicons
 - auth_form.dart (85): AuthForm, authFormProvider
 - auth_form_view.dart (37): AuthFormKind, AuthSecret, AuthFormView
 - auth_router_refresh.dart (11): authRouterRefreshProvider
-- auth_session.dart (107): AuthSession, authSessionProvider
+- auth_session.dart (109): AuthSession, authSessionProvider
 - auth_state.dart (18): AuthState
 - auth_validation.dart (45):
-- password_reset.dart (64): PasswordReset, passwordResetProvider
+- password_reset.dart (96): PasswordReset, passwordResetProvider
 - password_reset_view.dart (29): PasswordResetView
 
 ### lib/features/auth/widgets/
@@ -287,7 +287,8 @@ flutter, cupertino_icons, flutter_riverpod, go_router, equatable, intl, ionicons
 - auth_submit_section.dart (23): AuthSubmitSection
 - auth_trust_section.dart (12): AuthTrustSection
 - new_password_section.dart (43): NewPasswordSection
-- password_reset_section.dart (36): PasswordResetSection
+- password_reset_section.dart (35): PasswordResetSection
+- recovery_code_section.dart (62): RecoveryCodeSection
 - sign_in_brand_section.dart (11): SignInBrandSection
 - sign_in_feature_bar_section.dart (17): SignInFeatureBarSection
 - sign_in_form_card_section.dart (70): SignInFormCardSection
@@ -893,9 +894,9 @@ flutter, cupertino_icons, flutter_riverpod, go_router, equatable, intl, ionicons
 - auth_config_test.dart (104):
 - auth_error_mapping_test.dart (46):
 - auth_session_refresh_test.dart (36): StreamingAuthService
-- fake_auth_gateway.dart (142): FakeAuthGateway, FakeGoogleTokenSource
+- fake_auth_gateway.dart (148): FakeAuthGateway, FakeGoogleTokenSource
 - secure_session_storage_test.dart (38): MemoryTokenStore
-- supabase_auth_service_test.dart (218):
+- supabase_auth_service_test.dart (228):
 
 ### test/
 - auth_card_test.dart (24):
@@ -1184,7 +1185,7 @@ flutter, cupertino_icons, flutter_riverpod, go_router, equatable, intl, ionicons
 - r10_account_password_section_test.dart (42):
 - r10_account_sections_test.dart (111):
 - r10_auth_form_test.dart (51): FailingPasswordAuth
-- r10_auth_keyboard_test.dart (40):
+- r10_auth_keyboard_test.dart (52):
 - r10_auth_service_test.dart (83):
 - r10_auth_validation_test.dart (32):
 - r10_form_sections_test.dart (85):
@@ -1192,11 +1193,11 @@ flutter, cupertino_icons, flutter_riverpod, go_router, equatable, intl, ionicons
 - r10_onboarding_cleanup_test.dart (35):
 - r10_registration_flow_test.dart (58):
 - r10_reset_state_test.dart (31):
-- r10_signin_reset_flow_test.dart (55):
+- r10_signin_reset_flow_test.dart (79):
 - r10_signup_sections_test.dart (110):
 - r10_signup_validation_test.dart (37):
 - r10_test_host.dart (66):
-- r10_visual_test.dart (76):
+- r10_visual_test.dart (82):
 - r2_navigation_test.dart (60):
 - r3_customer_creation_test.dart (57):
 - r3_service_creation_test.dart (50):

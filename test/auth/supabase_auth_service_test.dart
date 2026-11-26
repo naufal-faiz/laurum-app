@@ -169,12 +169,22 @@ void main() {
     );
     expect(gateway.calls, ['changePassword']);
 
+    auth.watchRecovery(active: true);
     gateway.user = identity();
     gateway.updatePasswordError = error('over_request_rate_limit', status: '429');
     await expectLater(
       auth.setRecoveredPassword('NewPass123!'),
       throwsA(isA<AuthFailure>().having((e) => e.kind, 'kind', AuthFailureKind.requestLimit)),
     );
+  });
+
+  test('recovery OTP is required before changing a forgotten password', () async {
+    expect(await auth.verifyRecoveryCode('ratna@example.com', '555555'), isFalse);
+    expect(auth.recovering, isFalse);
+    expect(await auth.verifyRecoveryCode('ratna@example.com', '123456'), isTrue);
+    expect(auth.recovering, isTrue);
+    await auth.setRecoveredPassword('NewPass123!');
+    expect(auth.recovering, isFalse);
   });
 
   test('a warm recovery link marks the session as recovering', () async {

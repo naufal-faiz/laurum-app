@@ -23,9 +23,9 @@ class FakeAuthAccounts {
     _records[value.email] = value;
   }
 
-  bool login(String email, String password) {
+  bool login(String email, String? password) {
     final account = _records[email.trim().toLowerCase()];
-    if (account == null || !account.matchesPassword(password)) return false;
+    if (account == null || (password != null && !account.matchesPassword(password))) return false;
     profile = account;
     usesPassword = true;
     cancelVerification();

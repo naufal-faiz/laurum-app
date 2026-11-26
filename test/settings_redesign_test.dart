@@ -19,7 +19,7 @@ void main() {
     addTearDown(tester.view.resetPhysicalSize);
     addTearDown(tester.view.resetDevicePixelRatio);
     await pumpAntrean(tester, location: '/lainnya');
-    expect(find.text('Pengaturan toko · Laurum v1.0.6'), findsOneWidget);
+    expect(find.text('Pengaturan toko · Laurum v1.1.0'), findsOneWidget);
     expect(find.text('Nama, nomor HP, kata sandi'), findsOneWidget);
     await expectLater(
       find.byKey(const ValueKey('antrean-golden')),

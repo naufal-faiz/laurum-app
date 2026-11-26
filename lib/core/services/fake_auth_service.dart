@@ -61,6 +61,17 @@ class FakeAuthService with FakePasswordAuth implements AuthService, TransactionP
   }
 
   @override
+  Future<bool> verifyRecoveryCode(String email, String code) async {
+    checkAuthRate();
+    if (isSignedIn || !const {'123456', '12345678'}.contains(code)) return false;
+    if (!accountStore.login(email, null)) return false;
+    isSignedIn = true;
+    recovering = true;
+    needsBusinessSetup = accountStore.profile.needsSetup;
+    return true;
+  }
+
+  @override
   Future<void> setRecoveredPassword(String password) async {
     await super.setRecoveredPassword(password);
     recovering = false;
@@ -81,6 +92,7 @@ class FakeAuthService with FakePasswordAuth implements AuthService, TransactionP
   Future<void> signOut() async {
     authActionLogs.add('signOut');
     isSignedIn = false;
+    recovering = false;
     accountStore.cancelVerification();
   }
 
