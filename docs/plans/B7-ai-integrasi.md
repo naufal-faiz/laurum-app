@@ -23,6 +23,12 @@ pengaturan/koneksi WhatsApp nyata dalam aplikasi menunggu fase berikutnya.
 
 ## Arsitektur
 WhatsApp pelanggan -> Evolution API (laurum-infra) -> webhook -> n8n -> [node biasa: cari instance, saring, ambil nomor pengirim] -> LLM (hanya JSON) -> [node biasa: validasi] -> RPC ingest_ai_proposal (Supabase, service role) -> ai_proposals -> sinkron pull -> aplikasi (usulan Menunggu) -> pemilik setuju/tolak -> TransactionRunner membuat order (source whatsappAi) dan status usulan berubah.
+
+Setiap instance Evolution mengirim `MESSAGES_UPSERT` ke satu workflow n8n
+`wa-ingest` melalui jaringan Docker. Evolution menambahkan header
+`X-Laurum-Webhook-Token` dan n8n memeriksanya sebelum memulai eksekusi.
+`wa-connect` memasang konfigurasi per instance dengan secret server
+`WEBHOOK_SECRET`. Workflow global Evolution dinonaktifkan.
 Penautan: aplikasi -> Edge Function wa-connect (JWT pemilik) -> Evolution API (via tunnel) -> kode pasangan/QR -> pemilik memasukkannya di WhatsApp -> event connection.update -> n8n -> RPC set_wa_connection_status -> wa_connections.
 
 ## Kontrak (usulan awal; DIKUNCI setelah B7a disetujui, perubahan = AI-9)

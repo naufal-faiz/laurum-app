@@ -10,6 +10,7 @@ const config = {
   serviceKey: "test-secret",
   evolutionUrl: "http://evolution.test",
   evolutionKey: "evolution-secret",
+  webhookToken: "fixture-webhook-token",
 };
 
 const input = (body?: unknown) => new Request("http://local.test/wa-connect", {
@@ -30,7 +31,8 @@ function fake(routes: (call: Call) => Response | undefined) {
       body: init?.body ? JSON.parse(String(init.body)) : undefined,
     };
     calls.push(call);
-    const response = routes(call);
+    const response = routes(call) ?? (call.url.endsWith(`/webhook/set/${instance}`)
+      ? Response.json({ enabled: true }) : undefined);
     if (!response) throw new Error(`unexpected ${call.method} ${call.url}`);
     return response;
   };
@@ -76,10 +78,40 @@ test("Creates the owner instance and returns a QR without a phone number", async
   assert.equal(created?.body.integration, "WHATSAPP-BAILEYS");
   assert.equal(created?.body.qrcode, false);
   assert.equal(created?.body.readMessages, false);
+  const webhook = calls.find((c) => c.url.endsWith(`/webhook/set/${instance}`));
+  assert.equal(webhook?.method, "POST");
+  assert.deepEqual(webhook?.body.webhook, {
+    enabled: true,
+    url: "http://n8n:5678/webhook/wa-ingest",
+    headers: { "X-Laurum-Webhook-Token": config.webhookToken },
+    events: ["MESSAGES_UPSERT"],
+    byEvents: false,
+    base64: false,
+  });
   const inserted = calls.find((c) => c.url.endsWith("/rest/v1/wa_connections") && c.method === "POST");
   assert.equal(inserted?.body.owner_id, owner);
   assert.equal(inserted?.body.instance_id, instance);
   assert.ok(!calls.some((c) => c.url.includes("number=")));
+});
+
+test("Does not issue pairing codes when webhook provisioning fails", async () => {
+  const { calls, fetcher } = fake((call) => {
+    if (call.url.endsWith("/auth/v1/user")) return Response.json({ id: owner });
+    if (call.url.includes("/rest/v1/wa_connections?owner_id=")) {
+      return Response.json([{ id: "row", instance_id: instance, status: "menunggu" }]);
+    }
+    if (call.url.endsWith(`/instance/connectionState/${instance}`)) {
+      return Response.json({ instance: { state: "close" } });
+    }
+    if (call.url.endsWith(`/webhook/set/${instance}`)) {
+      return new Response("upstream-private-details", { status: 503 });
+    }
+    return undefined;
+  });
+  const response = await createHandler(config, fetcher, noWait)(input({}));
+  assert.equal(response.status, 503);
+  assert.deepEqual(await response.json(), { code: "unavailable" });
+  assert.ok(!calls.some((call) => call.url.includes("/instance/connect/")));
 });
 
 test("Resets a pending session and returns QR plus pairing code", async () => {
@@ -117,7 +149,7 @@ test("Resets a pending session and returns QR plus pairing code", async () => {
   assert.equal(polls, 2);
 });
 
-test("Does not touch Evolution when already linked or when the number is invalid", async () => {
+test("Configures webhook without reconnecting an already-linked instance and rejects invalid numbers", async () => {
   const linked = fake((call) => {
     if (call.url.endsWith("/auth/v1/user")) return Response.json({ id: owner });
     if (call.url.includes("/rest/v1/wa_connections?owner_id=")) {
@@ -132,6 +164,7 @@ test("Does not touch Evolution when already linked or when the number is invalid
   assert.equal(first.status, 200);
   assert.equal((await first.json()).code, "already_connected");
   assert.ok(!linked.calls.some((c) => c.url.includes("/connect/")));
+  assert.ok(linked.calls.some((c) => c.url.endsWith(`/webhook/set/${instance}`)));
 
   const invalid = fake((call) => {
     if (call.url.endsWith("/auth/v1/user")) return Response.json({ id: owner });

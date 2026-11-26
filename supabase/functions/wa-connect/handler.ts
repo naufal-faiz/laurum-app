@@ -4,6 +4,7 @@ type Config = {
   serviceKey: string;
   evolutionUrl: string;
   evolutionKey: string;
+  webhookToken: string;
 };
 
 type Row = { id: string; instance_id: string; status: string };
@@ -30,7 +31,7 @@ export function createHandler(
       return reply(401, { code: "authentication_required" });
     }
     if (!config.url || !config.publicKey || !config.serviceKey ||
-        !config.evolutionUrl || !config.evolutionKey) {
+        !config.evolutionUrl || !config.evolutionKey || !config.webhookToken) {
       return reply(503, { code: "unavailable" });
     }
 
@@ -102,6 +103,18 @@ export function createHandler(
         if (!created.ok && created.status !== 409) return reply(503, { code: "unavailable" });
         state = "close";
       }
+
+      const webhook = await evolution(`/webhook/set/${instanceId}`, "POST", {
+        webhook: {
+          enabled: true,
+          url: "http://n8n:5678/webhook/wa-ingest",
+          headers: { "X-Laurum-Webhook-Token": config.webhookToken },
+          events: ["MESSAGES_UPSERT"],
+          byEvents: false,
+          base64: false,
+        },
+      });
+      if (!webhook.ok) return reply(503, { code: "unavailable" });
 
       if (!row) {
         const inserted = await request(`${config.url}/rest/v1/wa_connections`, {

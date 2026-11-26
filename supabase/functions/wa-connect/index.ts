@@ -6,4 +6,5 @@ Deno.serve(createHandler({
   serviceKey: Deno.env.get("SUPABASE_SERVICE_ROLE_KEY") ?? "",
   evolutionUrl: Deno.env.get("EVOLUTION_URL") ?? "",
   evolutionKey: Deno.env.get("EVOLUTION_API_KEY") ?? "",
+  webhookToken: Deno.env.get("WEBHOOK_SECRET") ?? "",
 }));
