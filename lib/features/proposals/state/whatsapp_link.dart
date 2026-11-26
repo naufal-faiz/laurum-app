@@ -3,6 +3,7 @@ import 'dart:async';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:laurum/core/services/service_providers.dart';
 import 'package:laurum/core/services/whatsapp_link_gateway.dart';
+import 'package:laurum/features/auth/state/account_identity.dart';
 import 'package:laurum/features/proposals/state/whatsapp_link_state.dart';
 import 'package:laurum/features/shell/state/shell_state.dart';
 
@@ -14,9 +15,15 @@ class WhatsappLink extends Notifier<WhatsappLinkState> {
 
   @override
   WhatsappLinkState build() {
+    ref.watch(accountIdentityProvider);
     ref.onDispose(_cancel);
     final connected = ref.read(whatsappConnectionProvider);
-    if (!connected) Future.microtask(refresh);
+    if (!connected) {
+      final request = ref;
+      Future.microtask(() async {
+        if (request.mounted) await refresh();
+      });
+    }
     return idleWhatsappLink(connected ? WhatsappLinkStatus.connected : WhatsappLinkStatus.waiting);
   }
 
@@ -43,8 +50,9 @@ class WhatsappLink extends Notifier<WhatsappLinkState> {
       state = whatsappLinkError(state, 'Nomor WhatsApp wajib diisi.');
       return;
     }
-    final result = await ref.read(whatsappLinkGatewayProvider).connect(number: number);
-    if (!ref.mounted) return;
+    final request = ref;
+    final result = await request.read(whatsappLinkGatewayProvider).connect(number: number);
+    if (!request.mounted) return;
     if (result.connected) return _connected();
     if (!result.waiting) {
       state = whatsappLinkError(
@@ -67,8 +75,9 @@ class WhatsappLink extends Notifier<WhatsappLinkState> {
 
   Future<void> check() async {
     if (!ref.mounted) return;
-    final result = await ref.read(whatsappLinkGatewayProvider).status();
-    if (!ref.mounted) return;
+    final request = ref;
+    final result = await request.read(whatsappLinkGatewayProvider).status();
+    if (!request.mounted) return;
     if (result.connected) _connected();
   }
 

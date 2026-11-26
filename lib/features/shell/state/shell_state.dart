@@ -3,6 +3,7 @@ import 'package:laurum/core/services/repository_providers.dart';
 import 'package:laurum/core/services/service_providers.dart';
 import 'package:laurum/core/services/sync_service.dart';
 import 'package:laurum/core/services/whatsapp_link_gateway.dart';
+import 'package:laurum/features/auth/state/account_identity.dart';
 
 final businessClockProvider = Provider<DateTime Function()>((ref) => DateTime.now);
 final businessProfileProvider = FutureProvider(
@@ -17,7 +18,7 @@ final shellSyncStatusProvider = Provider<SyncServiceStatus>((ref) {
   final async = ref.watch(shellSyncProvider);
   return async.hasError ? SyncServiceStatus.gagal : async.value ?? SyncServiceStatus.menyimpan;
 });
-final whatsappConnectionProvider = NotifierProvider<WhatsappConnection, bool>(
+final whatsappConnectionProvider = NotifierProvider.autoDispose<WhatsappConnection, bool>(
   WhatsappConnection.new,
 );
 
@@ -25,22 +26,32 @@ class WhatsappConnection extends Notifier<bool> {
   @override
   bool build() {
     final gateway = ref.watch(whatsappLinkGatewayProvider);
+    if (gateway is FakeWhatsappLinkGateway) {
+      ref.keepAlive();
+    } else if (ref.watch(accountIdentityProvider) == null) {
+      return false;
+    }
     if (gateway.initiallyConnected) return true;
-    Future.microtask(refresh);
+    final request = ref;
+    Future.microtask(() async {
+      if (request.mounted) await refresh();
+    });
     return false;
   }
 
   Future<void> refresh() async {
-    final result = await ref.read(whatsappLinkGatewayProvider).status();
-    if (!ref.mounted) return;
+    final request = ref;
+    final result = await request.read(whatsappLinkGatewayProvider).status();
+    if (!request.mounted) return;
     if (result.ok) apply(result.status);
   }
 
   void apply(WaConnectionStatus status) => state = status == WaConnectionStatus.terhubung;
 
   Future<bool> disconnect() async {
-    final done = await ref.read(whatsappLinkGatewayProvider).disconnect();
-    if (!ref.mounted) return done;
+    final request = ref;
+    final done = await request.read(whatsappLinkGatewayProvider).disconnect();
+    if (!request.mounted) return done;
     if (done) state = false;
     return done;
   }

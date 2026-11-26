@@ -34,7 +34,7 @@ lalu uji notifikasi dan rekomendasi dengan satu pesan masuk dari HP lain.
 1. GATE B7f: `wa-disconnect` sudah ACTIVE v1 di Supabase produksi pada 24 Nov 2026.
 2. GATE B7f lulus pada 26 Nov 2026: pemilik menguji putus koneksi, taut ulang, dan masuknya rekomendasi. Status Evolution saat putus terverifikasi `close`.
 3. B7g: pemilik menerima hasil manual buat, perbarui (termasuk koreksi alamat), dan tarik rekomendasi, lalu melanjutkan ke B7h. Belum ada benchmark akurasi berlabel.
-4. B7h: 19 skenario n8n–Supabase lokal lulus dengan respons LLM deterministik, termasuk isolasi dua akun. Tes SQL 405/405 lulus. Uji isolasi dua akun WhatsApp nyata belum dilakukan.
+4. B7h: 19 skenario n8n–Supabase lokal lulus dengan respons LLM deterministik, termasuk isolasi dua akun. Tes SQL 405/405 lulus. Status penautan kini mengikuti identitas akun dan respons akun lama diabaikan. Tes terarah 13/13; hot restart berhasil di RMX3710 dan SM-N975F. Ulangi uji isolasi dua akun WhatsApp nyata.
 
 ## Blocker
 Tidak ada blocker pada uji putus koneksi B7f.

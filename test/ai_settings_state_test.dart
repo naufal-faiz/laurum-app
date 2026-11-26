@@ -1,12 +1,46 @@
+import 'dart:async';
+
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:laurum/core/services/service_providers.dart';
 import 'package:laurum/core/services/whatsapp_link_gateway.dart';
+import 'package:laurum/features/auth/state/account_identity.dart';
 import 'package:laurum/features/proposals/state/ai_settings.dart';
 import 'package:laurum/features/proposals/state/whatsapp_link.dart';
 import 'package:laurum/features/shell/state/shell_state.dart';
 
 void main() {
+  test('switching accounts discards the former WhatsApp status and delayed responses', () async {
+    final gateway = _DeferredStatusGateway();
+    final scope = ProviderContainer(
+      overrides: [
+        accountIdentityProvider.overrideWith(_TestAccountIdentity.new),
+        whatsappLinkGatewayProvider.overrideWithValue(gateway),
+      ],
+    );
+    addTearDown(scope.dispose);
+    final status = scope.listen(whatsappConnectionProvider, (_, _) {});
+    addTearDown(status.close);
+    await pumpEventQueue();
+    gateway.requests.single.complete(
+      const WaStatusResult(code: 'ok', status: WaConnectionStatus.terhubung),
+    );
+    await pumpEventQueue();
+    expect(status.read(), isTrue);
+
+    final previousRefresh = scope.read(whatsappConnectionProvider.notifier).refresh();
+    (scope.read(accountIdentityProvider.notifier) as _TestAccountIdentity).switchTo('owner-b');
+    await pumpEventQueue();
+    expect(status.read(), isFalse);
+    gateway.requests.last.complete(
+      const WaStatusResult(code: 'no_connection', status: WaConnectionStatus.belum),
+    );
+    gateway.requests[1].complete(
+      const WaStatusResult(code: 'ok', status: WaConnectionStatus.terhubung),
+    );
+    await previousRefresh;
+    expect(status.read(), isFalse);
+  });
   test('AI preferences toggle independently and persist in provider scope', () {
     final scope = ProviderContainer();
     addTearDown(scope.dispose);
@@ -67,4 +101,31 @@ void main() {
     await tester.pump(const Duration(minutes: 2));
     expect(scope.read(whatsappLinkProvider).status, WhatsappLinkStatus.expired);
   });
+}
+
+class _TestAccountIdentity extends AccountIdentity {
+  @override
+  String? build() => 'owner-a';
+
+  void switchTo(String id) => state = id;
+}
+
+class _DeferredStatusGateway implements WhatsappLinkGateway {
+  final requests = <Completer<WaStatusResult>>[];
+
+  @override
+  bool get initiallyConnected => false;
+
+  @override
+  Future<WaStatusResult> status() {
+    final result = Completer<WaStatusResult>();
+    requests.add(result);
+    return result.future;
+  }
+
+  @override
+  Future<WaConnectResult> connect({String? number}) => throw UnimplementedError();
+
+  @override
+  Future<bool> disconnect() => throw UnimplementedError();
 }
