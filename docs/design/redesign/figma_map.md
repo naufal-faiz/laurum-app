@@ -37,7 +37,7 @@ Sesuai aturan UI-4 di `AGENTS.md`: frame diisi oleh pengguna per sesi (dilarang 
 | `24-catat-pengeluaran.md` (24 - Catat Pengeluaran) | `LAURUM · Catat Pengeluaran` (ID 4294969900), x 2620 y 5302 | Desain 16 Nov 2026 diterapkan di kode; golden diperbarui; menunggu tinjauan | Nominal tidak dapat diketuk (input hanya numpad), nominal + numpad dalam kartu, rincian satu kartu, footer Batal + Simpan; numpad bersama lebih tinggi dari frame; lihat spec 24 |
 | `25-detail-usulan-ai.md` (25 - Detail Usulan AI) | `LAURUM · Detail Usulan AI` (ID: 512) | Selesai 018-020 | Android + keyboard diperiksa; 1060 tes lulus; tanpa fitur berat/jadwal baru |
 | `26-riwayat-usulan-ai.md` (26 - Riwayat Usulan AI) | | Menunggu | |
-| `27-pengaturan-ai.md` (27 - Pengaturan AI & WhatsApp) | | Menunggu | |
+| `27-pengaturan-ai.md` (27 - Pengaturan AI & WhatsApp) | 4294970243, 4294970418 | Dibaca | Header kembali; ikon Uji koneksi memakai loader Laurum. |
 | `28-hubungkan-whatsapp.md` (28 - Hubungkan WhatsApp) | | Menunggu | |
 | `29-masuk-google.md` (29 - Masuk email/password dan Google) | `LAURUM · Masuk` (ID: 4294968692) | Selesai (kode) | Hero + kartu + fitur bar statis; back button dihapus; T&C ditunda |
 | `30-sinkronisasi.md` (30 - Sinkronisasi) | | Menunggu | |

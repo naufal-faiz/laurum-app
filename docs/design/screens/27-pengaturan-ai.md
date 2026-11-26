@@ -1,22 +1,36 @@
 # 27 - Pengaturan AI & WhatsApp
 Rute: /lainnya/ai | Prompt: 80 (kelompok pengaturan/koneksi)
-Frame: Lainnya - Pengaturan AI & WhatsApp. Template: RootScaffold, Lainnya aktif.
+Frame FigCraft: Pengaturan AI & WhatsApp (4294970243), Terputus (4294970418).
+Template: SubScaffold dengan tombol kembali, judul bersama, dan indikator sinkron.
 Komposisi: SectionHeader, NoticeAi, AiConnectionSection, AiPreferencesSection,
-MenuRow Riwayat usulan AI. Padding akhir scroll bebas dari tombol Transaksi.
+MenuRow Riwayat usulan AI. Tidak ada navbar bawah atau avatar profil.
 AiConnectionSection: AppCard status/nomor usaha, Uji koneksi, Putuskan koneksi
 (destructiveOutline) atau Hubungkan WhatsApp bila terputus.
 AiPreferencesSection: ToggleRow Baca pesan WhatsApp, Abaikan pesan grup,
 Deteksi permintaan batal (bawaan aktif); AppCard privasi dan retensi 30 hari.
 Provider: aiSettingsProvider, whatsappConnectionProvider, businessProfileProvider.
 Nomor usaha memakai Formatters.telepon, bukan hardcode salinan fixture.
-Putus koneksi melalui ConfirmModal; batal menjaga koneksi, konfirmasi mengubah
-state shell sehingga banner Antrean/menu Lainnya mengikuti status yang sama.
-Uji koneksi membuka status koneksi lokal di /lainnya/ai/hubungkan.
+Putus koneksi melalui ConfirmModal; batal menjaga koneksi, konfirmasi memperbarui status akun.
+Uji koneksi memeriksa status di halaman ini. Saat menunggu, AppLoader Laurum menggantikan ikon.
+
+## Paritas redesign
+
+| Butir | Tampilan atau aksi |
+| --- | --- |
+| Status WhatsApp, nomor usaha, status sinkron | AppBadge, nomor terformat, SyncIndicator |
+| Terhubung, terputus | Aksi berdampingan saat terhubung; Hubungkan WhatsApp saat terputus |
+| Pemeriksaan status | Ikon Uji koneksi, loader selama pemeriksaan, pesan saat gagal |
+| Putus koneksi | Konfirmasi dan callback lama |
+| Pembacaan AI, grup, pembatalan, notis dan privasi | Toggle dan keterangan yang sama |
+| Riwayat dan jumlah per status | MenuRow dan rute lama |
+| Kembali | Tombol header, kembali ke Lainnya bila halaman dibuka langsung |
+
+## Selisih desain
+
+Header mengikuti permintaan pengguna dengan tombol kembali dan tanpa avatar. Ikon Uji koneksi dan tombol Putuskan koneksi berdampingan. Loader menggantikan ikon saat pemeriksaan berlangsung.
 Toggle menyimpan preferensi lokal dummy, belum mengendalikan worker AI nyata.
 Retensi adalah keterangan rancangan, belum menjalankan penghapusan pesan sungguhan.
-Selisih .pen: empat tab/nav revisi terbaru; status relatif pembaruan tidak dikarang;
-angka ringkasan riwayat kini mengikuti fixture yang disetujui pengguna pada 31 Okt.
-Verifikasi: toggle, batal/putus/sambung, golden terhubung/terputus, 320 px/teks 2x.
+Verifikasi: kembali, loader dan status, toggle, batal/putus/sambung, golden terhubung/terputus, 320 px/teks 2x.
 Perangkat Android/iOS dan TalkBack/VoiceOver belum diuji untuk layar ini.
 
 

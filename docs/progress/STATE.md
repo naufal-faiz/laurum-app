@@ -1,5 +1,10 @@
 # STATE Laurum
-Diperbarui: 2026-11-23 | Cabang ai-whatsapp. Mode Integrasi AI WhatsApp.
+Diperbarui: 2026-11-26 | Cabang ui/ai-whatsapp-settings.
+
+## Sesi aktif
+Pengaturan AI & WhatsApp, frame 4294970243 dan 4294970418, dasar `389c189`.
+Header bersama dengan tombol kembali, tanpa navbar dan avatar. Ikon Uji koneksi dan Putuskan koneksi sebaris; ikon berubah menjadi loader Laurum selama pemeriksaan status.
+Tes terarah 10/10 dan golden 5/5 lulus. `check_all` berhenti pada dua golden COD 320 px karena perubahan navbar yang sudah ada. Visual belum diverifikasi manual di perangkat.
 
 ## Sesi B7 selesai
 B7f UI penautan WhatsApp: layar Hubungkan WhatsApp memakai `wa-connect`/`wa-status`,

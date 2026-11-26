@@ -39,11 +39,12 @@ class WhatsappConnection extends Notifier<bool> {
     return false;
   }
 
-  Future<void> refresh() async {
+  Future<bool> refresh() async {
     final request = ref;
     final result = await request.read(whatsappLinkGatewayProvider).status();
-    if (!request.mounted) return;
+    if (!request.mounted) return false;
     if (result.ok) apply(result.status);
+    return result.ok;
   }
 
   void apply(WaConnectionStatus status) => state = status == WaConnectionStatus.terhubung;
