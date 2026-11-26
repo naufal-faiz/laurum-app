@@ -1,7 +1,7 @@
 # STATE Laurum
 Diperbarui: 2026-11-23 | Cabang ai-whatsapp. Mode Integrasi AI WhatsApp.
 
-## Sesi aktif
+## Sesi B7 selesai
 B7f UI penautan WhatsApp: layar Hubungkan WhatsApp memakai `wa-connect`/`wa-status`,
 mode Kode QR | Nomor telepon, dan Putuskan koneksi memakai `wa-disconnect`.
 Basis 7b5cf58; worker infra 26c497d.
@@ -34,10 +34,10 @@ lalu uji notifikasi dan rekomendasi dengan satu pesan masuk dari HP lain.
 1. GATE B7f: `wa-disconnect` sudah ACTIVE v1 di Supabase produksi pada 24 Nov 2026.
 2. GATE B7f lulus pada 26 Nov 2026: pemilik menguji putus koneksi, taut ulang, dan masuknya rekomendasi. Status Evolution saat putus terverifikasi `close`.
 3. B7g: pemilik menerima hasil manual buat, perbarui (termasuk koreksi alamat), dan tarik rekomendasi, lalu melanjutkan ke B7h. Belum ada benchmark akurasi berlabel.
-4. B7h: 19 skenario n8n–Supabase lokal lulus dengan respons LLM deterministik, termasuk isolasi dua akun. Tes SQL 405/405 lulus. Status penautan kini mengikuti identitas akun dan respons akun lama diabaikan. Tes terarah 13/13; hot restart berhasil di RMX3710 dan SM-N975F. Ulangi uji isolasi dua akun WhatsApp nyata.
+4. B7h lulus pada 26 Nov 2026. Pemilik mengonfirmasi isolasi rekomendasi dua akun dan dua nomor WhatsApp pada RMX3710 dan SM-N975F, termasuk setelah bertukar akun. Bukti otomatis: 19 skenario n8n–Supabase lokal, 405 tes SQL, dan 13 tes terarah penautan lulus. Riwayat eksekusi n8n sudah dinonaktifkan kembali.
 
 ## Blocker
-Tidak ada blocker pada uji putus koneksi B7f.
+Tidak ada blocker untuk menutup sesi B7.
 
 Catatan lingkungan: Flutter 3.50.1 (rilis 18 Nov 2026) membuat check_all merah
 (611 info `material.dart` deprecated + 21 tes font-relayout). SDK dipin ke **3.47.9**
