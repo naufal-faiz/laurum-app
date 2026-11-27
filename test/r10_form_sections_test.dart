@@ -75,9 +75,11 @@ void main() {
       PasswordResetSection(
         data: const PasswordResetView(sent: true),
         onEmail: (value) => entered = value,
+        onSubmit: () {},
+        onSignIn: () {},
       ),
     );
-    expect(find.text('Masukkan email untuk menerima kode verifikasi.'), findsOneWidget);
+    expect(find.text('Kode 6 digit akan dikirim ke email ini.'), findsOneWidget);
     await tester.enterText(authField('Email'), 'unknown@example.com');
     expect(entered, 'unknown@example.com');
     expect(tester.widget<AppTextField>(find.byType(AppTextField)).selectAllOnFocus, isTrue);

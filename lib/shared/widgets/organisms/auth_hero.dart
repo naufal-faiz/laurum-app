@@ -1,13 +1,13 @@
 import 'package:flutter/material.dart';
 import 'package:laurum/core/icons/app_svgs.dart';
 import 'package:laurum/core/theme/app_colors.dart';
+import 'package:laurum/core/theme/app_hero_text_styles.dart';
 import 'package:laurum/core/theme/app_radius.dart';
 import 'package:laurum/core/theme/app_spacing.dart';
 import 'package:laurum/core/theme/app_text_styles.dart';
 import 'package:laurum/shared/widgets/atoms/app_icon_button.dart';
 
-/// Gradient hero of the auth frames: ornaments, title and subtitle, plus either
-/// a brand lockup with illustration (tall, `brand` non-null) or a back button.
+/// Gradient hero of the auth frames: ornaments, title, subtitle and back/brand.
 class AuthHero extends StatelessWidget {
   const AuthHero({
     required this.height,
@@ -17,20 +17,20 @@ class AuthHero extends StatelessWidget {
     this.brand,
     this.illustration,
     this.onBack,
+    this.subtitleStyle = AppHeroTextStyles.subtitle,
   });
 
   final double height;
   final String title, subtitle;
   final Widget? brand, illustration;
   final VoidCallback? onBack;
+  final TextStyle subtitleStyle;
   static const _dots = [(136.0, 96.0), (120.0, 112.0), (102.0, 130.0)];
-
   @override
   Widget build(BuildContext context) {
     final tall = brand != null;
     final back = onBack;
     final titleStyle = AppTextStyles.hero.copyWith(color: AppColors.surface);
-    final subStyle = AppTextStyles.label.copyWith(color: AppColors.heroTagline);
     return Container(
       height: height,
       clipBehavior: Clip.antiAlias,
@@ -99,7 +99,7 @@ class AuthHero extends StatelessWidget {
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 Text(title, style: titleStyle),
-                Text(subtitle, style: subStyle),
+                Text(subtitle, style: subtitleStyle),
               ],
             ),
           ),

@@ -3,7 +3,7 @@
 Dibuat otomatis oleh `dart run tool/repo_map.dart`. Jangan diedit manual.
 Baca berkas ini sebagai pengganti memindai folder.
 
-## Registry widget: 89/89 dibuat
+## Registry widget: 91/91 dibuat
 
 Semua widget sudah dibuat.
 
@@ -70,7 +70,7 @@ flutter, cupertino_icons, flutter_riverpod, go_router, equatable, intl, ionicons
 - formatters.dart (55): Formatters
 
 ### lib/core/icons/
-- app_icons.dart (67): AppIcons
+- app_icons.dart (69): AppIcons
 - app_svgs.dart (9): AppSvgs
 
 ### lib/core/persistence/
@@ -211,6 +211,7 @@ flutter, cupertino_icons, flutter_riverpod, go_router, equatable, intl, ionicons
 - app_control_tokens.dart (19): AppControlTokens
 - app_dimensions.dart (16): AppDimensions
 - app_field_decoration.dart (42): AppFieldDecoration
+- app_hero_text_styles.dart (20): AppHeroTextStyles
 - app_input_styles.dart (105): AppInputStyles
 - app_molecule_styles.dart (32): AppMoleculeStyles
 - app_molecule_tokens.dart (15): AppMoleculeTokens
@@ -251,8 +252,8 @@ flutter, cupertino_icons, flutter_riverpod, go_router, equatable, intl, ionicons
 - change_password_sheet.dart (52): ChangePasswordSheet
 - check_email_page.dart (43): CheckEmailPage
 - manage_account_page.dart (71): ManageAccountPage
-- new_password_page.dart (44): NewPasswordPage
-- password_reset_page.dart (52): PasswordResetPage
+- new_password_page.dart (45): NewPasswordPage
+- password_reset_page.dart (82): PasswordResetPage
 - sign_in_page.dart (67): SignInPage
 - sign_up_page.dart (65): SignUpPage
 
@@ -269,6 +270,7 @@ flutter, cupertino_icons, flutter_riverpod, go_router, equatable, intl, ionicons
 - auth_validation.dart (45):
 - password_reset.dart (96): PasswordReset, passwordResetProvider
 - password_reset_view.dart (29): PasswordResetView
+- recovery_code_draft.dart (16): RecoveryCodeDraft, recoveryCodeDraftProvider
 
 ### lib/features/auth/widgets/
 - account_danger_section.dart (70): AccountDangerSection
@@ -281,14 +283,21 @@ flutter, cupertino_icons, flutter_riverpod, go_router, equatable, intl, ionicons
 - auth_email_field_section.dart (46): AuthEmailFieldSection
 - auth_identity_section.dart (55): AuthIdentitySection
 - auth_name_field_section.dart (45): AuthNameFieldSection
-- auth_password_field_section.dart (82): AuthPasswordFieldSection
+- auth_password_field_section.dart (87): AuthPasswordFieldSection
 - auth_passwords_section.dart (61): AuthPasswordsSection
 - auth_secret_field_section.dart (31): AuthSecretFieldSection
 - auth_submit_section.dart (23): AuthSubmitSection
 - auth_trust_section.dart (12): AuthTrustSection
-- new_password_section.dart (43): NewPasswordSection
-- password_reset_section.dart (35): PasswordResetSection
-- recovery_code_section.dart (62): RecoveryCodeSection
+- new_password_card_section.dart (74): NewPasswordCardSection
+- new_password_hero_section.dart (22): NewPasswordHeroSection
+- new_password_section.dart (45): NewPasswordSection
+- password_reset_hero_section.dart (31): PasswordResetHeroSection
+- password_reset_section.dart (76): PasswordResetSection
+- password_reset_steps_section.dart (83): PasswordResetStepsSection
+- password_rules_section.dart (59): PasswordRulesSection
+- recovery_code_section.dart (100): RecoveryCodeSection
+- recovery_email_section.dart (64): RecoveryEmailSection
+- recovery_help_section.dart (73): RecoveryHelpSection
 - sign_in_brand_section.dart (11): SignInBrandSection
 - sign_in_feature_bar_section.dart (17): SignInFeatureBarSection
 - sign_in_form_card_section.dart (70): SignInFormCardSection
@@ -751,6 +760,7 @@ flutter, cupertino_icons, flutter_riverpod, go_router, equatable, intl, ionicons
 - app_calendar_day.dart (41): AppCalendarDay
 - app_card.dart (96): AppCardRail, AppCardStyle, AppCard
 - app_chip.dart (40): AppChip
+- app_code_boxes.dart (55): AppCodeBoxes
 - app_divider.dart (16): AppDivider
 - app_gap.dart (19): AppGap
 - app_icon.dart (46): AppIcon
@@ -769,6 +779,7 @@ flutter, cupertino_icons, flutter_riverpod, go_router, equatable, intl, ionicons
 ### lib/shared/widgets/molecules/
 - app_bar_root.dart (67): AppBarRoot
 - app_bar_sub.dart (96): AppBarSubVariant, AppBarSub
+- auth_hero_illustration.dart (28): AuthHeroIllustration
 - avatar_stack.dart (58): AvatarStack
 - banner_message.dart (42): BannerMessageVariant, BannerMessage
 - brand_lockup.dart (32): BrandLockup
@@ -1185,19 +1196,19 @@ flutter, cupertino_icons, flutter_riverpod, go_router, equatable, intl, ionicons
 - r10_account_password_section_test.dart (42):
 - r10_account_sections_test.dart (111):
 - r10_auth_form_test.dart (51): FailingPasswordAuth
-- r10_auth_keyboard_test.dart (52):
+- r10_auth_keyboard_test.dart (69):
 - r10_auth_service_test.dart (83):
 - r10_auth_validation_test.dart (32):
-- r10_form_sections_test.dart (85):
-- r10_new_password_section_test.dart (50):
+- r10_form_sections_test.dart (87):
+- r10_new_password_section_test.dart (68):
 - r10_onboarding_cleanup_test.dart (35):
 - r10_registration_flow_test.dart (58):
 - r10_reset_state_test.dart (31):
-- r10_signin_reset_flow_test.dart (79):
+- r10_signin_reset_flow_test.dart (90):
 - r10_signup_sections_test.dart (110):
 - r10_signup_validation_test.dart (37):
-- r10_test_host.dart (66):
-- r10_visual_test.dart (82):
+- r10_test_host.dart (80):
+- r10_visual_test.dart (120):
 - r2_navigation_test.dart (60):
 - r3_customer_creation_test.dart (57):
 - r3_service_creation_test.dart (50):

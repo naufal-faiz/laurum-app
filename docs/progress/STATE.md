@@ -1,15 +1,17 @@
 # STATE Laurum
-Diperbarui: 2026-11-26 | Cabang ui/ai-whatsapp-settings. Versi aplikasi 1.1.0+8.
+Diperbarui: 2026-11-27 | Cabang ui/redesign-auth-reset. Versi aplikasi 1.1.0+8.
 
-## Redesign Password Baru (cabang ui/redesign-auth-reset)
-Frame `4294969106` selesai 26 Nov 2026 di worktree `laurum-auth-redesign`,
-berbasis commit 74e3ca2. Halaman memakai AuthScaffold + AuthHero 240 + AuthCard:
-judul "Password Baru", dua field sandi, kartu aturan statis, trust, dan tautan
-"Sudah selesai? Masuk". Provider, state, callback, dan kunci tes tidak berubah.
-Meter kekuatan tidak dibuat karena tidak ada state kekuatan (sandi tidak masuk
-state UI). Lupa Password dan Verifikasi OTP menunggu commit alur OTP dari
-cabang ui/ai-whatsapp-settings. Bukti: `check_all` 1.421 lulus / 4 dilewati;
-golden `r10_new_password` baru; tes keyboard `/password-baru` ditambahkan.
+## Redesign alur reset (cabang ui/redesign-auth-reset)
+Ketiga frame selesai 26-27 Nov 2026 di worktree `laurum-auth-redesign`, rebase
+di atas 1703a1c. Lupa Password, Verifikasi Kode, dan Password Baru memakai
+AuthScaffold + AuthHero 240 + AuthCard; provider, state, callback, dan kunci tes
+tetap. Kotak kode 6 digit digambar dari satu field tersembunyi agar kode 8 digit
+lama dan tempel utuh tetap bekerja. Kolom kode tersedia untuk pembaca layar,
+dan kode lama dikosongkan setelah pengiriman ulang berhasil. Meter kekuatan dan baris "Chat admin" tidak
+dibuat (tidak ada state kekuatan; belum ada nomor admin). Angka "10 menit"
+diganti copy tanpa durasi karena mengikuti konfigurasi Supabase. Bukti: golden
+`r10_reset`, `r10_recovery_code`, `r10_new_password` diperbarui; tes keyboard
+`/lupa-password` dan `/password-baru` hijau. Visual redesign belum diverifikasi manual.
 
 ## Sesi aktif
 Reset password mengikuti frame Lupa Password, Verifikasi OTP, dan Password Baru.
@@ -59,6 +61,8 @@ check_all merah (611 info `material.dart` + 21 tes font). Jangan upgrade tanpa
 migrasi ke `material_ui` dan perbaikan tes font.
 
 ## Bukti terakhir
+- Cabang redesain: `check_all` lulus 1.426 tes. Empat tes sinkronisasi yang
+  dilewati lulus saat dijalankan terpisah dengan Supabase lokal.
 - `check_all` hijau 1.427/1.427 tanpa skip dengan Supabase lokal dan dua worker.
 - `supabase test db`: 405/405. Edge Function: 22/22.
 - Worker: 44 tes workflow, 9 tes logika smoke dan 19 skenario n8n–Supabase lokal.
