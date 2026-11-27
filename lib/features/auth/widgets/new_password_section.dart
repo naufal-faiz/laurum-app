@@ -1,9 +1,9 @@
 import 'package:flutter/material.dart';
 import 'package:laurum/core/theme/app_spacing.dart';
 import 'package:laurum/features/auth/state/auth_form_view.dart';
-import 'package:laurum/features/auth/widgets/auth_passwords_section.dart';
-import 'package:laurum/shared/widgets/atoms/app_text.dart';
-import 'package:laurum/shared/widgets/molecules/banner_message.dart';
+import 'package:laurum/features/auth/widgets/auth_trust_section.dart';
+import 'package:laurum/features/auth/widgets/new_password_card_section.dart';
+import 'package:laurum/features/auth/widgets/password_rules_section.dart';
 
 class NewPasswordSection extends StatelessWidget {
   const NewPasswordSection({
@@ -11,33 +11,35 @@ class NewPasswordSection extends StatelessWidget {
     required this.onPassword,
     required this.onConfirmation,
     required this.onToggle,
+    required this.onSubmit,
+    required this.onContinue,
+    required this.onSignIn,
     super.key,
   });
+
   final AuthFormView data;
   final ValueChanged<String> onPassword, onConfirmation;
-  final VoidCallback onToggle;
+  final VoidCallback onToggle, onSubmit, onContinue, onSignIn;
+
   @override
   Widget build(BuildContext context) => Column(
     crossAxisAlignment: CrossAxisAlignment.stretch,
-    spacing: AppSpacing.cardGap,
     children: [
-      const AppText('Buat password baru', variant: AppTextVariant.section),
-      if (data.done)
-        const BannerMessage(message: 'Password berhasil diperbarui')
-      else ...[
-        const AppText('Masukkan password baru minimal 8 karakter.'),
-        AuthPasswordsSection(
-          visible: data.visible,
-          busy: data.busy,
-          passwordLabel: 'Password baru',
-          onPassword: onPassword,
-          onConfirmation: onConfirmation,
-          onToggle: onToggle,
-          errors: data.errors,
-        ),
-        if (data.error != null)
-          BannerMessage(message: data.error!, variant: BannerMessageVariant.error),
-      ],
+      NewPasswordCardSection(
+        data: data,
+        onPassword: onPassword,
+        onConfirmation: onConfirmation,
+        onToggle: onToggle,
+        onSubmit: onSubmit,
+        onContinue: onContinue,
+        onSignIn: onSignIn,
+      ),
+      const SizedBox(height: AppSpacing.largeX),
+      const PasswordRulesSection(),
+      const SizedBox(height: AppSpacing.xxlarge),
+      const AuthTrustSection(
+        text: 'Password baru langsung aktif setelah disimpan',
+      ),
     ],
   );
 }

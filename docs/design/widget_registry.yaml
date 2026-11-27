@@ -18,6 +18,7 @@ atoms:
   - AppSkeleton
   - AppLoader
   - AppNumpadKey
+  - AppCodeBoxes
 molecules:
   - LabeledField
   - SectionHeader
@@ -48,6 +49,7 @@ molecules:
   - InlineLink
   - InlineLinkRow
   - IconTile
+  - AuthHeroIllustration
   - BrandLockup
   - FeatureStrip
   - TrustNote

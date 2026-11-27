@@ -28,7 +28,9 @@ void main() {
     '/lupa-password': ['Email'],
   }.entries) {
     for (final label in entry.value) {
-      testWidgets('${entry.key} $label and save above keyboard 300dp', (tester) async {
+      testWidgets('${entry.key} $label and save above keyboard 300dp', (
+        tester,
+      ) async {
         configureKeyboardTest(tester, size: const Size(320, 844));
         await pumpAntrean(tester, container: r10Scope(), location: entry.key);
         final save = switch (entry.key) {
@@ -49,4 +51,19 @@ void main() {
       });
     }
   }
+  testWidgets('/password-baru Password and save above keyboard 300dp', (
+    tester,
+  ) async {
+    configureKeyboardTest(tester, size: const Size(320, 844));
+    await pumpAntrean(
+      tester,
+      container: r10RecoveryScope(),
+      location: '/password-baru',
+    );
+    await expectKeyboardVisible(
+      tester,
+      field: authField('Password'),
+      save: find.widgetWithText(AppButton, 'Simpan password'),
+    );
+  });
 }

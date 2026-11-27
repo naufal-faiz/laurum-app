@@ -1,5 +1,17 @@
 # STATE Laurum
-Diperbarui: 2026-11-26 | Cabang ui/ai-whatsapp-settings. Versi aplikasi 1.1.1+9.
+Diperbarui: 2026-11-27 | Cabang ui/ai-whatsapp-settings. Versi aplikasi 1.1.1+9.
+
+## Redesign alur reset
+Ketiga frame selesai 26-27 Nov 2026 di worktree `laurum-auth-redesign`, rebase
+di atas 1703a1c. Lupa Password, Verifikasi Kode, dan Password Baru memakai
+AuthScaffold + AuthHero 240 + AuthCard; provider, state, callback, dan kunci tes
+tetap. Kotak kode 6 digit digambar dari satu field tersembunyi agar kode 8 digit
+lama dan tempel utuh tetap bekerja. Kolom kode tersedia untuk pembaca layar,
+dan kode lama dikosongkan setelah pengiriman ulang berhasil. Meter kekuatan dan baris "Chat admin" tidak
+dibuat (tidak ada state kekuatan; belum ada nomor admin). Angka "10 menit"
+diganti copy tanpa durasi karena mengikuti konfigurasi Supabase. Bukti: golden
+`r10_reset`, `r10_recovery_code`, `r10_new_password` diperbarui; tes keyboard
+`/lupa-password` dan `/password-baru` hijau. Visual redesign belum diverifikasi manual.
 
 ## Sesi aktif
 Reset password mengikuti frame Lupa Password, Verifikasi OTP, dan Password Baru.
@@ -49,6 +61,10 @@ check_all merah (611 info `material.dart` + 21 tes font). Jangan upgrade tanpa
 migrasi ke `material_ui` dan perbaikan tes font.
 
 ## Bukti terakhir
+- Setelah penggabungan redesain: 123 tes regresi autentikasi, pengaturan,
+  dan WhatsApp lulus, termasuk golden. Pemeriksaan arsitektur lulus.
+- Cabang redesain: `check_all` lulus 1.426 tes. Empat tes sinkronisasi yang
+  dilewati lulus saat dijalankan terpisah dengan Supabase lokal.
 - `check_all` hijau 1.427/1.427 tanpa skip dengan Supabase lokal dan dua worker.
 - `supabase test db`: 405/405. Edge Function: 22/22.
 - Worker: 44 tes workflow, 9 tes logika smoke dan 19 skenario n8n–Supabase lokal.

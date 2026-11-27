@@ -42,7 +42,7 @@ Sesuai aturan UI-4 di `AGENTS.md`: frame diisi oleh pengguna per sesi (dilarang 
 | `29-masuk-google.md` (29 - Masuk email/password dan Google) | `LAURUM · Masuk` (ID: 4294968692) | Selesai (kode) | Hero + kartu + fitur bar statis; back button dihapus; T&C ditunda |
 | `30-sinkronisasi.md` (30 - Sinkronisasi) | | Menunggu | |
 | `31-daftar.md` (31 - Daftar dan Cek email) | `LAURUM · Daftar` (ID: 4294968748) | Selesai (kode) | Hero 230 + kartu; Google ditambahkan; T&C ditunda |
-| `32-lupa-password.md` (32 - Lupa password) | `LAURUM · Lupa Password` (4294968977), `Verifikasi OTP` (4294969044), `Password Baru` (4294969106) | Kode tersedia | AppTextField untuk kode 6 digit, kompatibel dengan kode lama 8 digit. Android terverifikasi. |
+| `32-lupa-password.md` (32 - Lupa Password) | `LAURUM · Lupa Password` (4294968977), `Verifikasi OTP` (4294969044), `Password Baru` (4294969106) | Ketiga frame selesai 26-27 Nov 2026 | Hero 240 + kartu; panduan 3 langkah, kotak kode 6 digit, aturan statis; meter kekuatan dan baris Chat admin tidak dibuat; lihat spec 32 |
 | `33-kelola-akun.md` (33 - Kelola akun) | `LAURUM · Kelola Akun` (ID: 4294968821) | Desain 17 Nov 2026 diterapkan di kode; golden diperbarui | Kartu identitas + pil Google, seksi PROFIL/KEAMANAN, Keluar outline, kartu ZONA BERBAHAYA; logo Google memakai aset google.svg |
 
 ---
