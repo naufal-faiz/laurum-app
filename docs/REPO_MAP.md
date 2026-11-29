@@ -9,7 +9,7 @@ Semua widget sudah dibuat.
 
 ## Dependensi
 
-flutter, cupertino_icons, flutter_riverpod, go_router, equatable, intl, ionicons, flutter_svg, flutter_localizations, uuid, drift, sqlite3, path_provider, crypto, supabase_flutter, connectivity_plus, flutter_secure_storage, google_sign_in, workmanager, lottie, pdf, file_saver, flutter_blue_plus, flutter_contacts, url_launcher, share_plus, flutter_test, flutter_lints, widgetbook, riverpod_lint, drift_dev, build_runner, fake_async
+flutter, cupertino_icons, flutter_riverpod, go_router, equatable, intl, ionicons, flutter_svg, flutter_localizations, uuid, drift, sqlite3, path_provider, crypto, supabase_flutter, connectivity_plus, flutter_secure_storage, google_sign_in, workmanager, lottie, pdf, file_saver, flutter_blue_plus, flutter_contacts, url_launcher, share_plus, webview_flutter, flutter_test, flutter_lints, widgetbook, riverpod_lint, drift_dev, build_runner, fake_async
 
 ## Berkas (jumlah baris): nama deklarasi
 
@@ -67,7 +67,7 @@ flutter, cupertino_icons, flutter_riverpod, go_router, equatable, intl, ionicons
 - top_services.dart (58):
 
 ### lib/core/formatters/
-- formatters.dart (55): Formatters
+- formatters.dart (58): Formatters
 
 ### lib/core/icons/
 - app_icons.dart (69): AppIcons
@@ -134,8 +134,8 @@ flutter, cupertino_icons, flutter_riverpod, go_router, equatable, intl, ionicons
 - wa_connection_records.dart (19): WaConnectionRecords
 
 ### lib/core/services/
-- auth_config.dart (49): AuthConfig
-- auth_failure.dart (8): AuthFailureKind, AuthFailure
+- auth_config.dart (50): AuthConfig
+- auth_failure.dart (15): AuthFailureKind, AuthFailure
 - auth_service.dart (33): AuthService
 - contact_source.dart (36): ContactItem, ContactSource, ContactPermissionDenied, FakeContactSource
 - data_refresh_failure.dart (8): DataRefreshFailure
@@ -145,7 +145,7 @@ flutter, cupertino_icons, flutter_riverpod, go_router, equatable, intl, ionicons
 - export_service.dart (19): ExportService, FakeExportService
 - external_launcher.dart (34): ExternalLauncher, FakeExternalLauncher
 - fake_auth_account.dart (31): FakeAuthAccount
-- fake_auth_accounts.dart (109): FakeAuthAccounts
+- fake_auth_accounts.dart (110): FakeAuthAccounts
 - fake_auth_service.dart (108): FakeAuthService
 - fake_password_auth.dart (91): FakePasswordAuth
 - fake_sync_service.dart (103): FakeSyncService
@@ -228,7 +228,7 @@ flutter, cupertino_icons, flutter_riverpod, go_router, equatable, intl, ionicons
 - receipt_edge_clipper.dart (27): ReceiptEdgeClipper
 
 ### lib/features/auth/data/
-- auth_error_mapping.dart (25):
+- auth_error_mapping.dart (27):
 - auth_fixtures.dart (1):
 - auth_gateway.dart (33): AuthGateway, GoogleTokenSource
 - auth_identity.dart (14): AuthIdentity
@@ -240,8 +240,9 @@ flutter, cupertino_icons, flutter_riverpod, go_router, equatable, intl, ionicons
 - reset_account_drafts.dart (26):
 - supabase_account_actions.dart (69): SupabaseAccountActions
 - supabase_auth_events.dart (23): SupabaseAuthEvents
-- supabase_auth_factory.dart (18):
-- supabase_auth_gateway.dart (109): SupabaseAuthGateway
+- supabase_auth_factory.dart (22):
+- supabase_auth_gateway.dart (110): SupabaseAuthGateway
+- supabase_auth_identity.dart (20):
 - supabase_auth_service.dart (110): SupabaseAuthService
 - supabase_recovery.dart (58): SupabaseRecovery
 
@@ -252,22 +253,23 @@ flutter, cupertino_icons, flutter_riverpod, go_router, equatable, intl, ionicons
 - change_password_sheet.dart (52): ChangePasswordSheet
 - check_email_page.dart (43): CheckEmailPage
 - manage_account_page.dart (71): ManageAccountPage
-- new_password_page.dart (45): NewPasswordPage
+- new_password_page.dart (44): NewPasswordPage
 - password_reset_page.dart (82): PasswordResetPage
 - sign_in_page.dart (67): SignInPage
 - sign_up_page.dart (65): SignUpPage
+- turnstile_flow.dart (82):
 
 ### lib/features/auth/state/
 - account_edit.dart (52): AccountField, AccountEditView, AccountEdit, accountEditProvider
 - account_identity.dart (11): AccountIdentity, accountIdentityProvider
 - account_view.dart (16): AccountView
-- auth_error.dart (9):
-- auth_form.dart (85): AuthForm, authFormProvider
-- auth_form_view.dart (37): AuthFormKind, AuthSecret, AuthFormView
+- auth_error.dart (13):
+- auth_form.dart (91): AuthForm, authFormProvider
+- auth_form_view.dart (38): AuthFormKind, AuthSecret, AuthFormView
 - auth_router_refresh.dart (11): authRouterRefreshProvider
 - auth_session.dart (109): AuthSession, authSessionProvider
 - auth_state.dart (18): AuthState
-- auth_validation.dart (45):
+- auth_validation.dart (47):
 - password_reset.dart (96): PasswordReset, passwordResetProvider
 - password_reset_view.dart (29): PasswordResetView
 - recovery_code_draft.dart (16): RecoveryCodeDraft, recoveryCodeDraftProvider
@@ -284,13 +286,13 @@ flutter, cupertino_icons, flutter_riverpod, go_router, equatable, intl, ionicons
 - auth_identity_section.dart (55): AuthIdentitySection
 - auth_name_field_section.dart (45): AuthNameFieldSection
 - auth_password_field_section.dart (87): AuthPasswordFieldSection
-- auth_passwords_section.dart (61): AuthPasswordsSection
+- auth_passwords_section.dart (58): AuthPasswordsSection
 - auth_secret_field_section.dart (31): AuthSecretFieldSection
 - auth_submit_section.dart (23): AuthSubmitSection
 - auth_trust_section.dart (12): AuthTrustSection
-- new_password_card_section.dart (74): NewPasswordCardSection
+- new_password_card_section.dart (66): NewPasswordCardSection
 - new_password_hero_section.dart (22): NewPasswordHeroSection
-- new_password_section.dart (45): NewPasswordSection
+- new_password_section.dart (44): NewPasswordSection
 - password_reset_hero_section.dart (31): PasswordResetHeroSection
 - password_reset_section.dart (76): PasswordResetSection
 - password_reset_steps_section.dart (83): PasswordResetStepsSection
@@ -751,7 +753,7 @@ flutter, cupertino_icons, flutter_riverpod, go_router, equatable, intl, ionicons
 - transaction_summary_section.dart (63): TransactionSummarySection
 
 ### lib/
-- main.dart (66):
+- main.dart (74):
 - main_dummy.dart (104):
 
 ### lib/shared/widgets/atoms/
@@ -903,12 +905,13 @@ flutter, cupertino_icons, flutter_riverpod, go_router, equatable, intl, ionicons
 - atom_gallery_test.dart (68):
 
 ### test/auth/
-- auth_config_test.dart (104):
-- auth_error_mapping_test.dart (46):
+- auth_config_test.dart (107):
+- auth_error_mapping_test.dart (53):
 - auth_session_refresh_test.dart (36): StreamingAuthService
 - fake_auth_gateway.dart (148): FakeAuthGateway, FakeGoogleTokenSource
 - secure_session_storage_test.dart (38): MemoryTokenStore
-- supabase_auth_service_test.dart (228):
+- supabase_auth_service_test.dart (230):
+- supabase_captcha_gateway_test.dart (59):
 
 ### test/
 - auth_card_test.dart (24):
@@ -920,7 +923,7 @@ flutter, cupertino_icons, flutter_riverpod, go_router, equatable, intl, ionicons
 - auth_session_test.dart (64):
 - auth_sync_golden_test.dart (90):
 - auth_sync_sections_test.dart (100):
-- b3b_new_password_test.dart (53):
+- b3b_new_password_test.dart (58):
 - banner_message_test.dart (23):
 - beranda_molecules_test.dart (113):
 - beranda_page_test.dart (70):
@@ -1040,7 +1043,7 @@ flutter, cupertino_icons, flutter_riverpod, go_router, equatable, intl, ionicons
 - feature_strip_test.dart (29):
 - footer_bar_test.dart (30):
 - form_scaffold_test.dart (33):
-- formatters_test.dart (40):
+- formatters_test.dart (47):
 - held_customer_repository.dart (18): HeldCustomerRepository
 - icon_tile_test.dart (26):
 - id_generator_test.dart (39):
@@ -1200,12 +1203,12 @@ flutter, cupertino_icons, flutter_riverpod, go_router, equatable, intl, ionicons
 - r10_auth_keyboard_test.dart (69):
 - r10_auth_service_test.dart (83):
 - r10_auth_validation_test.dart (32):
-- r10_form_sections_test.dart (87):
-- r10_new_password_section_test.dart (68):
+- r10_form_sections_test.dart (91):
+- r10_new_password_section_test.dart (50):
 - r10_onboarding_cleanup_test.dart (35):
 - r10_registration_flow_test.dart (58):
 - r10_reset_state_test.dart (31):
-- r10_signin_reset_flow_test.dart (90):
+- r10_signin_reset_flow_test.dart (100):
 - r10_signup_sections_test.dart (110):
 - r10_signup_validation_test.dart (37):
 - r10_test_host.dart (80):

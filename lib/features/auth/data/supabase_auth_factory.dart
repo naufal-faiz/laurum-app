@@ -7,9 +7,13 @@ import 'package:laurum/features/auth/data/supabase_auth_service.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
 
 /// Real service for builds that passed [initializeSupabase].
-AuthService supabaseAuthService(AuthConfig config, {bool recovery = false}) {
+AuthService supabaseAuthService(
+  AuthConfig config, {
+  bool recovery = false,
+  Future<String?> Function()? solveCaptcha,
+}) {
   final service = SupabaseAuthService(
-    SupabaseAuthGateway(Supabase.instance.client),
+    SupabaseAuthGateway(Supabase.instance.client, solveCaptcha: solveCaptcha),
     GoogleSignInTokenSource(config.googleWebClientId),
     recoveryStore: const FlutterSecureTokenStore(),
   );

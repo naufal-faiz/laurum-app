@@ -42,13 +42,23 @@ void main() {
     expect(find.text('8'), findsOneWidget);
     await tapAuthButton(tester, 'Verifikasi');
     expect(host.router.routeInformationProvider.value.uri.path, '/password-baru');
+    await fillAuthField(tester, 'Password', 'Laundry123!');
+    await fillAuthField(tester, 'Konfirmasi password', 'Laundry123!');
+    await tapAuthButton(tester, 'Simpan password');
+    expect(find.text('Password baru harus berbeda dari password saat ini.'), findsOneWidget);
+    expect(host.router.routeInformationProvider.value.uri.path, '/password-baru');
     await fillAuthField(tester, 'Password', 'Laundry2026!');
     await fillAuthField(tester, 'Konfirmasi password', 'Laundry2026!');
     await tapAuthButton(tester, 'Simpan password');
-    expect(find.text('Password berhasil diperbarui'), findsOneWidget);
-    final auth = scope.read(authServiceProvider);
-    await auth.signOut();
-    expect(await auth.signInWithPassword('ratna@example.com', 'Laundry2026!'), isTrue);
+    expect(host.router.routeInformationProvider.value.uri.path, '/masuk');
+    expect(scope.read(authServiceProvider).isSignedIn, isFalse);
+    await fillAuthField(tester, 'Email', 'ratna@example.com');
+    await fillAuthField(tester, 'Password', 'Laundry123!');
+    await tapAuthButton(tester, 'Masuk');
+    expect(host.router.routeInformationProvider.value.uri.path, '/masuk');
+    await fillAuthField(tester, 'Password', 'Laundry2026!');
+    await tapAuthButton(tester, 'Masuk');
+    expect(find.text('Antrean aktif'), findsOneWidget);
     await tester.pump(const Duration(seconds: 61));
   });
   testWidgets('reset notice identical; cooldown persists across leaving page and expires', (

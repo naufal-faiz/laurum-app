@@ -40,7 +40,7 @@ class AntreanOrdersSection extends StatelessWidget {
             payStatus: data.paymentStatus(order),
             paymentLabel: paymentLabel(order, data.paid(order)),
             paid: data.paid(order),
-            timeLabel: Formatters.jam(order.enteredAt),
+            timeLabel: Formatters.jamWib(order.enteredAt),
             detail: isCompletionHeld(order, data.paid(order))
                 ? 'COD - belum dibayar'
                 : data.detail(order),

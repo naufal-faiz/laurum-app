@@ -1,4 +1,5 @@
 import 'package:laurum/core/persistence/secure_session_storage.dart';
+import 'package:laurum/core/persistence/staging_supabase_tls.dart';
 import 'package:laurum/core/persistence/token_store.dart';
 import 'package:laurum/core/services/auth_config.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
@@ -16,16 +17,19 @@ bool recoveryLinkAtStartup = false;
 Future<bool> initializeSupabase(AuthConfig config) async {
   if (!config.canUseSupabase) return false;
   if (_initialized) return true;
-  await Supabase.initialize(
-    url: config.supabaseUrl,
-    publishableKey: config.publishableKey,
-    authOptions: FlutterAuthClientOptions(
-      localStorage: SecureSessionStorage(),
-      pkceAsyncStorage: const SecurePkceStorage(),
-      detectSessionInUriPredicate: (uri) {
-        if (isRecoveryUri(uri)) recoveryLinkAtStartup = true;
-        return isAuthCallbackUri(uri);
-      },
+  await withStagingSupabaseTls(
+    config,
+    () => Supabase.initialize(
+      url: config.supabaseUrl,
+      publishableKey: config.publishableKey,
+      authOptions: FlutterAuthClientOptions(
+        localStorage: SecureSessionStorage(),
+        pkceAsyncStorage: const SecurePkceStorage(),
+        detectSessionInUriPredicate: (uri) {
+          if (isRecoveryUri(uri)) recoveryLinkAtStartup = true;
+          return isAuthCallbackUri(uri);
+        },
+      ),
     ),
   );
   if (Supabase.instance.client.auth.currentSession != null) {

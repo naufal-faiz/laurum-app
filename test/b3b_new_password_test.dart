@@ -25,6 +25,13 @@ void main() {
     final host = await pumpAntrean(tester, container: scope, location: '/beranda');
     expect(host.router.routeInformationProvider.value.uri.path, '/password-baru');
     expect(find.text('Password Baru'), findsWidgets);
+    await tester.tap(find.byTooltip('Tampilkan password').first);
+    await tester.pump();
+    expect(tester.widget<TextField>(authField('Password')).obscureText, isFalse);
+    expect(tester.widget<TextField>(authField('Konfirmasi password')).obscureText, isTrue);
+    await tester.tap(find.byTooltip('Tampilkan password'));
+    await tester.pump();
+    expect(tester.widget<TextField>(authField('Konfirmasi password')).obscureText, isFalse);
 
     await fillAuthField(tester, 'Password', 'pendek');
     await fillAuthField(tester, 'Konfirmasi password', 'pendek');
@@ -35,10 +42,8 @@ void main() {
     await fillAuthField(tester, 'Password', 'NewPass123!');
     await fillAuthField(tester, 'Konfirmasi password', 'NewPass123!');
     await tapAuthButton(tester, 'Simpan password');
-    expect(find.text('Password berhasil diperbarui'), findsOneWidget);
-
-    await tapAuthButton(tester, 'Lanjut');
-    expect(host.router.routeInformationProvider.value.uri.path, '/beranda');
+    expect(host.router.routeInformationProvider.value.uri.path, '/masuk');
+    expect(scope.read(authServiceProvider).isSignedIn, isFalse);
     expect(scope.read(authServiceProvider).recovering, isFalse);
   });
 

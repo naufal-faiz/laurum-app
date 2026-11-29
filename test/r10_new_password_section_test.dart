@@ -6,7 +6,7 @@ import 'r10_test_host.dart';
 
 void main() {
   testWidgets(
-    'new password section delegates fields and shows success or error',
+    'new password section delegates fields and shows errors',
     (tester) async {
       final calls = <String>[];
       await pumpAuthSection(
@@ -15,9 +15,8 @@ void main() {
           data: const AuthFormView(),
           onPassword: (value) => calls.add('password:$value'),
           onConfirmation: (value) => calls.add('confirmation:$value'),
-          onToggle: () => calls.add('toggle'),
+          onToggle: (field) => calls.add(field.name),
           onSubmit: () => calls.add('submit'),
-          onContinue: () => calls.add('continue'),
           onSignIn: () => calls.add('signin'),
         ),
       );
@@ -29,24 +28,8 @@ void main() {
       expect(calls, [
         'password:NewPass123!',
         'confirmation:NewPass123!',
-        'toggle',
+        'password',
       ]);
-
-      await pumpAuthSection(
-        tester,
-        NewPasswordSection(
-          data: const AuthFormView(done: true),
-          onPassword: (_) {},
-          onConfirmation: (_) {},
-          onToggle: () {},
-          onSubmit: () {},
-          onContinue: () {},
-          onSignIn: () {},
-        ),
-      );
-      expect(find.text('Password berhasil diperbarui'), findsOneWidget);
-      expect(find.text('Simpan password'), findsNothing);
-      expect(find.text('Lanjut'), findsOneWidget);
 
       await pumpAuthSection(
         tester,
@@ -56,9 +39,8 @@ void main() {
           ),
           onPassword: (_) {},
           onConfirmation: (_) {},
-          onToggle: () {},
+          onToggle: (_) {},
           onSubmit: () {},
-          onContinue: () {},
           onSignIn: () {},
         ),
       );

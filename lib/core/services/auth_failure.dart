@@ -1,4 +1,11 @@
-enum AuthFailureKind { requestLimit, currentPassword, invalidInput, unavailable }
+enum AuthFailureKind {
+  requestLimit,
+  currentPassword,
+  samePassword,
+  captcha,
+  invalidInput,
+  unavailable,
+}
 
 class AuthFailure implements Exception {
   const AuthFailure(this.kind);

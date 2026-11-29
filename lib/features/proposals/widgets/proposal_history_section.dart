@@ -40,7 +40,7 @@ class ProposalHistorySection extends StatelessWidget {
         MenuRow(
           label: p.customerName,
           subtitle:
-              '${proposalStatusLabel(p.status)} · ${Formatters.jam(p.createdAt)}\n${p.sourceText}',
+              '${proposalStatusLabel(p.status)} · ${Formatters.jamWib(p.createdAt)}\n${p.sourceText}',
           icon: AppIcons.chat,
           onTap: () => onOpen(p),
         ),

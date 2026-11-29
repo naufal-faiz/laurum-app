@@ -159,7 +159,8 @@ void main() {
     gateway.user = identity();
     expect(auth.recovering, isTrue);
     await auth.setRecoveredPassword('NewPass123!');
-    expect(gateway.calls, ['changePassword']);
+    expect(auth.isSignedIn, isFalse);
+    expect(gateway.calls, ['changePassword', 'signOut']);
     expect(auth.recovering, isFalse);
 
     gateway.user = null;
@@ -167,7 +168,7 @@ void main() {
       auth.setRecoveredPassword('NewPass123!'),
       throwsA(isA<AuthFailure>().having((e) => e.kind, 'kind', AuthFailureKind.unavailable)),
     );
-    expect(gateway.calls, ['changePassword']);
+    expect(gateway.calls, ['changePassword', 'signOut']);
 
     auth.watchRecovery(active: true);
     gateway.user = identity();
@@ -184,6 +185,7 @@ void main() {
     expect(await auth.verifyRecoveryCode('ratna@example.com', '123456'), isTrue);
     expect(auth.recovering, isTrue);
     await auth.setRecoveredPassword('NewPass123!');
+    expect(auth.isSignedIn, isFalse);
     expect(auth.recovering, isFalse);
   });
 

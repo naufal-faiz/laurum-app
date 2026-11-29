@@ -95,7 +95,10 @@ void main() {
 
   test('android manifest registers the same deep link', () {
     final manifest = File('android/app/src/main/AndroidManifest.xml').readAsStringSync();
-    expect(manifest, contains('android:scheme="laurum"'));
+    expect(manifest, contains(r'android:scheme="${laurumAuthScheme}"'));
+    final gradle = File('android/app/build.gradle.kts').readAsStringSync();
+    expect(gradle, contains('manifestPlaceholders["laurumAuthScheme"] = "laurum"'));
+    expect(gradle, contains('manifestPlaceholders["laurumAuthScheme"] = "laurum-staging"'));
     expect(manifest, contains('android:host="auth-callback"'));
     expect(manifest, contains('android.intent.action.VIEW'));
     expect(Uri.parse(authCallbackUri).scheme, 'laurum');

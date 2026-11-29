@@ -44,7 +44,7 @@ class AntreanProposalsSection extends StatelessWidget {
           child: ProposalCard(
             customerName: data.proposalCustomer(proposal),
             summary: proposal.sourceText,
-            timeLabel: Formatters.jam(proposal.createdAt),
+            timeLabel: Formatters.jamWib(proposal.createdAt),
             needsReview: true,
             compact: true,
             accuracyLabel: demoAccuracy[proposal.id] == null

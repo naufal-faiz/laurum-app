@@ -6,6 +6,8 @@ import 'package:supabase_flutter/supabase_flutter.dart';
 AuthFailureKind? classifyAuthError(AuthException error) {
   final code = error.code ?? '';
   final status = error.statusCode;
+  if (code == 'captcha_failed') return AuthFailureKind.captcha;
+  if (code == 'same_password') return AuthFailureKind.samePassword;
   if (status == '429' || code.contains('rate_limit')) return AuthFailureKind.requestLimit;
   if (code == 'invalid_credentials' ||
       code == 'email_not_confirmed' ||

@@ -77,12 +77,13 @@ class FakeAuthAccounts {
     if (!usesPassword || !profile.matchesPassword(current)) {
       throw const AuthFailure(AuthFailureKind.currentPassword);
     }
+    if (profile.matchesPassword(next)) throw const AuthFailure(AuthFailureKind.samePassword);
     if (next.runes.length < 8) throw const AuthFailure(AuthFailureKind.invalidInput);
     _save(profile.copyWith(password: next));
   }
 
-  /// Recovery flow: ownership is proven by the link, so no old password.
   void recoverPassword(String next) {
+    if (profile.matchesPassword(next)) throw const AuthFailure(AuthFailureKind.samePassword);
     if (next.runes.length < 8) throw const AuthFailure(AuthFailureKind.invalidInput);
     _save(profile.copyWith(password: next));
     usesPassword = true;

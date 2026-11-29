@@ -12,14 +12,14 @@ class NewPasswordSection extends StatelessWidget {
     required this.onConfirmation,
     required this.onToggle,
     required this.onSubmit,
-    required this.onContinue,
     required this.onSignIn,
     super.key,
   });
 
   final AuthFormView data;
   final ValueChanged<String> onPassword, onConfirmation;
-  final VoidCallback onToggle, onSubmit, onContinue, onSignIn;
+  final ValueChanged<AuthSecret> onToggle;
+  final VoidCallback onSubmit, onSignIn;
 
   @override
   Widget build(BuildContext context) => Column(
@@ -31,7 +31,6 @@ class NewPasswordSection extends StatelessWidget {
         onConfirmation: onConfirmation,
         onToggle: onToggle,
         onSubmit: onSubmit,
-        onContinue: onContinue,
         onSignIn: onSignIn,
       ),
       const SizedBox(height: AppSpacing.largeX),

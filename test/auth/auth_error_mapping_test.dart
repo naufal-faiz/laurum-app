@@ -4,6 +4,13 @@ import 'package:laurum/features/auth/data/auth_error_mapping.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
 
 void main() {
+  test('same password has its own failure kind', () {
+    expect(
+      classifyAuthError(const AuthException('same', statusCode: '422', code: 'same_password')),
+      AuthFailureKind.samePassword,
+    );
+  });
+
   test('rate limits and invalid input map to their own kinds', () {
     expect(
       classifyAuthError(const AuthException('x', statusCode: '429')),

@@ -29,6 +29,13 @@ void main() {
     expect(Formatters.jam(date, struk: true), '10:15');
   });
 
+  test('WIB time uses UTC+7 for the same instant in any representation', () {
+    final utc = DateTime.utc(2026, 11, 27, 18, 15);
+    expect(Formatters.jamWib(utc), '01.15 WIB');
+    expect(Formatters.jamWib(utc.toLocal()), '01.15 WIB');
+    expect(Formatters.jamWib(DateTime.parse('2026-11-27T10:15:00-08:00')), '01.15 WIB');
+  });
+
   test('Phone normalization preserves unsupported and empty input', () {
     expect(Formatters.telepon('081377881122'), '0813-7788-1122');
     expect(Formatters.telepon('+62 813 7788 1122'), '0813-7788-1122');

@@ -15,54 +15,46 @@ class NewPasswordCardSection extends StatelessWidget {
     required this.onConfirmation,
     required this.onToggle,
     required this.onSubmit,
-    required this.onContinue,
     required this.onSignIn,
     super.key,
   });
 
   final AuthFormView data;
   final ValueChanged<String> onPassword, onConfirmation;
-  final VoidCallback onToggle, onSubmit, onContinue, onSignIn;
+  final ValueChanged<AuthSecret> onToggle;
+  final VoidCallback onSubmit, onSignIn;
 
   @override
   Widget build(BuildContext context) => AuthCard(
     children: [
-      if (data.done)
-        const BannerMessage(message: 'Password berhasil diperbarui')
-      else ...[
-        AuthPasswordFieldSection(
-          hint: 'Minimal 8 karakter',
-          visible: data.visible,
-          busy: data.busy,
-          error: data.errors['password'],
-          onPassword: onPassword,
-          onToggle: onToggle,
-          textInputAction: TextInputAction.next,
-        ),
-        AuthPasswordFieldSection(
-          label: 'Konfirmasi password',
-          hint: 'Ulangi password',
-          visible: data.visible,
-          busy: data.busy,
-          error: data.errors['confirmation'],
-          onPassword: onConfirmation,
-          onToggle: onToggle,
-        ),
-        if (data.error != null)
-          BannerMessage(
-            message: data.error!,
-            variant: BannerMessageVariant.error,
-          ),
-      ],
-      AppButton(
-        data.done ? 'Lanjut' : 'Simpan password',
-        icon: data.done ? null : AppIcons.check,
+      AuthPasswordFieldSection(
+        hint: 'Minimal 8 karakter',
+        visible: data.visibleSecrets.contains(AuthSecret.password),
         busy: data.busy,
-        onPressed: data.busy
-            ? null
-            : data.done
-            ? onContinue
-            : onSubmit,
+        error: data.errors['password'],
+        onPassword: onPassword,
+        onToggle: () => onToggle(AuthSecret.password),
+        textInputAction: TextInputAction.next,
+      ),
+      AuthPasswordFieldSection(
+        label: 'Konfirmasi password',
+        hint: 'Ulangi password',
+        visible: data.visibleSecrets.contains(AuthSecret.confirmation),
+        busy: data.busy,
+        error: data.errors['confirmation'],
+        onPassword: onConfirmation,
+        onToggle: () => onToggle(AuthSecret.confirmation),
+      ),
+      if (data.error != null)
+        BannerMessage(
+          message: data.error!,
+          variant: BannerMessageVariant.error,
+        ),
+      AppButton(
+        'Simpan password',
+        icon: AppIcons.check,
+        busy: data.busy,
+        onPressed: data.busy ? null : onSubmit,
       ),
       InlineLinkRow(
         question: 'Sudah selesai?',

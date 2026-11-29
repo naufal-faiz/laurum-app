@@ -16,6 +16,7 @@ import 'package:laurum/core/services/store_configuration.dart';
 import 'package:laurum/core/sync/background_sync.dart';
 import 'package:laurum/core/sync/supabase_sync_cycle.dart';
 import 'package:laurum/features/auth/data/supabase_auth_factory.dart';
+import 'package:laurum/features/auth/pages/turnstile_flow.dart';
 import 'package:laurum/features/printer/data/ble_printer_transport.dart';
 import 'package:laurum/features/printer/data/esc_pos_print_service.dart';
 import 'package:laurum/features/proposals/data/supabase_whatsapp_link_gateway.dart';
@@ -27,6 +28,8 @@ Future<void> main() async {
   await initializeDateFormatting('id_ID');
   final drift = usesDrift(configuredStore);
   final realAuth = drift && await initializeSupabase(authConfigFromEnvironment);
+  final navigatorKey = GlobalKey<NavigatorState>();
+  const turnstilePage = String.fromEnvironment('AUTH_TURNSTILE_URL');
   if (realAuth && (Platform.isAndroid || Platform.isIOS)) {
     try {
       await scheduleBackgroundSync();
@@ -42,6 +45,9 @@ Future<void> main() async {
                   ? supabaseAuthService(
                       authConfigFromEnvironment,
                       recovery: recoveryLinkAtStartup,
+                      solveCaptcha: turnstilePage.isEmpty
+                          ? null
+                          : () => showTurnstile(navigatorKey.currentContext, turnstilePage),
                     )
                   : null,
             )
@@ -60,7 +66,9 @@ Future<void> main() async {
   runApp(
     UncontrolledProviderScope(
       container: container,
-      child: LaurumApp(router: createAppRouter(container: container)),
+      child: LaurumApp(
+        router: createAppRouter(container: container, navigatorKey: navigatorKey),
+      ),
     ),
   );
 }

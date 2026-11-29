@@ -28,6 +28,9 @@ abstract final class Formatters {
       ? DateFormat('HH:mm', 'id_ID').format(waktu)
       : '${DateFormat('HH.mm', 'id_ID').format(waktu)} WIB';
 
+  // Format an instant using Jakarta's fixed UTC+7 offset.
+  static String jamWib(DateTime instant) => jam(instant.toUtc().add(const Duration(hours: 7)));
+
   // Thermal receipt date: no weekday, year shown.
   static String tanggalStruk(DateTime tanggal) => DateFormat('d MMM yyyy', 'id_ID').format(tanggal);
   static String bulan(DateTime tanggal) => DateFormat('MMMM yyyy', 'id_ID').format(tanggal);

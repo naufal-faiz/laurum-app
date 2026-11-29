@@ -40,6 +40,13 @@ class AuthForm extends Notifier<AuthFormView> {
     if (!state.busy) state = state.copyWith(visible: !state.visible);
   }
 
+  void toggleSecret(AuthSecret field) {
+    if (state.busy) return;
+    final visibleSecrets = {...state.visibleSecrets};
+    if (!visibleSecrets.remove(field)) visibleSecrets.add(field);
+    state = state.copyWith(visibleSecrets: visibleSecrets, error: state.error);
+  }
+
   void secret(AuthSecret field, String value) {
     if (state.busy) return;
     switch (field) {
@@ -76,7 +83,6 @@ class AuthForm extends Notifier<AuthFormView> {
       AuthFormKind.recovery => session.recoverPassword(_password),
     };
     if (ok) _clearSecrets();
-    if (ok && _kind == AuthFormKind.recovery) state = state.copyWith(done: true);
     if (ref.mounted) {
       state = state.copyWith(busy: false, error: ok ? null : ref.read(authSessionProvider).error);
     }

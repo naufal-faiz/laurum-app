@@ -11,10 +11,11 @@ class AuthFormView {
     this.visible = false,
     this.errors = const {},
     this.error,
-    this.done = false,
+    this.visibleSecrets = const {},
   });
   final String name, email;
-  final bool busy, visible, done;
+  final bool busy, visible;
+  final Set<AuthSecret> visibleSecrets;
   final Map<String, String> errors;
   final String? error;
   AuthFormView copyWith({
@@ -24,7 +25,7 @@ class AuthFormView {
     bool? visible,
     Map<String, String>? errors,
     String? error,
-    bool? done,
+    Set<AuthSecret>? visibleSecrets,
   }) => AuthFormView(
     name: name ?? this.name,
     email: email ?? this.email,
@@ -32,6 +33,6 @@ class AuthFormView {
     visible: visible ?? this.visible,
     errors: errors ?? this.errors,
     error: error,
-    done: done ?? this.done,
+    visibleSecrets: visibleSecrets ?? this.visibleSecrets,
   );
 }

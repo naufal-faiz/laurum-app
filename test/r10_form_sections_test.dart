@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:laurum/features/auth/state/auth_form_view.dart';
 import 'package:laurum/features/auth/state/password_reset_view.dart';
 import 'package:laurum/features/auth/widgets/auth_identity_section.dart';
 import 'package:laurum/features/auth/widgets/auth_passwords_section.dart';
@@ -52,21 +53,24 @@ void main() {
     expect(tester.widget<AppTextField>(find.byType(AppTextField)).value, '');
   });
   testWidgets('password group exposes current/new/confirm and visibility callback', (tester) async {
-    var toggles = 0;
+    final toggles = <AuthSecret>[];
     await pumpAuthSection(
       tester,
       AuthPasswordsSection(
-        visible: false,
+        visibleSecrets: const {AuthSecret.password},
         busy: false,
         onPassword: (_) {},
         onCurrent: (_) {},
         onConfirmation: (_) {},
-        onToggle: () => toggles++,
+        onToggle: toggles.add,
       ),
     );
     expect(find.byType(AppTextField), findsNWidgets(3));
-    await tapAuthButton(tester, 'Tampilkan password');
-    expect(toggles, 1);
+    expect(tester.widget<TextField>(authField('Password lama')).obscureText, isTrue);
+    expect(tester.widget<TextField>(authField('Password baru')).obscureText, isFalse);
+    expect(tester.widget<TextField>(authField('Konfirmasi password')).obscureText, isTrue);
+    await tester.tap(find.byTooltip('Tampilkan password').last);
+    expect(toggles, [AuthSecret.confirmation]);
   });
   testWidgets('reset section shows generic response and email callback', (tester) async {
     String? entered;

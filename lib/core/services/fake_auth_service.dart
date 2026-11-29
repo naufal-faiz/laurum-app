@@ -74,7 +74,7 @@ class FakeAuthService with FakePasswordAuth implements AuthService, TransactionP
   @override
   Future<void> setRecoveredPassword(String password) async {
     await super.setRecoveredPassword(password);
-    recovering = false;
+    await signOut();
   }
 
   @override

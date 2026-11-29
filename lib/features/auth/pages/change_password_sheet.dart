@@ -39,13 +39,13 @@ class ChangePasswordSheet extends ConsumerWidget {
         ],
       ),
       child: AuthPasswordsSection(
-        visible: form.visible,
+        visibleSecrets: form.visibleSecrets,
         busy: form.busy,
         errors: form.errors,
         onPassword: (value) => controller.secret(AuthSecret.password, value),
         onCurrent: (value) => controller.secret(AuthSecret.current, value),
         onConfirmation: (value) => controller.secret(AuthSecret.confirmation, value),
-        onToggle: controller.toggleVisible,
+        onToggle: controller.toggleSecret,
       ),
     );
   }

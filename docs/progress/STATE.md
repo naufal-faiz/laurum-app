@@ -1,5 +1,16 @@
 # STATE Laurum
-Diperbarui: 2026-11-27 | Cabang ui/ai-whatsapp-settings. Versi aplikasi 1.1.1+9.
+Diperbarui: 2026-11-29 | Cabang ui/ai-whatsapp-settings. Rilis privat Laurum 1.1.1+10.
+
+## Checkpoint rilis privat Laurum 1.1.1+10
+- APK Android ARM64 berlabel Laurum, paket `com.cashier.laurum`, callback
+  `laurum://auth-callback`. Ditandatangani dengan sertifikat uji Laurum untuk
+  distribusi privat. SHA-256 APK:
+  `1DBA9980395C9C0F8809555B10473F3C8823B5D860D898EDE70AA94BE2C7F3DD`.
+- SM-N975F lulus login Google dan daftar email dengan Turnstile pada APK ini.
+  Uji kandidat sebelumnya mencakup reset OTP, Antrean, Nota, isolasi data,
+  pemulihan database dan Storage, serta tiga peringatan kuota Gmail.
+- Data uji Laurum One dibersihkan sebelum distribusi. Konfigurasi Auth dan
+  hook email tetap aktif. Lihat [catatan validasi](../plans/keamanan-beta.md).
 
 ## Redesign alur reset
 Ketiga frame selesai 26-27 Nov 2026 di worktree `laurum-auth-redesign`, rebase

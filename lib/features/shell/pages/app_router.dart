@@ -1,3 +1,4 @@
+import 'package:flutter/widgets.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:laurum/features/auth/pages/auth_routes.dart';
@@ -26,8 +27,10 @@ import 'package:laurum/features/transactions/pages/transaction_routes.dart';
 
 GoRouter createAppRouter({
   required ProviderContainer container,
+  GlobalKey<NavigatorState>? navigatorKey,
   String initialLocation = '/beranda',
 }) => GoRouter(
+  navigatorKey: navigatorKey,
   initialLocation: initialLocation,
   redirect: (context, state) => authRedirect(container.read(authSessionProvider), state),
   refreshListenable: container.read(authRouterRefreshProvider),
@@ -58,10 +61,7 @@ GoRouter createAppRouter({
         path: route.key,
         builder: (context, state) => PlaceholderPage(title: route.value),
       ),
-    GoRoute(
-      path: '/pelanggan/impor',
-      builder: (context, state) => const CustomerImportPage(),
-    ),
+    GoRoute(path: '/pelanggan/impor', builder: (_, _) => const CustomerImportPage()),
     GoRoute(
       path: '/pelanggan/:id/setor',
       builder: (context, state) => CustomerDepositPage(customerId: state.pathParameters['id']!),

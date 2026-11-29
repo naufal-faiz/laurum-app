@@ -1,12 +1,11 @@
 import 'package:flutter/material.dart';
-import 'package:laurum/core/icons/app_icons.dart';
 import 'package:laurum/core/theme/app_spacing.dart';
-import 'package:laurum/features/auth/widgets/auth_secret_field_section.dart';
-import 'package:laurum/shared/widgets/atoms/app_button.dart';
+import 'package:laurum/features/auth/state/auth_form_view.dart';
+import 'package:laurum/features/auth/widgets/auth_password_field_section.dart';
 
 class AuthPasswordsSection extends StatelessWidget {
   const AuthPasswordsSection({
-    required this.visible,
+    required this.visibleSecrets,
     required this.busy,
     required this.onPassword,
     required this.onToggle,
@@ -16,10 +15,11 @@ class AuthPasswordsSection extends StatelessWidget {
     this.passwordLabel,
     super.key,
   });
-  final bool visible, busy;
+  final bool busy;
+  final Set<AuthSecret> visibleSecrets;
   final ValueChanged<String> onPassword;
   final ValueChanged<String>? onCurrent, onConfirmation;
-  final VoidCallback onToggle;
+  final ValueChanged<AuthSecret> onToggle;
   final Map<String, String> errors;
   final String? passwordLabel;
   @override
@@ -28,34 +28,31 @@ class AuthPasswordsSection extends StatelessWidget {
     spacing: AppSpacing.cardGap,
     children: [
       if (onCurrent != null)
-        AuthSecretFieldSection(
+        AuthPasswordFieldSection(
           label: 'Password lama',
-          visible: visible,
+          visible: visibleSecrets.contains(AuthSecret.current),
+          onToggle: () => onToggle(AuthSecret.current),
           busy: busy,
           error: errors['current'],
-          onChanged: onCurrent!,
+          onPassword: onCurrent!,
         ),
-      AuthSecretFieldSection(
+      AuthPasswordFieldSection(
         label: passwordLabel ?? (onCurrent == null ? 'Password' : 'Password baru'),
-        visible: visible,
+        visible: visibleSecrets.contains(AuthSecret.password),
+        onToggle: () => onToggle(AuthSecret.password),
         busy: busy,
         error: errors['password'],
-        onChanged: onPassword,
+        onPassword: onPassword,
       ),
       if (onConfirmation != null)
-        AuthSecretFieldSection(
+        AuthPasswordFieldSection(
           label: 'Konfirmasi password',
-          visible: visible,
+          visible: visibleSecrets.contains(AuthSecret.confirmation),
+          onToggle: () => onToggle(AuthSecret.confirmation),
           busy: busy,
           error: errors['confirmation'],
-          onChanged: onConfirmation!,
+          onPassword: onConfirmation!,
         ),
-      AppButton(
-        visible ? 'Sembunyikan password' : 'Tampilkan password',
-        icon: AppIcons.visible,
-        variant: AppButtonVariant.actionOutline,
-        onPressed: busy ? null : onToggle,
-      ),
     ],
   );
 }

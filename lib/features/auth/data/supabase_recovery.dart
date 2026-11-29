@@ -48,7 +48,7 @@ mixin SupabaseRecovery implements AuthService {
     } on AuthException catch (error) {
       throw failureFor(error);
     }
-    await clearRecovery();
+    await signOut();
   }
 
   Future<void> clearRecovery() async {

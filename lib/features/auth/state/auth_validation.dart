@@ -33,6 +33,8 @@ Map<String, String> authFormErrors(
     if (kind == AuthFormKind.signUp) 'name': authNameError(name),
     'password': kind == AuthFormKind.signIn
         ? (password.isEmpty ? 'Password wajib diisi.' : null)
+        : kind == AuthFormKind.password && current.isNotEmpty && current == password
+        ? 'Password baru harus berbeda dari password saat ini.'
         : authPasswordError(password),
     if (kind != AuthFormKind.signIn) 'confirmation': authConfirmationError(password, confirmation),
     if (kind == AuthFormKind.password)

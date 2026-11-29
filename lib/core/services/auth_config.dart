@@ -31,11 +31,12 @@ const authConfigFromEnvironment = AuthConfig(
 
 /// Must match the Supabase Auth `site_url`/redirect allow list and the Android
 /// intent filter in `android/app/src/main/AndroidManifest.xml`.
-const authCallbackUri = 'laurum://auth-callback';
+const authCallbackScheme = String.fromEnvironment('AUTH_CALLBACK_SCHEME', defaultValue: 'laurum');
+const authCallbackUri = '$authCallbackScheme://auth-callback';
 
 /// Only this scheme/host carries an Auth callback; other links are ignored.
 bool isAuthCallbackUri(Uri uri) {
-  if (uri.scheme != 'laurum' || uri.host != 'auth-callback') return false;
+  if (uri.scheme != authCallbackScheme || uri.host != 'auth-callback') return false;
   const keys = {'code', 'access_token', 'error', 'error_code', 'error_description'};
   final fragment = uri.hasFragment ? Uri.splitQueryString(uri.fragment) : const <String, String>{};
   return keys.any(uri.queryParameters.containsKey) || keys.any(fragment.containsKey);
